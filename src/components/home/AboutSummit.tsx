@@ -45,8 +45,8 @@ export default function AboutSummit() {
   return (
     <section className="w-full bg-white text-black">
       <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
-        <h2 className="text-center text-xs font-medium uppercase leading-snug tracking-[0.18em] text-black md:text-sm md:tracking-[0.22em]">
-          Check out some of the talks that stood out in 2026
+        <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight text-center uppercase">
+          PAST PSS EVENTS
         </h2>
 
         <div className="mt-10 overflow-hidden max-w-3xl mx-auto rounded-2xl bg-zinc-900 shadow-[0_24px_80px_rgba(0,0,0,0.18)] md:mt-14 md:rounded-3xl">
@@ -62,13 +62,13 @@ export default function AboutSummit() {
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
                     transition={{ type: "spring", stiffness: 520, damping: 32 }}
-                    className={`flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors sm:gap-4 sm:p-3.5 ${
+                    className={`flex w-full items-start gap-2.5 rounded-xl p-3 text-left transition-colors sm:gap-4 sm:p-3.5 ${
                       isActive
                         ? "bg-white text-black shadow-sm"
                         : "bg-transparent text-white hover:bg-white/5"
                     }`}
                   >
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-black/30 sm:h-16 sm:w-16">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-black/30 sm:h-16 sm:w-16">
                       <Image
                         src={talk.thumbnail}
                         alt=""

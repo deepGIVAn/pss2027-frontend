@@ -64,79 +64,80 @@ export default function Header() {
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "border-black/10 bg-white/95 backdrop-blur-xl shadow-sm"
-            // : "border-transparent bg-transparent shadow-none"
-            : "border-black/10 bg-white/95 backdrop-blur-xl shadow-sm"
-        }`}
-      >
-        <div className="w-full px-6 flex items-center justify-between h-18">
-          <button
-            onClick={() => scrollTo("#hero")}
-            className="flex items-center gap-3 font-semibold text-sm tracking-[0.1em] text-black"
-            aria-label="Go to top"
-          >
-            <Image
-              src="/images/logo.png"
-              alt="PSS 2027"
-              width={120}
-              height={40}
-              unoptimized={true}
-              priority
-              className="h-13 w-auto"
-            />
-          </button>
-
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => scrollTo(item.href)}
-                className="group relative text-xs font-normal tracking-wide text-black/80 hover:text-black transition-colors"
-              >
-                {item.label}
-                <span className="absolute -bottom-1 left-0 w-full h-px bg-black origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-250" />
-              </button>
-            ))}
-          </div>
-
-          <div className="hidden md:block">
-            <Button
-              onClick={() => scrollTo("#inquiry")}
-              size="md"
-              variant="primary"
-              className="px-8 uppercase font-normal text-xs"
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4 md:px-6 md:pt-4">
+        <nav
+          className={`pointer-events-auto flex w-full max-w-[1440px] items-center rounded-2xl border transition-all duration-300 sm:rounded-full ${
+            scrolled
+              ? "border-black/12 bg-white/95 shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+              : "border-black/8 bg-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-xl"
+          }`}
+        >
+          <div className="flex h-18 w-full items-center justify-between px-4 sm:px-5 md:px-6">
+            <button
+              onClick={() => scrollTo("#hero")}
+              className="flex items-center gap-3 font-semibold text-sm tracking-[0.1em] text-black"
+              aria-label="Go to top"
             >
-              Login
-            </Button>
-          </div>
+              <Image
+                src="/images/logo.png"
+                alt="PSS 2027"
+                width={120}
+                height={40}
+                unoptimized={true}
+                priority
+                className="h-13 w-auto"
+              />
+            </button>
 
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden flex flex-col gap-1.5 p-2"
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-          >
-            <span
-              className={`block w-5 h-px bg-black transition-transform duration-300 ${
-                mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""
-              }`}
-            />
-            <span
-              className={`block w-5 h-px bg-black transition-opacity duration-300 ${
-                mobileOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-5 h-px bg-black transition-transform duration-300 ${
-                mobileOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
-              }`}
-            />
-          </button>
-        </div>
-      </nav>
+            <div className="hidden items-center gap-8 md:flex">
+              {navItems.map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => scrollTo(item.href)}
+                  className="group relative text-xs font-normal tracking-wide text-black/80 transition-colors hover:text-black"
+                >
+                  {item.label}
+                  <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-250 group-hover:scale-x-100" />
+                </button>
+              ))}
+            </div>
+
+            <div className="hidden md:block">
+              <Button
+                onClick={() => scrollTo("#inquiry")}
+                size="md"
+                variant="primary"
+                className="px-8 text-xs font-normal uppercase"
+              >
+                Login
+              </Button>
+            </div>
+
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className="flex flex-col gap-1.5 p-2 md:hidden"
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              <span
+                className={`block h-px w-5 bg-black transition-transform duration-300 ${
+                  mobileOpen ? "translate-y-[3.5px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`block h-px w-5 bg-black transition-opacity duration-300 ${
+                  mobileOpen ? "opacity-0" : ""
+                }`}
+              />
+              <span
+                className={`block h-px w-5 bg-black transition-transform duration-300 ${
+                  mobileOpen ? "-translate-y-[3.5px] -rotate-45" : ""
+                }`}
+              />
+            </button>
+          </div>
+        </nav>
+      </div>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8 animate-in fade-in duration-300">
