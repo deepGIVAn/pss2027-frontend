@@ -98,13 +98,18 @@ const WisdomSlideCard = memo(function WisdomSlideCard({ item, isActive }: Wisdom
         zIndex: isActive ? 10 : 1,
       }}
       transition={CARD_MOTION_TRANSITION}
-      className={`relative w-full overflow-hidden transition-all duration-500 ${
+      className={`relative w-full transition-all duration-500 ${
         isActive
           ? 'rounded-none border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.8)] bg-[#212121A6] max-h-[300px] p-1'
-          : 'rounded-[24px] border border-white/10 bg-white/5 max-h-[240px]'
+          : 'border border-white/10 bg-white/5 max-h-[240px]'
       }`}
     >
-      <div className={`relative h-full w-full ${isActive ? 'rounded-none' : 'rounded-[15px]'}`}>
+      {!isActive && (
+        <div className='absolute -top-4 left-6 z-[5]'>
+          <Image src="/svgs/quote.svg" alt="" width={40} height={40} aria-hidden className='opacity-100 ' />
+        </div>
+      )}
+      <div className={`relative h-full w-full rounded-[15px] overflow-hidden ${isActive ? 'rounded-none' : 'rounded-[15px]'}`}>
         <div
           className={`absolute inset-0 flex flex-col items-center justify-center bg-white p-8 text-center transition-opacity duration-700 ${
             isActive ? 'pointer-events-none opacity-0' : 'opacity-100'
@@ -149,35 +154,25 @@ const WisdomSlideCard = memo(function WisdomSlideCard({ item, isActive }: Wisdom
 function WisdomSection() {
   return (
     <section
-      className="relative z-[8] w-full overflow-visible bg-[#0A0B11] pt-28 pb-10"
+      className="relative z-[8] w-full overflow-visible bg-black-primary pt-28 pb-10"
       aria-labelledby="wisdom-heading"
     >
       <div className="container relative z-10 mx-auto flex flex-col items-center px-4">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={MOTION_VIEWPORT}
-          className="mb-8"
-        >
-          <div className="group relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_0_30px_rgba(255,255,255,0.2)]">
-            <div className="absolute inset-0 bg-blue-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <Image
-              src="/svgs/insight.svg"
-              alt=""
-              width={40}
-              height={40}
-              aria-hidden
-              className="relative z-10 transition-transform duration-500 group-hover:scale-110"
-            />
-          </div>
-        </motion.div>
+        <Image
+          src="/svgs/quote.svg"
+          alt=""
+          width={80}
+          height={80}
+          aria-hidden
+          className="relative z-10 transition-transform duration-500 group-hover:scale-110 opacity-30 mb-8"
+        />
 
         <motion.span
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
           viewport={MOTION_VIEWPORT}
-          className="mb-6 text-[10px] font-medium text-[#E3C770] md:text-xs"
+          className="mb-6 text-[10px] font-normal text-[#E3C770] md:text-xs"
         >
           Speaker Insights
         </motion.span>

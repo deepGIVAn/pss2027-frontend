@@ -7,7 +7,10 @@ import CurvedCarousel from "./CurvedCarousel";
 
 const HeroSection = () => {
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center bg-white pt-32 z-[5]">
+    <section
+      id="hero"
+      className="relative z-[5] flex min-h-screen w-full flex-col items-center bg-white pt-32"
+    >
       <div className="max-w-5xl w-full flex flex-col items-center text-center z-10 px-4">
         {/* Date & Location */}
         <motion.div
@@ -76,8 +79,8 @@ const HeroSection = () => {
         </motion.p>
       </div>
 
-      {/* Curved Carousel Section */}
-      <div className="w-full relative mt-[-100px] 2xl:mt-[-80px]">
+      {/* Curved carousel: dark backing so WebGL transparency matches Wisdom section */}
+      <div className="relative z-[6] mt-[-100px] w-full 2xl:mt-[-80px]">
         <CurvedCarousel />
       </div>
     </section>

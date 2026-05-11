@@ -68,7 +68,8 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? "border-black/10 bg-white/95 backdrop-blur-xl shadow-sm"
-            : "border-transparent bg-transparent shadow-none"
+            // : "border-transparent bg-transparent shadow-none"
+            : "border-black/10 bg-white/95 backdrop-blur-xl shadow-sm"
         }`}
       >
         <div className="w-full px-6 flex items-center justify-between h-18">
