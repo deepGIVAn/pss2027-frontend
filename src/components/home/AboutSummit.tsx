@@ -3,12 +3,15 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
+import { IconPlayerPlay, IconPlayerPlayFilled } from "@tabler/icons-react";
 
 type Talk = {
   id: string;
   title: string;
   speaker: string;
   thumbnail: string;
+  /** Hero / video poster shown when this talk is selected */
+  posterSrc: string;
 };
 
 const talks: Talk[] = [
@@ -17,29 +20,23 @@ const talks: Talk[] = [
     title: "Don't Trust the Process",
     speaker: "Jenny Wen, Anthropic",
     thumbnail: "/images/logo.png",
+    posterSrc: "/images/pss2026.jpg",
   },
   {
     id: "2",
     title: "The Craft of Process Design",
     speaker: "Collin Whitehead",
     thumbnail: "/images/speakers/2.png",
+    posterSrc: "/images/expect-masterclass.jpg",
   },
   {
-    id: "3",
+    id: "3",  
     title: "When Designers Ship Code",
     speaker: "Emmet Connolly, Intercom",
     thumbnail: "/images/speakers/4.png",
+    posterSrc: "/images/journey1.jpeg",
   },
 ];
-
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 80 80" fill="none" aria-hidden className="h-16 w-16 md:h-20 md:w-20">
-      <circle cx="40" cy="40" r="38" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
-      <path d="M34 28L54 40L34 52V28Z" fill="white" />
-    </svg>
-  );
-}
 
 export default function AboutSummit() {
   const [activeId, setActiveId] = useState(talks[0].id);
@@ -105,10 +102,11 @@ export default function AboutSummit() {
 
             <div className="relative min-h-[180px] flex-1 lg:min-h-0">
               <Image
-                src="/images/pss2026.jpg"
+                key={active.id}
+                src={active.posterSrc}
                 alt=""
                 fill
-                priority
+                priority={active.id === talks[0].id}
                 sizes="(max-width: 1024px) 100vw, 75vw"
                 className="object-cover rounded-[15px]"
               />
@@ -119,12 +117,11 @@ export default function AboutSummit() {
                   <motion.button
                     type="button"
                     aria-label={`Play ${active.title}`}
-                    whileHover={{ scale: 1.06 }}
                     whileTap={{ scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                    className="mt-2 rounded-full outline-none ring-white/0 focus-visible:ring-2 focus-visible:ring-white/60"
+                    className="mt-2 flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition outline-none hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white/60"
                   >
-                    <PlayIcon />
+                    <IconPlayerPlayFilled className="h-5 w-5 shrink-0 translate-x-[1px] text-white" aria-hidden stroke={1.75} />
                   </motion.button>
                 </div>
               </div>
