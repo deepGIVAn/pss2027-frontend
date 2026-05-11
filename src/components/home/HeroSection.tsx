@@ -7,7 +7,7 @@ import CurvedCarousel from "./CurvedCarousel";
 
 const HeroSection = () => {
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center bg-white overflow-hidden pt-32">
+    <section className="relative w-full min-h-screen flex flex-col items-center bg-white pt-32 z-[5]">
       <div className="max-w-5xl w-full flex flex-col items-center text-center z-10 px-4">
         {/* Date & Location */}
         <motion.div
