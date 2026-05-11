@@ -82,6 +82,7 @@ export default function Header() {
               alt="PSS 2027"
               width={120}
               height={40}
+              unoptimized={true}
               priority
               className="h-13 w-auto"
             />

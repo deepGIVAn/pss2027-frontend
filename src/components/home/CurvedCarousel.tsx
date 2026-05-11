@@ -54,7 +54,7 @@ const CurvedCarousel = ({
     container.appendChild(renderer.domElement);
 
     // Card Dimensions (Matching the portrait style in your 2nd image)
-    const planeWidth = 4.5;
+    const planeWidth = 9.5;
     const planeHeight = 8.0;
 
     const options = {
@@ -210,7 +210,7 @@ const CurvedCarousel = ({
     <div className="relative w-full overflow-hidden">
       <div
         ref={containerRef}
-        className="w-full h-[500px] md:h-[550px] relative transition-opacity duration-1000"
+        className="w-full h-[500px] md:h-[500px] relative transition-opacity duration-1000"
         style={{
           opacity: isLoaded ? 1 : 0,
           cursor: "default"
