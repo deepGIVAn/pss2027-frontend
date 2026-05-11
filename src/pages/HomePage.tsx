@@ -12,6 +12,7 @@ import Tickets from "../components/home/Tickets";
 import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
 import WhattoExpect from "../components/home/WhattoExpect";
 import WisdomSection from "../components/home/WisdomSection";
+import YearsJourney from "../components/home/YearsJourney";
 
 export default function HomePage() {
 	return (
@@ -22,6 +23,7 @@ export default function HomePage() {
 			<CorporateIndustry />
 			<ExpectWhat />
 			<TwoDaysTransformation />
+			<YearsJourney />
 			<JourneySoFar />
 			<AboutSummit />
 			<Tickets />

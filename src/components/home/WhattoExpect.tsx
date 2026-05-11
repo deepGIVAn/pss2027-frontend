@@ -62,14 +62,20 @@ export default function WhattoExpect() {
 
           <div className="w-full">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[15px] bg-black/5">
-              <Image
-                src="/images/2nd-section.avif"
-                alt="Summit audience"
-                fill
-                sizes="(max-width: 1024px) 92vw, 720px"
-                className="object-cover"
-                priority={false}
-              />
+              <video
+                className="absolute inset-0 h-full w-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Summit highlights — where India's speaking industry converges"
+              >
+                <source
+                  src="/videos/where-india-speaking-industry-converges.mp4"
+                  type="video/mp4"
+                />
+              </video>
             </div>
           </div>
         </div>
