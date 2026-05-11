@@ -141,7 +141,7 @@ export default function GetInTouch() {
             <p className="text-[10px] tracking-[0.24em] text-white/60">
               GET IN TOUCH
             </p>
-            <h2 className="mt-5 text-4xl md:text-5xl font-light tracking-tight">
+            <h2 className="mt-5 text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
               Let&apos;s talk.
             </h2>
             <p className="mt-6 text-sm md:text-base leading-7 text-white/60">

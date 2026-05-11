@@ -39,54 +39,39 @@ export default function TwoDaysTransformation() {
   };
 
   return (
-    <section id="programme" className="w-full bg-white text-black">
+    <section id="programme" className="w-full bg-[#F6F6F6] text-black">
       <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div className="flex flex-col items-center text-center">
           <div>
-            <div className="inline-flex items-center gap-3">
-              <span className="text-[10px] tracking-[0.28em] text-black/45">
-                PROGRAMME
-              </span>
-              <span className="h-px w-14 bg-[var(--blue-primary)]/70" />
-            </div>
-
-            <h2 className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
+            <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
               Two Days.
               <br />
               One Transformation.
             </h2>
           </div>
 
-          <div className="lg:pt-2 lg:pl-12">
-            <p className="text-sm leading-7 text-black/55 max-w-md">
+          <div className="mt-6">
+            <p className=" text-sm leading-6 text-black/90 max-w-2xl mx-auto">
               A carefully curated two-day journey designed to level up every
               aspect of your speaking career.
-            </p>
-            <p className="mt-5 text-xs tracking-wide text-black/40">
-              9 – 10 January 2027 · New Delhi
             </p>
           </div>
         </div>
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="rounded-3xl bg-white border border-black/10 shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
-            <div className="px-7 pt-7 pb-5">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--blue-primary)] text-white text-[11px]">
-                  1
-                </span>
-                <div>
-                  <p className="text-[10px] tracking-[0.26em] text-black/45">
-                    DAY 1
-                  </p>
-                  <p className="mt-1 text-xl font-light tracking-tight">
-                    January 9, 2027
-                  </p>
-                </div>
+            <div className="px-8 py-10 bg-[var(--blue-primary)] text-white">
+              <div>
+                <p className="text-[11px] tracking-[0.3em] font-medium opacity-80 uppercase">
+                  DAY 1
+                </p>
+                <p className="mt-2 text-2xl font-light tracking-tight uppercase">
+                  January 9, 2027
+                </p>
               </div>
             </div>
 
-            <div className="border-t border-black/10">
+            <div>
               {day1.map((item) => (
                 <div
                   key={`${item.time}-${item.title}`}
@@ -111,23 +96,18 @@ export default function TwoDaysTransformation() {
           </div>
 
           <div className="rounded-3xl bg-white border border-black/10 shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
-            <div className="px-7 pt-7 pb-5">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-black text-white text-[11px]">
-                  2
-                </span>
-                <div>
-                  <p className="text-[10px] tracking-[0.26em] text-black/45">
-                    DAY 2
-                  </p>
-                  <p className="mt-1 text-xl font-light tracking-tight">
-                    January 10, 2027
-                  </p>
-                </div>
+            <div className="px-8 py-10 bg-[var(--blue-primary)] text-white">
+              <div>
+                <p className="text-[11px] tracking-[0.3em] font-medium opacity-80 uppercase">
+                  DAY 2
+                </p>
+                <p className="mt-2 text-2xl font-light tracking-tight uppercase">
+                  January 10, 2027
+                </p>
               </div>
             </div>
 
-            <div className="border-t border-black/10">
+            <div>
               {day2.map((item) => (
                 <div
                   key={`${item.time}-${item.title}`}

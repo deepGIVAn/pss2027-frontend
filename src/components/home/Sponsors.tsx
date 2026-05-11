@@ -18,14 +18,14 @@ export default function Sponsors() {
           <p className="text-[10px] tracking-[0.24em] text-black/45">
             OUR SPONSORS
           </p>
-          <h2 className="mt-5 text-3xl md:text-4xl font-light tracking-tight text-black">
+          <h2 className="mt-5 text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
             With the support of industry leaders
           </h2>
         </div>
 
         <div className="mt-14 flex flex-col items-center gap-10">
           <div className="w-full max-w-[600px] text-center">
-            <p className="text-[12px] tracking-[0.26em] text-black/85">
+            <p className="text-[18px] tracking-[0.26em] text-black/85">
               KNOWLEDGE PARTNER
             </p>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -40,18 +40,18 @@ export default function Sponsors() {
             </div>
           </div>
 
-          <div className="w-full max-w-[600px] text-center">
-            <p className="text-[12px] tracking-[0.26em] text-black/85">
+          <div className="mt-6 w-full max-w-[600px] text-center">
+            <p className="text-[18px] tracking-[0.26em] text-black/85">
               ENGAGEMENT PARTNER
             </p>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
                 <div className="h-22 flex items-center justify-center"><img src="https://in-previewenginepublic.nimbuspop.com/image/BACKSTAGE/2859000007089387?cli-msg=eyJtb2R1bGUiOiJFdmVudEltYWdlUmVzb3VyY2UiLCJ0eXBlIjowLCJwb3J0YWxJZCI6IjYwMDA2NTk2MzY1Iiwic3ViUmVzb3VyY2VJZCI6IjYwMDA2NTk2MzY1IiwiaWQiOiIyODU5MDAwMDA3MDg5Mzg3In0=" alt="" className="max-h-22 w-auto max-w-[160px] mx-auto" /></div>
-                <p className="text-xs text-black/65 mt-1">The Productive Mindset</p>
+                <p className="text-xs text-black/65 mt-4">The Productive Mindset</p>
               </div>
               <div>
                 <div className="h-22 flex items-center justify-center"><img src="https://in-previewenginepublic.nimbuspop.com/image/BACKSTAGE/2859000007226022?cli-msg=eyJtb2R1bGUiOiJFdmVudEltYWdlUmVzb3VyY2UiLCJ0eXBlIjowLCJwb3J0YWxJZCI6IjYwMDA2NTk2MzY1Iiwic3ViUmVzb3VyY2VJZCI6IjYwMDA2NTk2MzY1IiwiaWQiOiIyODU5MDAwMDA3MjI2MDIyIn0=" alt="" className="max-h-22 w-auto max-w-[160px] mx-auto" /></div>
-                <p className="text-xs text-black/65 mt-1">Kropperz Consultants</p>
+                <p className="text-xs text-black/65 mt-4">Kropperz Consultants</p>
               </div>
             </div>
           </div>
