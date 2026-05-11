@@ -18,14 +18,14 @@ export default function WhattoExpect() {
           <div className="max-w-2xl">
             <SectionPill>About the Summit</SectionPill>
 
-            <h2 className="mt-6 text-xl md:text-2xl font-medium tracking-tight text-black">
+            <h2 className="mt-6 text-xl md:text-5xl font-regular leading-[58px] tracking-tight text-black">
               WHERE INDIA&apos;S SPEAKING INDUSTRY CONVERGES
             </h2>
 
             <p className="mt-6 text-sm leading-6 text-black/90">
               The Professional Speakers Summit is India&apos;s most significant
-              gathering for professional speakers, trainers, coaches, and thought
-              leaders. Since its inception in 2023, PSS has grown from a modest
+              gathering for <b>professional speakers, trainers, coaches, and thought
+              leaders</b>. Since its inception in 2023, PSS has grown from a modest
               gathering into the definitive platform where speaking careers are
               accelerated and corporate speaking engagements are born.
             </p>
@@ -98,7 +98,7 @@ export default function WhattoExpect() {
               <SectionPill>The Organising Body</SectionPill>
             </div>
 
-            <h3 className="mt-6 text-xl md:text-2xl font-medium tracking-tight text-black text-end">
+            <h3 className="mt-6 text-xl md:text-5xl font-regular leading-[58px] tracking-tight text-black text-end">
               THE VOICE OF PROFESSIONAL SPEAKING IN INDIA
             </h3>
 

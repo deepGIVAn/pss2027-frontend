@@ -35,7 +35,7 @@ const tickets: Ticket[] = [
 
 function TicketCard({ ticket }: { ticket: Ticket }) {
   return (
-    <div className="relative w-full max-w-[290px]">
+    <div className="relative w-full max-w-[290px] h-full flex flex-col">
       <Image
         src="/svgs/card.svg"
         alt=""
@@ -44,30 +44,35 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
         className="pointer-events-none absolute inset-0 h-full w-full opacity-100"
       />
 
-      <div className="relative rounded-2xl bg-white px-5 pt-7 pb-6 shadow-[0_22px_60px_rgba(0,0,0,0.45)]">
+      <div className="relative h-full flex flex-col rounded-[4px] bg-white px-5 pt-7 pb-6 shadow-[0_22px_60px_rgba(0,0,0,0.45)]">
         <div className="absolute left-1/2 top-0 h-6 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black-primary" />
         <div className="absolute left-1/2 bottom-0 h-6 w-12 -translate-x-1/2 translate-y-1/2 rounded-full bg-black-primary" />
 
-        <h3 className="text-xs font-semibold tracking-wide text-black">
+        <h3 className="text-2xl font-semibold tracking-wide text-black">
           {ticket.title}
         </h3>
-        <p className="mt-3 text-[11px] leading-5 text-black/65">
+        <p className="mt-3 text-[11px] leading-5 text-black/90">
           {ticket.description}
         </p>
+        <div className="my-5 border-t border-dotted border-black/20" />
 
-        <p className="mt-5 text-[11px] font-semibold tracking-wide text-black">
+        <p className="text-[18px] font-semibold tracking-wide text-black">
           {ticket.price}
         </p>
-        <p className="mt-1 text-[10px] leading-4 text-black/60">
+
+
+        <p className="mt-1 text-[10px] leading-4 text-black/90">
           {ticket.inclusions}
         </p>
 
-        <button
-          type="button"
-          className="mt-6 w-full rounded-full bg-[var(--blue-primary)] py-2.5 text-[11px] font-medium text-white hover:bg-[var(--blue-primary)] transition"
-        >
-          Book Now
-        </button>
+        <div className="mt-auto">
+          <button
+            type="button"
+            className="mt-6 w-full rounded-full bg-[var(--blue-primary)] py-2.5 text-[11px] font-medium text-white hover:bg-[var(--blue-primary)] transition"
+          >
+            Book Now
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -78,7 +83,7 @@ export default function Tickets() {
     <section id="tickets" className="w-full bg-black-primary text-white">
       <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
         <div className="text-center">
-          <p className="text-4xl md:text-5xl font-light tracking-tight">
+          <p className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
             GET YOUR TICKET
           </p>
           <p className="mt-4 text-sm text-white/80">
@@ -89,16 +94,16 @@ export default function Tickets() {
           </p>
         </div>
 
-        <div className="mt-14 flex flex-col items-center gap-7 md:flex-row md:justify-center md:gap-8">
+        <div className="mt-14 flex flex-col items-center gap-7 md:flex-row md:items-stretch md:justify-center md:gap-8">
           {tickets.map((t) => (
             <TicketCard key={t.title} ticket={t} />
           ))}
         </div>
 
         <div className="mt-12 text-center">
-          <p className="text-[11px] text-white/60">Included with onsite ticket</p>
+          <p className="text-[18px] text-white/60">Included with onsite ticket</p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-[11px] text-white/55">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-[14px] text-white">
             <span>Materials &amp; Recordings</span>
             <span>Hatch Welcome Kit</span>
             <span>Food &amp; Drinks</span>
@@ -107,26 +112,26 @@ export default function Tickets() {
         </div>
 
         <div className="mt-14 text-center">
-          <p className="text-[10px] tracking-[0.28em] text-white/35">
+          <p className="text-[16px] tracking-[0.28em] text-white">
             ACCEPTED PAYMENT METHODS
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-10 text-white/60">
             <div className="flex items-center gap-3">
-              <Image src="/svgs/card.svg" alt="" width={18} height={18} />
+              <Image src="/svgs/card.svg" alt="" width={50} height={50} />
               <div className="text-left">
-                <p className="text-[11px] text-white/70">Credit Card</p>
-                <p className="text-[9px] text-white/35">
+                <p className="text-[16px] text-white/70">Credit Card</p>
+                <p className="text-[14px] text-white/35">
                   VISA, Mastercard, AMEX
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <Image src="/svgs/upi.svg" alt="" width={18} height={18} />
+              <Image src="/svgs/upi.svg" alt="" width={50} height={50} />
               <div className="text-left">
-                <p className="text-[11px] text-white/70">UPI</p>
-                <p className="text-[9px] text-white/35">Pay with Razorpay</p>
+                <p className="text-[16px] text-white/70">UPI</p>
+                <p className="text-[14px] text-white/35">Pay with Razorpay</p>
               </div>
             </div>
           </div>

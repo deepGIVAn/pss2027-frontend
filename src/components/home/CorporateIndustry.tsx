@@ -21,7 +21,7 @@ type Speaker = {
 const speakers: Speaker[] = [
   {
     name: "Stefan Dietz",
-    role: "Keynote Speaker, Entrepreneur, Workplace Explorer",
+    role: "Keynote Speaker, Entrepreneur",
     company: "Delivery Hero",
     image: "/images/speakers/1.png",
     flag: "/images/flags/german-flag.avif",
@@ -37,7 +37,7 @@ const speakers: Speaker[] = [
   },
   {
     name: "Mike Handcock",
-    role: "President - Global Speakers Federation 2025/26",
+    role: "President - Global Speakers",
     company: "Rare Folks",
     image: "/images/speakers/3.png",
     flag: "/images/flags/flag-of-south-africa.png",
@@ -69,7 +69,7 @@ const speakers: Speaker[] = [
   },
   {
     name: "Eugene Seah",
-    role: "Certified Speaking Professional, Abundance Coach",
+    role: "Certified Speaking Professional",
     company: "Notion",
     image: "/images/speakers/7.png",
     flag: "/images/flags/flag-of-singapore.png",
@@ -85,7 +85,7 @@ const speakers: Speaker[] = [
   },
   {
     name: "Dr. Saurabh Patil",
-    role: "Global Keynote Speaker, SPR Coach, Author, Entrepreneur",
+    role: "Global Keynote Speaker, SPR Coach",
     company: "Spotify",
     image: "/images/speakers/9.png",
     flag: "/images/flags/flag-of-india.webp",
@@ -129,7 +129,7 @@ function ArrowIcon({
 function SpeakerCard({ speaker }: { speaker: Speaker }) {
   return (
     <div className="group flex w-full flex-col">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[15px] bg-[#F0F0F0] shadow-[0_20px_45px_rgba(0,0,0,0.35)]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[15px] bg-[#F0F0F0]">
         <Image
           src={speaker.image}
           alt={speaker.name}
@@ -144,14 +144,14 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
           {speaker.name}
         </p>
         <p className="mt-0.5 text-[11px] text-white/55">{speaker.role}</p>
-        <div className="shadow-[0_4px_10px_rgba(0,0,0,0.35)] h-14 flex items-start justify-start mt-2">
+        <div className=" h-14 flex items-start justify-start mt-4">
           <Image
             src={speaker.flag}
             alt={speaker.country}
             title={speaker.country}
             width={100}
             height={100}
-            className="object-contain h-full w-auto me-auto rounded-[6px]"
+            className="object-contain h-[35px] w-auto me-auto rounded-[6px]"
           />
         </div>
       </div>
@@ -170,7 +170,7 @@ export default function CorporateIndustry() {
       <div className="mx-auto w-full max-w-[1440px] px-6 pt-20 md:pt-28">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="max-w-xl">
-            <h2 className="text-xl md:text-2xl font-medium leading-snug tracking-tight">
+            <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
               CURATED FOR WHAT MATTERS NOW IN THE
               <br />
               CORPORATE INDUSTRY
@@ -225,9 +225,9 @@ export default function CorporateIndustry() {
               slidesPerView={2}
               breakpoints={{
                 640: { slidesPerView: 3, spaceBetween: 22 },
-                768: { slidesPerView: 4, spaceBetween: 24 },
-                1024: { slidesPerView: 5, spaceBetween: 26 },
-                1280: { slidesPerView: 6, spaceBetween: 28 },
+                768: { slidesPerView: 3, spaceBetween: 24 },
+                1024: { slidesPerView: 4, spaceBetween: 26 },
+                1280: { slidesPerView: 5, spaceBetween: 28 },
               }}
               className="!overflow-visible !py-2"
             >
