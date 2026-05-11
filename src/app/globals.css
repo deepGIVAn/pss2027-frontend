@@ -4,10 +4,12 @@
   --background: #ffffff;
   --foreground: #000000;
   --blue-primary: #007CBA;
+  --black-primary: #0A0B11;
 }
 
 @theme inline {
   --color-blue-primary: var(--blue-primary);
+  --color-black-primary: var(--black-primary);
 }
 
 html {
