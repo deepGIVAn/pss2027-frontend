@@ -129,8 +129,11 @@ export default function ExpectWhat() {
   return (
     <section className="w-full bg-white text-black">
       <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
-        <p className="text-center text-sm font-medium tracking-[0.28em] text-black/45">
-          WHAT TO EXPECT
+        <h2 className="text-center text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
+          WHAT TO EXPECT AT PSS 2027
+        </h2>
+        <p className="text-center mt-6 text-sm leading-6 text-black/90">
+          Experience transformative conversations, groundbreaking ideas, and global networking.
         </p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 bg-white sm:grid-cols-2 md:mt-14 md:grid-cols-3">
@@ -139,7 +142,7 @@ export default function ExpectWhat() {
           ))}
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-8 md:mt-20 md:grid-cols-4 md:gap-6">
+        <div className="max-w-4xl justify-center mx-auto mt-14 grid grid-cols-2 gap-8 md:mt-20 md:grid-cols-4 md:gap-6">
           {stats.map((s) => (
             <motion.div
               key={s.label}

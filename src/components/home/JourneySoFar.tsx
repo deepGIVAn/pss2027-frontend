@@ -10,10 +10,10 @@ import "swiper/css";
 export default function JourneySoFar() {
   const slides = useMemo(
     () => [
-      "/images/journey1.png",
-      "/images/journey2.png",
-      "/images/journey3.png",
-      "/images/journey4.png",
+      "/images/journey1.jpeg",
+      "/images/journey2.jpeg",
+      "/images/journey3.jpeg",
+      "/images/journey4.jpeg",
     ],
     []
   );
