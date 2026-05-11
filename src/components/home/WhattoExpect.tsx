@@ -80,7 +80,7 @@ export default function WhattoExpect() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className="mt-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="order-2 lg:order-1 w-full">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[15px] bg-black/5">
               <Image

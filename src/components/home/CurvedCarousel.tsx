@@ -25,7 +25,7 @@ interface CurvedCarouselProps {
 
 const CurvedCarousel = ({
   baseSpeed = 0.08,
-  curveAmount = 0.06,
+  curveAmount = 0.03,
   cornerRadius = 0.0
 }: CurvedCarouselProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -210,7 +210,7 @@ const CurvedCarousel = ({
     <div className="relative w-full overflow-hidden">
       <div
         ref={containerRef}
-        className="w-full h-[500px] md:h-[650px] relative transition-opacity duration-1000"
+        className="w-full h-[500px] md:h-[550px] relative transition-opacity duration-1000"
         style={{
           opacity: isLoaded ? 1 : 0,
           cursor: "default"

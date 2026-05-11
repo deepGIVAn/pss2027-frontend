@@ -14,9 +14,9 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="flex items-center gap-4 text-[#71717A] text-[11px] md:text-[13px] font-medium tracking-[0.3em] mb-10"
+          className="flex items-center gap-4 subtitle-1 mb-6"
         >
-          <span>9 — 10 JANUARY 2027</span>
+          <span>9 - 10 JANUARY 2027</span>
           <span className="text-[10px] opacity-40">•</span>
           <span>NEW DELHI</span>
         </motion.div>
@@ -26,7 +26,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="text-[44px] md:text-[76px] leading-[1.05] font-bold text-black mb-10 tracking-[-0.03em] uppercase"
+          className="text-[44px] md:text-[64px] leading-[1.05] font-semibold text-black mb-6 tracking-[-0.03em] uppercase"
         >
           PROFESSIONAL SPEAKERS <br />
           SUMMIT 2027
@@ -37,7 +37,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-[#374151] text-lg md:text-[21px] max-w-3xl mb-14 font-medium"
+          className="text-black text-lg md:text-[21px] max-w-3xl mb-10 font-normal"
         >
           Where speakers get seen and corporates find voices that deliver.
         </motion.p>
@@ -47,17 +47,19 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="flex flex-col sm:flex-row items-center gap-5 mb-10"
+          className="flex flex-col sm:flex-row items-center gap-5 mb-6"
         >
           <Button
             size="lg"
-            className="primary"
+            variant="primary"
+            className="uppercase text-xs"
           >
             Apply for an Invite
           </Button>
           <Button
             size="lg"
-            className="h-11 px-5 rounded-full bg-[#1F2937] text-white hover:bg-black font-medium text-[16px] hover:shadow-lg hover:shadow-black/10 transition-all"
+            variant="primary"
+            className="uppercase text-xs bg-[#1F2937] text-white hover:bg-black transition-all"
           >
             Get Tickets
           </Button>
@@ -68,19 +70,16 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.6 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="text-[11px] md:text-[13px] text-[#4B5563] font-medium mb-20"
+          className="text-[11px] md:text-[13px] text-[#4B5563] font-medium"
         >
-          <span className="font-bold text-black">100+</span> people have already applied to buy tickets for 2027
+          <span className="font-semibold text-black">100+</span> people have already applied to buy tickets for 2027
         </motion.p>
       </div>
 
       {/* Curved Carousel Section */}
-      <div className="w-full relative mt-[-50px]">
+      <div className="w-full relative mt-[-100px] 2xl:mt-[-80px]">
         <CurvedCarousel />
       </div>
-
-      {/* White Footer/Next Section Placeholder to maintain theme */}
-      <div className="w-full bg-white h-[200px] mt-[-1px]" />
     </section>
   );
 };

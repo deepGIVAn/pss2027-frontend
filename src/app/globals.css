@@ -110,3 +110,8 @@ html.lenis {
 .journey-swiper .journey-pagination .swiper-pagination-bullet-active {
   background: rgba(255, 255, 255, 0.95);
 }
+
+
+.subtitle-1 {
+  @apply text-[#1D2324B2] text-xs uppercase font-medium tracking-[0.3em];
+}

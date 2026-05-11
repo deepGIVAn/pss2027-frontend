@@ -7,6 +7,8 @@ import { LenisContext } from "./LenisProvider";
 import PillButton from "./PillButton";
 import Button from "./Button";
 
+const SCROLL_THRESHOLD_PX = 5;
+
 const navItems = [
   { label: "HOME", href: "#hero" },
   { label: "ABOUT", href: "#about" },
@@ -23,11 +25,21 @@ export default function Header() {
   const lenis = useContext(LenisContext);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 100);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const updateScrolled = () => {
+      const y = lenis ? lenis.scroll : window.scrollY;
+      setScrolled(y >= SCROLL_THRESHOLD_PX);
+    };
+
+    updateScrolled();
+
+    if (lenis) {
+      const unsub = lenis.on("scroll", updateScrolled);
+      return () => unsub();
+    }
+
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, [lenis]);
 
   const scrollTo = useCallback(
     (target: string) => {
@@ -54,7 +66,9 @@ export default function Header() {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-white/95 backdrop-blur-xl shadow-sm" : "bg-transparent"
+          scrolled
+            ? "border-black/10 bg-white/95 backdrop-blur-xl shadow-sm"
+            : "border-transparent bg-transparent shadow-none"
         }`}
       >
         <div className="w-full px-6 flex items-center justify-between h-18">
