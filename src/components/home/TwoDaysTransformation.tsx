@@ -43,7 +43,7 @@ export default function TwoDaysTransformation() {
       <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
         <div className="flex flex-col items-center text-center">
           <div>
-            <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
+            <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight uppercase">
               Two Days.
               <br />
               One Transformation.

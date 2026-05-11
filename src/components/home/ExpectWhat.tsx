@@ -13,7 +13,7 @@ const cards: ExpectCard[] = [
   {
     title: "Transformative Keynotes",
     description: "Ideas that reshape how you think about speaking",
-    image: "/images/journey1.png",
+    image: "/images/journey1.jpeg",
   },
   {
     title: "Breakout Masterclasses",
@@ -23,17 +23,17 @@ const cards: ExpectCard[] = [
   {
     title: "Panel Conversations",
     description: "Real dialogue between industry leaders",
-    image: "/images/journey2.png",
+    image: "/images/journey2.jpeg",
   },
   {
     title: "Awards & Gala Night",
     description: "Celebrating excellence on and off the stage",
-    image: "/images/journey3.png",
+    image: "/images/journey3.jpeg",
   },
   {
     title: "Book Launches & Displays",
     description: "Where ideas find their permanent form",
-    image: "/images/journey4.png",
+    image: "/images/journey4.jpeg",
   },
   {
     title: "Networking That Matters",
