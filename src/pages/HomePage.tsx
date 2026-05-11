@@ -2,6 +2,8 @@
 
 import WebLayout from "../components/common/WebLayout";
 import AboutSummit from "../components/home/AboutSummit";
+import CorporateIndustry from "../components/home/CorporateIndustry";
+import ExpectWhat from "../components/home/ExpectWhat";
 import GetInTouch from "../components/home/GetInTouch";
 import HeroSection from "../components/home/HeroSection";
 import JourneySoFar from "../components/home/JourneySoFar";
@@ -17,6 +19,8 @@ export default function HomePage() {
 			<HeroSection />
 			<WisdomSection />
 			<WhattoExpect />
+			<CorporateIndustry />
+			<ExpectWhat />
 			<TwoDaysTransformation />
 			<JourneySoFar />
 			<AboutSummit />

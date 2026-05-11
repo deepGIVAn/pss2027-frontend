@@ -80,3 +80,33 @@ html.lenis {
   scrollbar-width: none;
   /* Hide scrollbar for Firefox */
 }
+
+/* Journey carousel pagination (pill + dots) */
+.journey-swiper .journey-pagination {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: auto !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.journey-swiper .journey-pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.35);
+  margin: 0 !important;
+}
+
+.journey-swiper .journey-pagination .swiper-pagination-bullet-active {
+  background: rgba(255, 255, 255, 0.95);
+}
