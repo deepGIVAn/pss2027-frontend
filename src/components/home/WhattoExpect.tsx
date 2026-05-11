@@ -14,7 +14,7 @@ export default function WhattoExpect() {
   return (
     <section id="about" className="w-full bg-white text-black">
       <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-30 items-stretch">
           <div className="max-w-2xl">
             <SectionPill>About the Summit</SectionPill>
 
@@ -61,7 +61,7 @@ export default function WhattoExpect() {
           </div>
 
           <div className="w-full">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[15px] bg-black/5">
+            <div className="relative aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-[15px] bg-black/5">
               <video
                 className="absolute inset-0 h-full w-full object-cover"
                 autoPlay
@@ -80,9 +80,9 @@ export default function WhattoExpect() {
           </div>
         </div>
 
-        <div className="mt-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className="mt-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-30 items-stretch">
           <div className="order-2 lg:order-1 w-full">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[15px] bg-black/5">
+            <div className="relative aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-[15px] bg-black/5">
               <Image
                 src="/images/2nd-section.avif"
                 alt="Summit audience"

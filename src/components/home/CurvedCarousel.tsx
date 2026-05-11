@@ -10,11 +10,7 @@ const IMAGES = [
   "/images/carousel/4.webp",
   "/images/carousel/5.webp",
   "/images/carousel/6.webp",
-  "/images/carousel/7.webp",
   "/images/carousel/8.webp",
-  "/images/carousel/9.webp",
-  "/images/carousel/10.webp",
-  "/images/carousel/11.webp",
 ];
 
 interface CurvedCarouselProps {

@@ -154,9 +154,20 @@ const WisdomSlideCard = memo(function WisdomSlideCard({ item, isActive }: Wisdom
 function WisdomSection() {
   return (
     <section
-      className="relative z-[8] w-full overflow-visible bg-black-primary pt-28 pb-10"
+      className="relative z-[8] w-full overflow-visible bg-black-primary pb-10"
       aria-labelledby="wisdom-heading"
     >
+      {/* Umbrella Curve Top */}
+      <div className="absolute top-0 left-1/2 w-[140%] -translate-x-1/2 -translate-y-[99%] pointer-events-none overflow-hidden leading-[0]">
+        <svg
+          viewBox="0 0 1440 120"
+          className="w-full h-[60px] md:h-[140px] fill-black-primary"
+          preserveAspectRatio="none"
+        >
+          <path d="M0,120 C480,0 960,0 1440,120 Z" />
+        </svg>
+      </div>
+
       <div className="container relative z-10 mx-auto flex flex-col items-center px-4">
         <Image
           src="/svgs/quote.svg"
