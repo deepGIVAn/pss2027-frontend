@@ -1,0 +1,8 @@
+# Required for pnpm 10.26+ so install can run native postinstall hooks (Next.js → sharp, etc.)
+# https://pnpm.io/settings#allowbuilds
+packages:
+  - "."
+
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
