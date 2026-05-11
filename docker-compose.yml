@@ -6,7 +6,7 @@ services:
     container_name: pss_frontend
     restart: unless-stopped
     ports:
-      - "3013:3000"
+      - "3012:3000"
     env_file:
       - .env
     environment:
