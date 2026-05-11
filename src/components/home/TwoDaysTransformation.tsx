@@ -132,10 +132,10 @@ export default function TwoDaysTransformation() {
           </div>
         </div>
 
-        <p className="mt-10 text-center text-[11px] text-black/35">
+        {/* <p className="mt-10 text-center text-[11px] text-black/35">
           * Programme subject to minor changes. Final schedule will be shared
           with registered delegates.
-        </p>
+        </p> */}
       </div>
     </section>
   );

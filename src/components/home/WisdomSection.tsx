@@ -49,7 +49,7 @@ const testimonials = [
     id: 5,
     quote:
       'The best speakers I know are the best listeners. They research their audience obsessively. Every great talk begins in the homework.',
-    name: 'Mithyll dave',
+    name: 'Mithyll Dave',
     designation: 'Brand Alchemist',
     image: '/images/dave.webp',
   },
@@ -137,7 +137,7 @@ const WisdomSlideCard = memo(function WisdomSlideCard({ item, isActive }: Wisdom
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,1)_0%,rgba(0,0,0,0.91)_20%,rgba(0,0,0,0.7)_40%,rgba(0,0,0,0)_100%)]" />
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-end p-4 text-center md:p-6">
-            <p className="mb-4 max-w-[96%] text-sm font-light text-white">{item.quote}</p>
+            <p className="mb-4 max-w-[96%] text-sm font-light text-white">"{item.quote}"</p>
             <div className="space-y-1">
               <h4 className="text-lg font-semibold tracking-wide text-white md:text-xl">{item.name}</h4>
               <p className="text-[10px] font-normal tracking-[0.1em] text-[#FFFFFFD6] opacity-80">
