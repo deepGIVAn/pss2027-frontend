@@ -52,6 +52,39 @@ export default function JourneySoFar() {
           ))}
         </Swiper>
 
+        {/* Info Box */}
+        <div className="absolute right-[15%] top-1/2 -translate-y-1/2 z-10 w-full max-w-[420px] bg-white rounded-[32px] p-10 shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
+          <h5 className="text-[22px] font-light text-black/45 leading-tight mb-0.5">
+            The Venue
+          </h5>
+
+          <h2 className="text-[32px] font-regular text-black leading-tight mb-6">
+            Holiday Inn New Delhi
+          </h2>
+          
+          <p className="text-black/90 text-[15px] leading-[1.6] mb-4">
+            A former crematorium turned cultural center. Indoor stages, outdoor spaces, and the atmosphere of a design festival, not a corporate conference.
+          </p>
+           <div className="space-y-4">
+            <div className="border-t border-dotted border-[#D1D1D1] w-full" />
+            
+            <div className="space-y-1">
+              <p className="text-[18px] font-regular text-black">
+                Mayur Vihar Noida, an IHG Hotel
+              </p>
+              <p className="text-[14px] text-[#757575]">
+                110091, New Delhi
+              </p>
+            </div>
+
+            <div className="border-t border-dotted border-[#D1D1D1] w-full" />
+
+            <button className="w-full bg-[#007CBA] text-white px-8 py-3.5 rounded-full text-[15px] font-light hover:bg-[#006699] transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98]">
+              Google Maps
+            </button>
+          </div>
+        </div>
+
         <div className="absolute inset-x-0 bottom-3 flex justify-center w-full z-[1]">
           <div className="inline-flex items-center gap-2 rounded-full bg-black/45 px-3 py-2 backdrop-blur-md">
             {slides.map((_, idx) => {
