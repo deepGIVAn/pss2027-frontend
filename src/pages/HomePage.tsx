@@ -1,13 +1,27 @@
 "use client";
 
 import WebLayout from "../components/common/WebLayout";
+import AboutSummit from "../components/home/AboutSummit";
 import GetInTouch from "../components/home/GetInTouch";
 import HeroSection from "../components/home/HeroSection";
+import JourneySoFar from "../components/home/JourneySoFar";
+import Sponsors from "../components/home/Sponsors";
+import Tickets from "../components/home/Tickets";
+import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
+import WhattoExpect from "../components/home/WhattoExpect";
+import WisdomSection from "../components/home/WisdomSection";
 
 export default function HomePage() {
 	return (
 		<WebLayout>
 			<HeroSection />
+			<WisdomSection />
+			<WhattoExpect />
+			<TwoDaysTransformation />
+			<JourneySoFar />
+			<AboutSummit />
+			<Tickets />
+			<Sponsors />
 			<GetInTouch />
 		</WebLayout>
 	)
