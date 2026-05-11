@@ -35,7 +35,7 @@ const tickets: Ticket[] = [
 
 function TicketCard({ ticket }: { ticket: Ticket }) {
   return (
-    <div className="relative w-full max-w-[290px] h-full flex flex-col">
+    <div className="relative mx-auto flex h-full w-full max-w-[290px] flex-col">
       <Image
         src="/svgs/card.svg"
         alt=""
@@ -44,35 +44,34 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
         className="pointer-events-none absolute inset-0 h-full w-full opacity-100"
       />
 
-      <div className="relative h-full flex flex-col rounded-[4px] bg-white px-5 pt-7 pb-6 shadow-[0_22px_60px_rgba(0,0,0,0.45)]">
-        <div className="absolute left-1/2 top-0 h-6 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black-primary" />
-        <div className="absolute left-1/2 bottom-0 h-6 w-12 -translate-x-1/2 translate-y-1/2 rounded-full bg-black-primary" />
+      <div className="relative flex min-h-0 flex-1 flex-col rounded-[4px] bg-white px-5 pt-7 pb-6 shadow-[0_22px_60px_rgba(0,0,0,0.45)]">
+        <div className="absolute left-1/2 top-0 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black-primary" />
+        <div className="absolute left-1/2 bottom-0 h-9 w-9 -translate-x-1/2 translate-y-1/2 rounded-full bg-black-primary" />
 
-        <h3 className="text-2xl font-semibold tracking-wide text-black">
+        <h3 className="shrink-0 text-2xl font-semibold leading-snug text-black md:min-h-[4.5rem]">
           {ticket.title}
         </h3>
-        <p className="mt-3 text-[11px] leading-5 text-black/90">
-          {ticket.description}
-        </p>
-        <div className="my-5 border-t border-dotted border-black/20" />
+        <div className="mt-3 min-h-0 flex-1">
+          <p className="text-[11px] leading-5 text-black/90 line-clamp-6">
+            {ticket.description}
+          </p>
+        </div>
+        <div className="my-5 shrink-0 border-t border-dotted border-black/20" />
 
-        <p className="text-[18px] font-semibold tracking-wide text-black">
+        <p className="shrink-0 text-[18px] font-semibold tracking-wide text-black">
           {ticket.price}
         </p>
 
-
-        <p className="mt-1 text-[10px] leading-4 text-black/90">
+        <p className="mt-1 shrink-0 text-[10px] leading-4 text-black/90">
           {ticket.inclusions}
         </p>
 
-        <div className="mt-auto">
-          <button
-            type="button"
-            className="mt-6 w-full rounded-full bg-[var(--blue-primary)] py-2.5 text-[11px] font-medium text-white hover:bg-[var(--blue-primary)] transition"
-          >
-            Book Now
-          </button>
-        </div>
+        <button
+          type="button"
+          className="mt-6 w-full shrink-0 rounded-full bg-[var(--blue-primary)] py-2.5 text-[11px] font-medium text-white transition hover:bg-[var(--blue-primary)]"
+        >
+          Book Now
+        </button>
       </div>
     </div>
   );
@@ -94,7 +93,7 @@ export default function Tickets() {
           </p>
         </div>
 
-        <div className="mt-14 flex flex-col items-center gap-7 md:flex-row md:items-stretch md:justify-center md:gap-8">
+        <div className="mt-14 max-w-[940px] mx-auto grid w-full grid-cols-1 justify-items-center gap-7 md:grid-cols-3 md:gap-2 md:justify-items-stretch">
           {tickets.map((t) => (
             <TicketCard key={t.title} ticket={t} />
           ))}
