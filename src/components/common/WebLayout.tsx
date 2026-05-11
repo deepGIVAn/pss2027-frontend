@@ -1,7 +1,32 @@
+'use client';
 
+import Footer from "./Footer";
+import Header from "./Header";
+import LenisProvider from "./LenisProvider";
 
-export default function WebLayout() {
+interface WebLayoutProps {
+	children: React.ReactNode;
+	footer?: boolean;
+	user?: unknown;
+	animate?: boolean;
+	header?: boolean;
+	profile?: unknown;
+	setProfile?: (profile: unknown) => void;
+}
+
+export default function WebLayout({
+	children,
+	footer = true,
+	animate = true,
+	header = true,
+}: WebLayoutProps) {
 	return (
-		<div>WebLayout</div>
+		<LenisProvider>
+			<div className="bg-background w-screen overflow-x-clip">
+				{header && <Header />}
+				<main className="min-h-screen">{children}</main>
+				{footer && <Footer />}
+			</div>
+		</LenisProvider>
 	)
 }

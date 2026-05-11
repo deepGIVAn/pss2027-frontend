@@ -1,7 +1,11 @@
 "use client";
 
+import WebLayout from "../components/common/WebLayout";
+
 export default function HomePage() {
 	return (
-		<div>HomePage</div>
+		<WebLayout>
+			<div>hey</div>
+		</WebLayout>
 	)
 }
