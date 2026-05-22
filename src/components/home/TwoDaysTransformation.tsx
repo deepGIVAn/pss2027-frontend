@@ -96,9 +96,18 @@ export default function TwoDaysTransformation() {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5, transition: { duration: 0.2 } }}
-            className="bg-white rounded-[24px] md:rounded-[32px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300"
+            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 relative overflow-hidden"
           >
-            <div>
+            {/* Top background image */}
+            <div
+              className="absolute top-0 inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
+              style={{
+                backgroundImage: "url('/images/pss_bg_card.jpeg')",
+                maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)"
+              }}
+            />
+            <div className="relative z-10">
 
               {/* Day Label & Date */}
               <span className="text-[11px] md:text-xs tracking-[0.25em] font-bold text-black/50 uppercase">
@@ -141,9 +150,18 @@ export default function TwoDaysTransformation() {
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -5, transition: { duration: 0.2 } }}
-            className="bg-white rounded-[24px] md:rounded-[32px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300"
+            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 relative overflow-hidden"
           >
-            <div>
+            {/* Top background image */}
+            <div
+              className="absolute top-0 inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
+              style={{
+                backgroundImage: "url('/images/pss_bg_card.jpeg')",
+                maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)"
+              }}
+            />
+            <div className="relative z-10">
 
               {/* Day Label & Date */}
               <span className="text-[11px] md:text-xs tracking-[0.25em] font-bold text-black/50 uppercase">
