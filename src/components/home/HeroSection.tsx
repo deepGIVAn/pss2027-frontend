@@ -12,7 +12,7 @@ const HeroSection = () => {
       className="relative z-[5] flex min-h-screen w-full flex-col items-center bg-white pt-32"
     >
       <div className="max-w-5xl w-full flex flex-col items-center text-center z-10 px-4">
-        {/* Date & Location */}
+        {/* Date & Location
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -22,7 +22,7 @@ const HeroSection = () => {
           <span>9 - 10 JANUARY 2027</span>
           <span className="text-[10px] opacity-40">•</span>
           <span>NEW DELHI</span>
-        </motion.div>
+        </motion.div> */}
 
         {/* Main Heading */}
         <motion.h1
@@ -40,9 +40,9 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-black text-lg md:text-[21px] max-w-3xl mb-10 font-normal"
+          className="text-black text-lg md:text-[21px] max-w-4xl mb-10 font-normal"
         >
-          Where speakers get seen and corporates find voices that deliver.
+          India's Premier Professional Speakers Summit returns to New Delhi on 9–10 January 2027. Where speakers get seen and corporates find voices that deliver.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -57,26 +57,16 @@ const HeroSection = () => {
             variant="primary"
             className="uppercase text-xs"
           >
-            Apply for an Invite
+            Secure Your Seat at PSS 2027
           </Button>
           <Button
             size="lg"
             variant="primary"
             className="uppercase text-xs bg-[#1F2937] text-white hover:bg-black transition-all"
           >
-            Get Tickets
+            Bring Your Team as Corporate Delegates
           </Button>
         </motion.div>
-
-        {/* Social Proof */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="text-[11px] md:text-[13px] text-[#4B5563] font-medium"
-        >
-          <span className="font-semibold text-black">100+</span> people have already applied to buy tickets for 2027
-        </motion.p>
       </div>
 
       {/* Curved carousel: dark backing so WebGL transparency matches Wisdom section */}

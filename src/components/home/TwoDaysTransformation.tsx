@@ -34,7 +34,7 @@ export default function TwoDaysTransformation() {
       case "HIGHLIGHT":
         return "bg-rose-500/10 text-rose-700 border-rose-500/20";
       default:
-        return "bg-black/5 text-black/60 border-black/10";
+        return "bg-white/5 text-white/60 border-white/10";
     }
   };
 
@@ -59,7 +59,7 @@ export default function TwoDaysTransformation() {
         </div>
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="rounded-3xl bg-white border border-black/10 shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
+          <div className="rounded-3xl bg-[#0A2947] shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
             <div className="px-8 py-10 bg-[var(--blue-primary)] text-white">
               <div>
                 <p className="text-[11px] tracking-[0.3em] font-medium opacity-80 uppercase">
@@ -77,10 +77,10 @@ export default function TwoDaysTransformation() {
                   key={`${item.time}-${item.title}`}
                   className="px-7 py-4 flex items-center gap-5 border-b border-black/5 last:border-b-0"
                 >
-                  <span className="w-14 shrink-0 text-[11px] text-black/35 tabular-nums">
+                  <span className="w-14 shrink-0 text-[11px] text-white/80 tabular-nums">
                     {item.time}
                   </span>
-                  <span className="flex-1 text-[12px] md:text-[13px] text-black/75">
+                  <span className="flex-1 text-[12px] md:text-[13px] text-white">
                     {item.title}
                   </span>
                   <span
@@ -95,7 +95,7 @@ export default function TwoDaysTransformation() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white border border-black/10 shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
+          <div className="rounded-3xl bg-[#0A2947] shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
             <div className="px-8 py-10 bg-[var(--blue-primary)] text-white">
               <div>
                 <p className="text-[11px] tracking-[0.3em] font-medium opacity-80 uppercase">
@@ -113,10 +113,10 @@ export default function TwoDaysTransformation() {
                   key={`${item.time}-${item.title}`}
                   className="px-7 py-4 flex items-center gap-5 border-b border-black/5 last:border-b-0"
                 >
-                  <span className="w-14 shrink-0 text-[11px] text-black/35 tabular-nums">
+                  <span className="w-14 shrink-0 text-[11px] text-white/80 tabular-nums">
                     {item.time}
                   </span>
-                  <span className="flex-1 text-[12px] md:text-[13px] text-black/75">
+                  <span className="flex-1 text-[12px] md:text-[13px] text-white">
                     {item.title}
                   </span>
                   <span

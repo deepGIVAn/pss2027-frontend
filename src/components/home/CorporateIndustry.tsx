@@ -10,8 +10,6 @@ import "swiper/css";
 import Button from "../common/Button";
 
 type Speaker = {
-  name: string;
-  role: string;
   company: string;
   image: string;
   flag: string;
@@ -20,82 +18,62 @@ type Speaker = {
 
 const speakers: Speaker[] = [
   {
-    name: "Stefan Dietz",
-    role: "Keynote Speaker, Entrepreneur",
     company: "Delivery Hero",
-    image: "/images/speakers/1.png",
+    image: "/images/10.png",
     flag: "/images/flags/german-flag.avif",
     country: "Germany",
   },
   {
-    name: "Mithyll Dave",
-    role: "Brand Alchemist",
     company: "sevdesk",
-    image: "/images/speakers/2.png",
+    image: "/images/9.png",
     flag: "/images/flags/flag-of-india.webp",
     country: "India",
   },
   {
-    name: "Mike Handcock",
-    role: "President - Global Speakers",
     company: "Rare Folks",
-    image: "/images/speakers/3.png",
+    image: "/images/8.png",
     flag: "/images/flags/flag-of-south-africa.png",
     country: "South Africa",
   },
   {
-    name: "Janice B Gordon",
-    role: "The Customer Growth Expert",
     company: "Deepgram",
-    image: "/images/speakers/4.png",
+    image: "/images/7.png",
     flag: "/images/flags/flag-of-the-united-kingdom.png",
     country: "United Kingdom",
   },
   {
-    name: "Meher Anmol Gehi",
-    role: "Story Sensei",
     company: "SAP",
-    image: "/images/speakers/5.png",
+    image: "/images/6.png",
     flag: "/images/flags/flag-of-india.webp",
     country: "India",
   },
   {
-    name: "Iyaz Waheed",
-    role: "Growth Mindset Advocate",
     company: "Limen Labs",
-    image: "/images/speakers/6.png",
+    image: "/images/55.png",
     flag: "/images/flags/flag-of-maldives.png",
     country: "Maldive",
   },
   {
-    name: "Eugene Seah",
-    role: "Certified Speaking Professional",
     company: "Notion",
-    image: "/images/speakers/7.png",
+    image: "/images/4.png",
     flag: "/images/flags/flag-of-singapore.png",
     country: "Singapore",
   },
   {
-    name: "Elena Polunchukova",
-    role: "Conscious Leadership Expert",
     company: "Figma",
-    image: "/images/speakers/8.png",
+    image: "/images/3.png",
     flag: "/images/flags/flag-of-russia.jpg",
     country: "Russia",
   },
   {
-    name: "Dr. Saurabh Patil",
-    role: "Global Keynote Speaker, SPR Coach",
     company: "Spotify",
-    image: "/images/speakers/9.png",
+    image: "/images/22.png",
     flag: "/images/flags/flag-of-india.webp",
     country: "India",
   },
   {
-    name: "Dorji Dhradhul",
-    role: "Creativity Catalyst",
     company: "Klarna",
-    image: "/images/speakers/10.png",
+    image: "/images/11.png",
     flag: "/images/flags/flag-of-bhutan.png",
     country: "Bhutan",
   },
@@ -132,7 +110,7 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[15px] bg-[#F0F0F0]">
         <Image
           src={speaker.image}
-          alt={speaker.name}
+          alt={speaker.company}
           fill
           sizes="(max-width: 768px) 60vw, 200px"
           className="object-cover transition-transform duration-500 scale-[1.01] group-hover:scale-[1.03]"
@@ -140,11 +118,10 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
       </div>
 
       <div className="mt-4 px-1 relative z-[5]">
-        <p className="text-sm font-medium tracking-tight text-white">
-          {speaker.name}
+         <p className="text-xs font-medium tracking-tight text-white">
+          {speaker.country}
         </p>
-        <p className="mt-0.5 text-[11px] text-white/55">{speaker.role}</p>
-        <div className=" h-14 flex items-start justify-start mt-4">
+        <div className="h-14 flex items-start justify-start mt-2">
           <Image
             src={speaker.flag}
             alt={speaker.country}
@@ -232,7 +209,7 @@ export default function CorporateIndustry() {
               className="!overflow-visible !py-2"
             >
               {speakers.map((speaker) => (
-                <SwiperSlide key={speaker.name}>
+                <SwiperSlide key={speaker.image}>
                   <SpeakerCard speaker={speaker} />
                 </SwiperSlide>
               ))}

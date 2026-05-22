@@ -8,17 +8,21 @@ import GetInTouch from "../components/home/GetInTouch";
 import HeroSection from "../components/home/HeroSection";
 import JourneySoFar from "../components/home/JourneySoFar";
 import Sponsors from "../components/home/Sponsors";
+import Testimonial from "../components/home/Testimonial";
 import Tickets from "../components/home/Tickets";
 import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
 import WhattoExpect from "../components/home/WhattoExpect";
 import WisdomSection from "../components/home/WisdomSection";
 import YearsJourney from "../components/home/YearsJourney";
+import CurtainLoader from "../components/home/CurtainLoader";
 
 export default function HomePage() {
 	return (
 		<WebLayout>
+			<CurtainLoader />
 			<HeroSection />
 			<WisdomSection />
+			<Testimonial />
 			<WhattoExpect />
 			<CorporateIndustry />
 			<ExpectWhat />
@@ -26,9 +30,11 @@ export default function HomePage() {
 			{/* <YearsJourney /> */}
 			<JourneySoFar />
 			<AboutSummit />
+			
 			<Tickets />
 			<Sponsors />
 			<GetInTouch />
 		</WebLayout>
 	)
 }
+

@@ -1,131 +1,209 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 
-function SectionPill({ children }: { children: React.ReactNode }) {
+function ImageCard({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-black/10 px-4 py-2 text-xs font-semibold text-black/90">
-      {children}
-    </span>
+    <motion.div
+      whileHover="hover"
+      className={`relative w-full h-full overflow-hidden cursor-pointer rounded-none ${className}`}
+    >
+      <motion.div
+        variants={{
+          hover: { scale: 1.05 }
+        }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="relative w-full h-full"
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          unoptimized
+          sizes="(max-width: 768px) 50vw, 20vw"
+          className="object-cover"
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function VideoCard({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <motion.div
+      whileHover="hover"
+      className={`relative w-full h-full overflow-hidden cursor-pointer shadow-sm rounded-none ${className}`}
+    >
+      <motion.div
+        variants={{
+          hover: { scale: 1.03 }
+        }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="relative w-full h-full"
+      >
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function StatCard({
+  bgClass,
+  textColor,
+  title,
+  subtitle,
+  prefix,
+  className = ""
+}: {
+  bgClass: string;
+  textColor: string;
+  title: string;
+  subtitle: string;
+  prefix?: string;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      whileHover={{ scale: 1.02, y: -1, boxShadow: "0 8px 20px rgba(0,0,0,0.06)" }}
+      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+      className={`w-full h-full flex flex-col items-center justify-center p-3 text-center cursor-pointer shadow-sm rounded-none ${bgClass} ${className}`}
+    >
+      {prefix && (
+        <span className="text-[9px] md:text-xl font-semibold tracking-widest mb-0.5" style={{ color: textColor }}>
+          {prefix}
+        </span>
+      )}
+      <span className="text-2xl md:text-4xl lg:text-6xl font-black tracking-tight" style={{ color: textColor }}>
+        {title}
+      </span>
+      <span className="mt-0.5 text-[10px] md:text-xs lg:text-xl font-semibold tracking-wide max-w-[160px] opacity-90 leading-tight" style={{ color: textColor }}>
+        {subtitle}
+      </span>
+    </motion.div>
   );
 }
 
 export default function WhattoExpect() {
   return (
-    <section id="about" className="w-full bg-white text-black">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-30 items-stretch">
-          <div className="max-w-2xl">
-            <SectionPill>About the Summit</SectionPill>
+    <section id="expectations" className="w-full bg-white text-black py-8 md:py-16">
+      <div className="w-full">
 
-            <h2 className="mt-6 text-xl md:text-5xl font-regular leading-[58px] tracking-tight text-black">
-              WHERE INDIA&apos;S SPEAKING INDUSTRY CONVERGES
-            </h2>
+          <div className="flex flex-col items-center text-center mb-12 md:mb-16">
+          {/* <span className="subtitle-1 mb-3">TESTIMONIALS</span> */}
+         <h2 className="text-3xl md:text-5xl font-regular leading-tight tracking-tight text-black uppercase">
+            PSS 2027 at a Glance
+          </h2>
+        </div> 
 
-            <p className="mt-6 text-sm leading-6 text-black/90">
-              The Professional Speakers Summit is India&apos;s most significant
-              gathering for <b>professional speakers, trainers, coaches, and thought
-              leaders</b>. Since its inception in 2023, PSS has grown from a modest
-              gathering into the definitive platform where speaking careers are
-              accelerated and corporate speaking engagements are born.
-            </p>
+        {/* Exact 7-Column, 4-Row Grid Parent with absolute position mapping */}
+        <div className="grid grid-cols-2 md:grid-cols-7 md:grid-rows-4 gap-2 md:gap-4 w-full md:aspect-[7/4] bg-white rounded-none">
 
-            <p className="mt-6 text-sm leading-6 text-black/90">
-              Each edition brings together India&apos;s finest voices with global
-              speaker experts for two days of transformative keynotes, hands-on
-              masterclasses, panel conversations, and unparalleled networking.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-end gap-x-12 gap-y-6">
-              <div>
-                <p className="text-2xl md:text-3xl font-light tracking-tight text-black">
-                  5<span className="align-middle text-lg md:text-xl">th</span>
-                </p>
-                <p className="mt-1 text-xs text-black/45">Edition</p>
-              </div>
-
-              <div>
-                <p className="text-2xl md:text-3xl font-light tracking-tight text-black">
-                  15+
-                </p>
-                <p className="mt-1 text-xs text-black/45">Global Experts</p>
-              </div>
-
-              <div>
-                <p className="text-2xl md:text-3xl font-light tracking-tight text-black">
-                  500+
-                </p>
-                <p className="mt-1 text-xs text-black/45">Delegates</p>
-              </div>
-            </div>
+          {/* Card 1: Video (col-start-1 col-end-4 row-start-1 row-end-3) */}
+          <div className="col-span-2 md:col-start-1 md:col-end-4 md:row-start-1 md:row-end-3 h-[220px] md:h-auto">
+            <VideoCard src="/videos/where-india-speaking-industry-converges.mp4" />
           </div>
 
-          <div className="w-full">
-            <div className="relative aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-[15px] bg-black/5">
-              <video
-                className="absolute inset-0 h-full w-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Summit highlights — where India's speaking industry converges"
-              >
-                <source
-                  src="/videos/where-india-speaking-industry-converges.mp4"
-                  type="video/mp4"
-                />
-              </video>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-30 items-stretch">
-          <div className="order-2 lg:order-1 w-full">
-            <div className="relative aspect-[16/9] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-[15px] bg-black/5">
-              <Image
-                src="/images/2nd-section.avif"
-                alt="Summit audience"
-                fill
-                sizes="(max-width: 1024px) 92vw, 720px"
-                className="object-cover"
-              />
-            </div>
+          {/* Card 2: Stat "100+ Talks" (col-start-4 col-end-5 row-start-1 row-end-2) */}
+          <div className="col-span-1 md:col-start-4 md:col-end-5 md:row-start-1 md:row-end-2 h-[110px] md:h-auto">
+            <StatCard
+              bgClass="bg-gradient-to-r from-[#EAF5DA] to-[#A2C584]"
+              textColor="#0F131A"
+              title="100+"
+              subtitle="Talks and workshops"
+            />
           </div>
 
-          <div className="order-1 lg:order-2 max-w-2xl lg:ml-auto text-center lg:text-left">
-            <div className="flex justify-center lg:justify-end">
-              <SectionPill>The Organising Body</SectionPill>
-            </div>
-
-            <h3 className="mt-6 text-xl md:text-5xl font-regular leading-[58px] tracking-tight text-black text-end">
-              THE VOICE OF PROFESSIONAL SPEAKING IN INDIA
-            </h3>
-
-            <p className="mt-6 text-sm leading-7 text-black/90 text-end">
-              The Professional Speakers Association of India (PSAI) is the
-              national body representing professional speakers across the
-              country. Our mission is simple: elevate the speaking profession in
-              India to global standards.
-            </p>
-
-            <p className="mt-6 text-sm leading-7 text-black/90 text-end">
-              We do this by creating platforms like PSS, fostering a community
-              of practice, setting ethical standards, and connecting our members
-              with corporate opportunities. When a company in India needs a
-              voice that delivers, PSAI is where they look first.
-            </p>
-
-            <div className="mt-10 flex justify-center lg:justify-end">
-              <a
-                href="#inquiry"
-                className="inline-flex items-center gap-5 text-sm font-medium text-[var(--blue-primary)] hover:brightness-110 transition"
-              >
-                <span>Join the PSAI community</span>
-                <span className="h-px w-8 bg-[var(--blue-primary)]/80" />
-              </a>
-            </div>
+          {/* Card 3: Image (col-start-5 col-end-7 row-start-1 row-end-2) */}
+          <div className="col-span-1 md:col-start-5 md:col-end-7 md:row-start-1 md:row-end-2 h-[110px] md:h-auto">
+            <ImageCard src="/images/card2.avif" alt="Summit social bonfire gathering" />
           </div>
+
+          {/* Card 4: Image (col-start-7 col-end-8 row-start-1 row-end-2) */}
+          <div className="col-span-1 md:col-start-7 md:col-end-8 md:row-start-1 md:row-end-2 h-[110px] md:h-auto">
+            <ImageCard src="/images/expect-masterclass.jpg" alt="Hands-on interactive masterclass session" />
+          </div>
+
+          {/* Card 5: Image (col-start-4 col-end-6 row-start-2 row-end-3) */}
+          <div className="col-span-1 md:col-start-4 md:col-end-6 md:row-start-2 md:row-end-3 h-[110px] md:h-auto">
+            <ImageCard src="/images/card7.webp" alt="Summit amphitheater stage" />
+          </div>
+
+          {/* Card 6: Video (col-start-6 col-end-8 row-start-2 row-end-4) */}
+          <div className="col-span-2 md:col-start-6 md:col-end-8 md:row-start-2 md:row-end-4 h-[220px] md:h-auto">
+            <ImageCard src="/images/card9.webp" alt="Keynote session panel speakers" />
+          </div>
+
+          {/* Card 7: Image (col-start-1 col-end-2 row-start-3 row-end-4) */}
+          <div className="col-span-1 md:col-start-1 md:col-end-2 md:row-start-3 md:row-end-4 h-[110px] md:h-auto">
+            <ImageCard src="/images/card5.avif" alt="Summit dynamic stage lights" />
+          </div>
+
+          {/* Card 8: Stat "1,800+ Attendees" (col-start-2 col-end-4 row-start-3 row-end-4) */}
+          <div className="col-span-1 md:col-start-2 md:col-end-4 md:row-start-3 md:row-end-4 h-[110px] md:h-auto">
+            <StatCard
+              bgClass="bg-gradient-to-r from-[#FDF6CE] to-[#F9E179]"
+              textColor="#2C2F3D"
+              title="1,800+"
+              subtitle="attendees"
+            />
+          </div>
+
+          {/* Card 9: Image (col-start-4 col-end-5 row-start-3 row-end-4) */}
+          <div className="col-span-1 md:col-start-4 md:col-end-5 md:row-start-3 md:row-end-4 h-[110px] md:h-auto">
+            <ImageCard src="/images/card1.avif" alt="Speaker on stage" />
+          </div>
+
+          {/* Card 10: Stat "150+ Speakers" (col-start-5 col-end-6 row-start-3 row-end-4) */}
+          <div className="col-span-1 md:col-start-5 md:col-end-6 md:row-start-3 md:row-end-4 h-[110px] md:h-auto">
+            <StatCard
+              bgClass="bg-gradient-to-r from-[#CBFAFC] to-[#99E8EB]"
+              textColor="#2B2D3D"
+              title="150+"
+              subtitle="World-class speakers"
+            />
+          </div>
+
+          {/* Card 11: Image (col-start-1 col-end-3 row-start-4 row-end-5) */}
+          <div className="col-span-2 md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
+            <ImageCard src="/images/card3.avif" alt="Keynote session panel speakers" />
+          </div>
+
+          {/* Card 12: Stat "80+ Countries" (col-start-3 col-end-4 row-start-4 row-end-5) */}
+          <div className="col-span-1 md:col-start-3 md:col-end-4 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
+            <StatCard
+              bgClass="bg-gradient-to-r from-[#FDC78C] to-[#F39B6B]"
+              textColor="#292E37"
+              prefix="Representing"
+              title="80+"
+              subtitle="Countries"
+            />
+          </div>
+
+          {/* Card 13: Image (col-start-4 col-end-6 row-start-4 row-end-5) */}
+          <div className="col-span-1 md:col-start-4 md:col-end-6 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
+            <ImageCard src="/images/card6.webp" alt="Crowd attending panel discussions" />
+          </div>
+
+          {/* Card 14: Image (col-start-6 col-end-7 row-start-4 row-end-5) */}
+          <div className="col-span-1 md:col-start-6 md:col-end-7 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
+            <ImageCard src="/images/sandeep.webp" alt="Sandeep speaking on stage" />
+          </div>
+
+          {/* Card 15: Image (col-start-7 col-end-8 row-start-4 row-end-5) */}
+          <div className="col-span-1 md:col-start-7 md:col-end-8 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
+            <ImageCard src="/images/card4.avif" alt="Summit attendees celebration" />
+          </div>
+
         </div>
       </div>
     </section>

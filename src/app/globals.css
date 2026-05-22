@@ -115,3 +115,23 @@ html.lenis {
 .subtitle-1 {
   @apply text-[#1D2324B2] text-xs uppercase font-medium tracking-[0.3em];
 }
+
+/* Brand Accent Line with three colors (30% #007CBA, 40% #0A2947, 30% #007CBA) */
+.brand-accent-line {
+  background: linear-gradient(to right, #007CBA 0%, #007CBA 35%, #0A2947 35%, #0A2947 65%, #007CBA 65%, #007CBA 100%);
+}
+
+@media (min-width: 768px) {
+  .brand-accent-line {
+    background: linear-gradient(to bottom, #007CBA 0%, #007CBA 30%, #0A2947 30%, #0A2947 65%, #007CBA 65%, #007CBA 100%);
+  }
+}
+
+/* Curtain scroll locking overrides */
+html.curtain-locked,
+html.curtain-locked body {
+  overflow: hidden !important;
+  height: 100% !important;
+  position: fixed !important;
+  width: 100% !important;
+}
