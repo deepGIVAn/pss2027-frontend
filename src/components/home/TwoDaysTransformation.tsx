@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 export default function TwoDaysTransformation() {
   const day1 = [
     { time: "08:00", title: "Registration & Welcome Coffee", tag: "SOCIAL" },
@@ -42,36 +40,9 @@ export default function TwoDaysTransformation() {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 15,
-      },
-    },
-  };
-
   return (
     <section id="programme" className="w-full bg-[#F6F6F6] py-12 md:py-20 px-4 md:px-16">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={containerVariants}
+      <div
         className="mx-auto w-full bg-black-primary rounded-[24px] md:rounded-[40px] px-6 py-12 md:px-16 md:py-20 text-white relative overflow-hidden shadow-xl"
       >
 
@@ -93,10 +64,8 @@ export default function TwoDaysTransformation() {
         {/* Cards Grid */}
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch relative z-10">
           {/* Left Card - Day 1 */}
-          <motion.div
-            variants={itemVariants}
-            whileHover={{ y: -5, transition: { duration: 0.2 } }}
-            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 relative overflow-hidden"
+          <div
+            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden"
           >
             {/* Top background image */}
             <div
@@ -144,13 +113,11 @@ export default function TwoDaysTransformation() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Card - Day 2 */}
-          <motion.div
-            variants={itemVariants}
-            whileHover={{ y: -5, transition: { duration: 0.2 } }}
-            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 relative overflow-hidden"
+          <div
+            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden"
           >
             {/* Top background image */}
             <div
@@ -198,10 +165,10 @@ export default function TwoDaysTransformation() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-      </motion.div>
+      </div>
     </section>
   );
 }
