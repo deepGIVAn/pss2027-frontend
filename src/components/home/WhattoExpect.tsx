@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { Anton } from "next/font/google";
 import { motion } from "framer-motion";
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+});
 
 function ImageCard({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
@@ -83,7 +89,10 @@ function StatCard({
           {prefix}
         </span>
       )}
-      <span className="text-2xl md:text-4xl lg:text-6xl font-black tracking-tight" style={{ color: textColor }}>
+      <span
+        className={`${anton.className} text-2xl md:text-4xl lg:text-6xl`}
+        style={{ color: textColor }}
+      >
         {title}
       </span>
       <span className="mt-0.5 text-[10px] md:text-xs lg:text-xl font-semibold tracking-wide max-w-[160px] opacity-90 leading-tight" style={{ color: textColor }}>
