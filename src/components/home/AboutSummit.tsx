@@ -49,9 +49,9 @@ export default function AboutSummit() {
           PAST PSS EVENTS
         </h2>
 
-        <div className="mt-10 overflow-hidden max-w-3xl mx-auto rounded-2xl bg-zinc-900 shadow-[0_24px_80px_rgba(0,0,0,0.18)] md:mt-14 md:rounded-3xl">
+        <div className="mt-10 overflow-hidden max-w-4xl mx-auto rounded-2xl bg-zinc-900 shadow-[0_24px_80px_rgba(0,0,0,0.18)] md:mt-14 md:rounded-3xl">
           <div className="flex flex-col lg:flex-row">
-            <aside className="flex w-full flex-col gap-1 border-b border-white/10 p-3 sm:p-4 lg:w-[min(100%,320px)] lg:border-b-0 lg:border-r lg:border-white/10">
+            <aside className="flex w-full flex-col gap-4 border-b border-white/10 p-3 sm:p-4 lg:w-[min(100%,320px)] lg:border-b-0 lg:border-r lg:border-white/10">
               {talks.map((talk) => {
                 const isActive = talk.id === activeId;
                 return (
