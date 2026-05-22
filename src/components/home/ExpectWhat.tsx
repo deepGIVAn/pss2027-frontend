@@ -19,34 +19,34 @@ type ExpectCard = {
 
 const cards: ExpectCard[] = [
   {
-    title: "Transformative Keynotes",
-    description: "Ideas that reshape how you think about speaking",
-    image: "/images/journey1.jpeg",
-  },
-  {
-    title: "Breakout Masterclasses",
-    description: "Hands-on learning from the best in the world",
-    image: "/images/expect-masterclass.jpg",
-  },
-  {
-    title: "Panel Conversations",
-    description: "Real dialogue between industry leaders",
-    image: "/images/journey2.jpeg",
-  },
-  {
-    title: "Awards & Gala Night",
-    description: "Celebrating excellence on and off the stage",
-    image: "/images/journey3.jpeg",
-  },
-  {
     title: "Book Launches & Displays",
     description: "Where ideas find their permanent form",
-    image: "/images/journey4.jpeg",
+    image: "/images/pss/55.avif",
   },
   {
     title: "Networking That Matters",
     description: "Connections that outlast the event",
-    image: "/images/2nd-section.avif",
+    image: "/images/pss/66.avif",
+  },
+  {
+    title: "Transformative Keynotes",
+    description: "Ideas that reshape how you think about speaking",
+    image: "/images/pss/11.avif",
+  },
+  {
+    title: "Breakout Masterclasses",
+    description: "Hands-on learning from the best in the world",
+    image: "/images/pss/22.avif",
+  },
+  {
+    title: "Panel Conversations",
+    description: "Real dialogue between industry leaders",
+    image: "/images/pss/33.avif",
+  },
+  {
+    title: "Awards & Gala Night",
+    description: "Celebrating excellence on and off the stage",
+    image: "/images/pss/44.avif",
   },
 ];
 
@@ -135,7 +135,7 @@ function ExpectCardTile({
       transition={{ type: "spring", stiffness: 380, damping: 28 }}
       whileTap={{ scale: 0.99 }}
       onClick={() => onClick(index)}
-      className={`relative min-h-[400px] cursor-pointer overflow-hidden rounded-[15px] bg-black/5 shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 ${isActive ? "ring-2 ring-black/10 scale-[1.01]" : "opacity-100"
+      className={`relative min-h-[320px] cursor-pointer overflow-hidden rounded-[15px] bg-black/5 shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 ${isActive ? "ring-2 ring-black/10 scale-[1.01]" : "opacity-100"
         }`}
       style={{ willChange: "transform" }}
     >
@@ -150,11 +150,12 @@ function ExpectCardTile({
           alt={card.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover"
+          className="object-contain"
+          unoptimized={true}
         />
       </motion.div>
 
-      <motion.div
+      {/* <motion.div
         variants={cardShade}
         transition={{ duration: 0.35 }}
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
@@ -172,7 +173,7 @@ function ExpectCardTile({
         <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-white/85 md:text-sm">
           {card.description}
         </p>
-      </motion.div>
+      </motion.div> */}
     </motion.article>
   );
 }
