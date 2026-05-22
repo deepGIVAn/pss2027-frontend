@@ -1,5 +1,7 @@
 "use client";
 
+import { motion } from "framer-motion";
+
 export default function TwoDaysTransformation() {
   const day1 = [
     { time: "08:00", title: "Registration & Welcome Coffee", tag: "SOCIAL" },
@@ -26,119 +28,163 @@ export default function TwoDaysTransformation() {
   const tagClass = (tag: string) => {
     switch (tag) {
       case "KEYNOTE":
-        return "bg-blue-primary/10 text-blue-primary border-blue-primary/20";
+        return "bg-blue-50 text-blue-600 border-blue-100";
       case "WORKSHOP":
-        return "bg-emerald-500/10 text-emerald-700 border-emerald-500/20";
+        return "bg-emerald-50 text-emerald-700 border-emerald-100";
       case "PANEL":
-        return "bg-violet-500/10 text-violet-700 border-violet-500/20";
+        return "bg-violet-50 text-violet-700 border-violet-100";
       case "INSIGHT":
-        return "bg-amber-500/10 text-amber-700 border-amber-500/20";
+        return "bg-amber-50 text-amber-700 border-amber-100";
       case "HIGHLIGHT":
-        return "bg-rose-500/10 text-rose-700 border-rose-500/20";
+        return "bg-rose-50 text-rose-700 border-rose-100";
       default:
-        return "bg-white/5 text-white/60 border-white/10";
+        return "bg-black/5 text-black/60 border-black/10";
     }
   };
 
-  return (
-    <section id="programme" className="w-full bg-[#F6F6F6] text-black">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
-        <div className="flex flex-col items-center text-center">
-          <div>
-            <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight uppercase">
-              Two Days.
-              <br />
-              One Transformation.
-            </h2>
-          </div>
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+      },
+    },
+  };
 
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 15,
+      },
+    },
+  };
+
+  return (
+    <section id="programme" className="w-full bg-[#F6F6F6] py-12 md:py-20 px-4 md:px-16">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={containerVariants}
+        className="mx-auto w-full bg-black-primary rounded-[24px] md:rounded-[40px] px-6 py-12 md:px-16 md:py-20 text-white relative overflow-hidden shadow-xl"
+      >
+
+        {/* Header Section */}
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 md:mb-16 relative z-10">
+          <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight uppercase">
+            Two Days.
+            <br />
+            One Transformation.
+          </h2>
           <div className="mt-6">
-            <p className=" text-sm leading-6 text-black/90 max-w-2xl mx-auto">
+            <p className=" text-sm leading-6 text-white max-w-2xl mx-auto">
               A carefully curated two-day journey designed to level up every
               aspect of your speaking career.
             </p>
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="rounded-3xl bg-[#0A2947] shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
-            <div className="px-8 py-10 bg-[var(--blue-primary)] text-white">
-              <div>
-                <p className="text-[11px] tracking-[0.3em] font-medium opacity-80 uppercase">
-                  DAY 1
-                </p>
-                <p className="mt-2 text-2xl font-light tracking-tight uppercase">
-                  January 9, 2027
-                </p>
+        {/* Cards Grid */}
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch relative z-10">
+          {/* Left Card - Day 1 */}
+          <motion.div
+            variants={itemVariants}
+            whileHover={{ y: -5, transition: { duration: 0.2 } }}
+            className="bg-white rounded-[24px] md:rounded-[32px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300"
+          >
+            <div>
+
+              {/* Day Label & Date */}
+              <span className="text-[11px] md:text-xs tracking-[0.25em] font-bold text-black/50 uppercase">
+                DAY 1
+              </span>
+              <h3 className="text-2xl md:text-3xl font-extrabold text-black-primary leading-snug tracking-tight mt-1">
+                January 9, 2027
+              </h3>
+
+              {/* Divider */}
+              <div className="border-t border-black/10 my-6"></div>
+
+              {/* Schedule List */}
+              <div className="flex flex-col gap-4">
+                {day1.map((item) => (
+                  <div key={`${item.time}-${item.title}`} className="flex items-start gap-4 py-2 border-b border-black/5 last:border-b-0 last:pb-0">
+                    {/* Time block */}
+                    <div className="flex items-center gap-1.5 shrink-0 w-[70px] text-black/70">
+                      <svg className="w-3.5 h-3.5 text-black/45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" />
+                      </svg>
+                      <span className="text-[13px] font-semibold tabular-nums">{item.time}</span>
+                    </div>
+                    {/* Title */}
+                    <span className="flex-1 text-[13px] md:text-[14px] text-black/85 leading-relaxed font-normal">
+                      {item.title}
+                    </span>
+                    {/* Tag */}
+                    <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[9px] font-semibold tracking-wider ${tagClass(item.tag)}`}>
+                      {item.tag}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
+          </motion.div>
 
+          {/* Right Card - Day 2 */}
+          <motion.div
+            variants={itemVariants}
+            whileHover={{ y: -5, transition: { duration: 0.2 } }}
+            className="bg-white rounded-[24px] md:rounded-[32px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300"
+          >
             <div>
-              {day1.map((item) => (
-                <div
-                  key={`${item.time}-${item.title}`}
-                  className="px-7 py-4 flex items-center gap-5 border-b border-black/5 last:border-b-0"
-                >
-                  <span className="w-14 shrink-0 text-[11px] text-white/80 tabular-nums">
-                    {item.time}
-                  </span>
-                  <span className="flex-1 text-[12px] md:text-[13px] text-white">
-                    {item.title}
-                  </span>
-                  <span
-                    className={`shrink-0 rounded-full border px-3 py-1 text-[10px] tracking-wide ${tagClass(
-                      item.tag
-                    )}`}
-                  >
-                    {item.tag}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
 
-          <div className="rounded-3xl bg-[#0A2947] shadow-[0_20px_60px_rgba(0,0,0,0.06)] overflow-hidden">
-            <div className="px-8 py-10 bg-[var(--blue-primary)] text-white">
-              <div>
-                <p className="text-[11px] tracking-[0.3em] font-medium opacity-80 uppercase">
-                  DAY 2
-                </p>
-                <p className="mt-2 text-2xl font-light tracking-tight uppercase">
-                  January 10, 2027
-                </p>
+              {/* Day Label & Date */}
+              <span className="text-[11px] md:text-xs tracking-[0.25em] font-bold text-black/50 uppercase">
+                DAY 2
+              </span>
+              <h3 className="text-2xl md:text-3xl font-extrabold text-black-primary leading-snug tracking-tight mt-1">
+                January 10, 2027
+              </h3>
+
+              {/* Divider */}
+              <div className="border-t border-black/10 my-6"></div>
+
+              {/* Schedule List */}
+              <div className="flex flex-col gap-4">
+                {day2.map((item) => (
+                  <div key={`${item.time}-${item.title}`} className="flex items-start gap-4 py-2 border-b border-black/5 last:border-b-0 last:pb-0">
+                    {/* Time block */}
+                    <div className="flex items-center gap-1.5 shrink-0 w-[70px] text-black/70">
+                      <svg className="w-3.5 h-3.5 text-black/45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" />
+                      </svg>
+                      <span className="text-[13px] font-semibold tabular-nums">{item.time}</span>
+                    </div>
+                    {/* Title */}
+                    <span className="flex-1 text-[13px] md:text-[14px] text-black/85 leading-relaxed font-normal">
+                      {item.title}
+                    </span>
+                    {/* Tag */}
+                    <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[9px] font-semibold tracking-wider ${tagClass(item.tag)}`}>
+                      {item.tag}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
-
-            <div>
-              {day2.map((item) => (
-                <div
-                  key={`${item.time}-${item.title}`}
-                  className="px-7 py-4 flex items-center gap-5 border-b border-black/5 last:border-b-0"
-                >
-                  <span className="w-14 shrink-0 text-[11px] text-white/80 tabular-nums">
-                    {item.time}
-                  </span>
-                  <span className="flex-1 text-[12px] md:text-[13px] text-white">
-                    {item.title}
-                  </span>
-                  <span
-                    className={`shrink-0 rounded-full border px-3 py-1 text-[10px] tracking-wide ${tagClass(
-                      item.tag
-                    )}`}
-                  >
-                    {item.tag}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* <p className="mt-10 text-center text-[11px] text-black/35">
-          * Programme subject to minor changes. Final schedule will be shared
-          with registered delegates.
-        </p> */}
-      </div>
+      </motion.div>
     </section>
   );
 }
+

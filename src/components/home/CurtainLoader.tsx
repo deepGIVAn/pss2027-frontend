@@ -45,14 +45,14 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
   }, []);
 
   useEffect(() => {
-    if (isVisible && !isExiting) {
+    if (isVisible) {
       lockScroll();
       lenis?.stop();
       return;
     }
     unlockScroll();
     lenis?.start();
-  }, [isVisible, isExiting, lenis]);
+  }, [isVisible, lenis]);
 
   const handleLogoComplete = () => {
     if (logoDoneRef.current) return;
