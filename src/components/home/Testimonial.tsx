@@ -109,18 +109,18 @@ export default function Testimonial() {
             {testimonials.map((item, idx) => {
               const isSlideActive = idx === active;
               return (
-                <SwiperSlide key={item.id} className="transition-opacity duration-300">
+                <SwiperSlide key={item.id} className="transition-opacity duration-100">
                   <motion.div
                     initial={{ opacity: 0.8, scale: 0.98 }}
                     animate={{
                       opacity: isSlideActive ? 1 : 1,
                       scale: isSlideActive ? 1 : 0.96,
                     }}
-                    transition={{ duration: 0.4 }}
-                    className="relative overflow-hidden bg-white border border-gray-300 rounded-xl p-2 md:p-4 flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8 shadow-[0_15px_40px_rgba(0,0,0,0.03)] min-h-[220px]"
+                    transition={{ duration: 0.1 }}
+                    className="relative overflow-hidden bg-white border border-gray-300 rounded-xl p-2 md:p-4 flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8 shadow-[0_15px_40px_rgba(0,0,0,0.03)] min-h-[220px] group"
                   >
                     {/* Brand watermark background pattern */}
-                    <div className="absolute right-[-4%] bottom-[55%] w-[180px] h-[180px] md:w-[240px] md:h-[100px] opacity-[0.1] pointer-events-none select-none z-0">
+                    <div className="absolute -right-10 bottom-4 w-[180px] h-[180px] md:w-[240px] md:h-[100px] opacity-[0.1] group-hover:opacity-[0.5] transition-opacity duration-100 pointer-events-none select-none z-0">
                       <Image
                         src="/images/logo2.png"
                         alt=""
@@ -128,6 +128,9 @@ export default function Testimonial() {
                         className="object-contain"
                         unoptimized
                       />
+                    </div>
+
+                    <div className="absolute w-16 h-16 bg-[#0A2947] top-0 right-0 translate-x-1/2 -translate-y-1/2 rotate-[45deg]">
                     </div>
 
                     {/* Left: Speaker Image */}
@@ -156,7 +159,7 @@ export default function Testimonial() {
                           {item.name}
                         </cite>
                         <span className="text-xs text-[#757575] mt-0.5 block">
-                          {item.role}, {item.company}
+                          {item.role}
                         </span>
                       </div>
                     </div>
@@ -177,7 +180,7 @@ export default function Testimonial() {
                   aria-label={`Go to testimonial slide ${idx + 1}`}
                   aria-current={isActive}
                   onClick={() => swiperRef.current?.slideToLoop(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
+                  className={`h-2 rounded-full transition-all duration-100 ${
                     isActive ? "w-6 bg-[#007CBA]" : "w-2 bg-gray-300 hover:bg-gray-400"
                   }`}
                 />

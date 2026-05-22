@@ -26,7 +26,7 @@ function ImageCard({ src, alt, className = "" }: { src: string; alt: string; cla
           src={src}
           alt={alt}
           fill
-          unoptimized
+          unoptimized={true}
           sizes="(max-width: 768px) 50vw, 20vw"
           className="object-cover"
         />
@@ -139,7 +139,7 @@ export default function WhattoExpect() {
 
           {/* Card 4: Image (col-start-7 col-end-8 row-start-1 row-end-2) */}
           <div className="col-span-1 md:col-start-7 md:col-end-8 md:row-start-1 md:row-end-2 h-[110px] md:h-auto">
-            <ImageCard src="/images/expect-masterclass.jpg" alt="Hands-on interactive masterclass session" />
+            <ImageCard src="/images/rightcorner.webp" alt="Hands-on interactive masterclass session" />
           </div>
 
           {/* Card 5: Image (col-start-4 col-end-6 row-start-2 row-end-3) */}
@@ -205,12 +205,12 @@ export default function WhattoExpect() {
 
           {/* Card 14: Image (col-start-6 col-end-7 row-start-4 row-end-5) */}
           <div className="col-span-1 md:col-start-6 md:col-end-7 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
-            <ImageCard src="/images/sandeep.webp" alt="Sandeep speaking on stage" />
+            <ImageCard src="/images/sndlast.webp" alt="Sandeep speaking on stage" />
           </div>
 
           {/* Card 15: Image (col-start-7 col-end-8 row-start-4 row-end-5) */}
           <div className="col-span-1 md:col-start-7 md:col-end-8 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
-            <ImageCard src="/images/card4.avif" alt="Summit attendees celebration" />
+            <ImageCard src="/images/lastcorner.jpeg" alt="Summit attendees celebration" />
           </div>
 
         </div>
