@@ -1,6 +1,6 @@
 "use client";
 
-import WebLayout from "../components/common/WebLayout";
+import HomeLayout from "../components/home/HomeLayout";
 import AboutSummit from "../components/home/AboutSummit";
 import CorporateIndustry from "../components/home/CorporateIndustry";
 import ExpectWhat from "../components/home/ExpectWhat";
@@ -14,26 +14,23 @@ import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
 import WhattoExpect from "../components/home/WhattoExpect";
 import WisdomSection from "../components/home/WisdomSection";
 import YearsJourney from "../components/home/YearsJourney";
-import CurtainLoader from "../components/home/CurtainLoader";
 
 export default function HomePage() {
-	return (
-		<WebLayout>
-			<CurtainLoader />
-			<HeroSection />
-			<WisdomSection />
-			<Testimonial />
-			<WhattoExpect />
-			<CorporateIndustry />
-			<ExpectWhat />
-			<TwoDaysTransformation />
-			{/* <YearsJourney /> */}
-			<JourneySoFar />
-			<AboutSummit />
-			<Tickets />
-			<Sponsors />
-			<GetInTouch />
-		</WebLayout>
-	)
+  return (
+    <HomeLayout>
+      <HeroSection />
+      <WisdomSection />
+      <Testimonial />
+      <WhattoExpect />
+      <CorporateIndustry />
+      <ExpectWhat />
+      <TwoDaysTransformation />
+      {/* <YearsJourney /> */}
+      <JourneySoFar />
+      <AboutSummit />
+      <Tickets />
+      <Sponsors />
+      <GetInTouch />
+    </HomeLayout>
+  );
 }
-

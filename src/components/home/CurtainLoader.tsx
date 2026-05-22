@@ -1,23 +1,12 @@
 "use client";
 
-import React, { useContext, useLayoutEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
+import { motion } from "framer-motion";
 import { LenisContext } from "../common/LenisProvider";
 
-function removeSsrCover() {
-  document.getElementById("curtain-ssr-cover")?.remove();
-}
-
-function revealPage() {
-  document.documentElement.classList.remove("curtain-pending");
-}
-
-function dismissCurtain() {
-  removeSsrCover();
-  revealPage();
-  document.documentElement.classList.remove("curtain-locked");
-}
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_CURTAIN = [0.65, 0, 0.35, 1] as const;
 
 function shouldPlayCurtain() {
   const hasSeen = sessionStorage.getItem("pss2027_curtain_seen");
@@ -25,96 +14,100 @@ function shouldPlayCurtain() {
   return !hasSeen || isPreview;
 }
 
-export default function CurtainLoader() {
+function lockScroll() {
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+}
+
+function unlockScroll() {
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
+}
+
+type CurtainLoaderProps = {
+  children: React.ReactNode;
+};
+
+export default function CurtainLoader({ children }: CurtainLoaderProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const curtainRef = useRef<HTMLDivElement>(null);
-  const logoWrapRef = useRef<HTMLDivElement>(null);
-  const completedRef = useRef(false);
+  const [isExiting, setIsExiting] = useState(false);
+  const [contentRevealed, setContentRevealed] = useState(false);
+  const logoDoneRef = useRef(false);
   const lenis = useContext(LenisContext);
 
   useLayoutEffect(() => {
     if (!shouldPlayCurtain()) {
-      dismissCurtain();
+      setContentRevealed(true);
       return;
     }
-
-    document.documentElement.classList.add("curtain-locked", "curtain-pending");
+    logoDoneRef.current = false;
     setIsVisible(true);
   }, []);
 
-  useLayoutEffect(() => {
-    if (!isVisible) {
-      document.documentElement.classList.remove("curtain-locked");
-      lenis?.start();
+  useEffect(() => {
+    if (isVisible && !isExiting) {
+      lockScroll();
+      lenis?.stop();
       return;
     }
+    unlockScroll();
+    lenis?.start();
+  }, [isVisible, isExiting, lenis]);
 
-    document.documentElement.classList.add("curtain-locked");
-    lenis?.stop();
+  const handleLogoComplete = () => {
+    if (logoDoneRef.current) return;
+    logoDoneRef.current = true;
+    setContentRevealed(true);
+    setIsExiting(true);
+  };
 
-    const curtain = curtainRef.current;
-    const logo = logoWrapRef.current;
-    if (!curtain || !logo) return;
+  const handleCurtainComplete = () => {
+    sessionStorage.setItem("pss2027_curtain_seen", "true");
+    setIsVisible(false);
+    setIsExiting(false);
+  };
 
-    removeSsrCover();
-    completedRef.current = false;
-
-    const ctx = gsap.context(() => {
-      gsap.set(logo, { opacity: 0, scale: 0.9 });
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          completedRef.current = true;
-          sessionStorage.setItem("pss2027_curtain_seen", "true");
-          setIsVisible(false);
-        },
-      });
-
-      tl.to(logo, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.75,
-        ease: "power2.out",
-      });
-
-      tl.to({}, { duration: 0.2 });
-
-      tl.to(curtain, {
-        yPercent: -100,
-        duration: 0.95,
-        ease: "power3.inOut",
-        onStart: () => {
-          revealPage();
-        },
-      });
-    }, curtain);
-
-    return () => {
-      if (!completedRef.current) ctx.revert();
-    };
-  }, [isVisible, lenis]);
-
-  if (!isVisible) return null;
+  const hideContent = isVisible && !contentRevealed;
 
   return (
-    <div
-      ref={curtainRef}
-      className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#0A0B11] will-change-transform"
-      style={{ transform: "translate3d(0, 0%, 0)" }}
-    >
-      <div
-        ref={logoWrapRef}
-        className="relative flex flex-col items-center justify-center px-6 opacity-0"
-      >
-        <Image
-          src="/images/logo.png"
-          alt="PSS 2027 Logo"
-          width={280}
-          height={93}
-          priority
-          unoptimized
-          className="h-auto w-48 sm:w-60 md:w-72"
-        />
+    <div className="relative">
+      {isVisible && (
+        <motion.div
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#0A0B11] will-change-transform"
+          style={{ transform: "translate3d(0, 0%, 0)" }}
+          initial={{ y: "0%" }}
+          animate={{ y: isExiting ? "-100%" : "0%" }}
+          transition={{
+            duration: isExiting ? 0.95 : 0,
+            delay: isExiting ? 0.18 : 0,
+            ease: EASE_CURTAIN,
+          }}
+          onAnimationComplete={() => {
+            if (isExiting) handleCurtainComplete();
+          }}
+        >
+          <motion.div
+            className="relative flex flex-col items-center justify-center px-6"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, ease: EASE_OUT }}
+            onAnimationComplete={handleLogoComplete}
+          >
+            <Image
+              src="/images/logo.png"
+              alt="PSS 2027 Logo"
+              width={280}
+              height={93}
+              priority
+              unoptimized
+              className="h-auto w-48 sm:w-60 md:w-72"
+            />
+          </motion.div>
+        </motion.div>
+      )}
+
+      <div className={hideContent ? "invisible pointer-events-none" : undefined}>
+        {children}
       </div>
     </div>
   );

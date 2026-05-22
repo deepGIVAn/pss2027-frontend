@@ -126,26 +126,3 @@ html.lenis {
     background: linear-gradient(to bottom, #007CBA 0%, #007CBA 30%, #0A2947 30%, #0A2947 65%, #007CBA 65%, #007CBA 100%);
   }
 }
-
-/* Curtain: hide page until React overlay takes over (class set in layout head script) */
-html.curtain-pending #curtain-ssr-cover {
-  display: flex !important;
-}
-
-html.curtain-pending body {
-  background-color: #0a0b11 !important;
-}
-
-html.curtain-pending body > *:not(#curtain-ssr-cover) {
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-/* Curtain scroll locking overrides */
-html.curtain-locked,
-html.curtain-locked body {
-  overflow: hidden !important;
-  height: 100% !important;
-  position: fixed !important;
-  width: 100% !important;
-}
