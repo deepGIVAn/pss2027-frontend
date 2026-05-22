@@ -95,7 +95,7 @@ function StatCard({
       >
         {title}
       </span>
-      <span className="mt-0.5 text-[10px] md:text-xs lg:text-xl font-semibold tracking-wide max-w-[160px] opacity-90 leading-tight" style={{ color: textColor }}>
+      <span className="mt-0.5 text-[10px] md:text-xs lg:text-xl font-semibold tracking-wide max-w-[260px] opacity-90 leading-tight" style={{ color: textColor }}>
         {subtitle}
       </span>
     </motion.div>
@@ -127,8 +127,8 @@ export default function WhattoExpect() {
             <StatCard
               bgClass="bg-gradient-to-r from-[#EAF5DA] to-[#A2C584]"
               textColor="#0F131A"
-              title="100+"
-              subtitle="Talks and workshops"
+              title="5th"
+              subtitle="Edition"
             />
           </div>
 
@@ -162,8 +162,8 @@ export default function WhattoExpect() {
             <StatCard
               bgClass="bg-gradient-to-r from-[#FDF6CE] to-[#F9E179]"
               textColor="#2C2F3D"
-              title="1,800+"
-              subtitle="attendees"
+              title="50+"
+              subtitle="Corporate Delegates Expected"
             />
           </div>
 
@@ -177,8 +177,8 @@ export default function WhattoExpect() {
             <StatCard
               bgClass="bg-gradient-to-r from-[#CBFAFC] to-[#99E8EB]"
               textColor="#2B2D3D"
-              title="150+"
-              subtitle="World-class speakers"
+              title="15+"
+              subtitle="Countries"
             />
           </div>
 
@@ -192,9 +192,9 @@ export default function WhattoExpect() {
             <StatCard
               bgClass="bg-gradient-to-r from-[#FDC78C] to-[#F39B6B]"
               textColor="#292E37"
-              prefix="Representing"
-              title="80+"
-              subtitle="Countries"
+              prefix=""
+              title="500+"
+              subtitle="Delegates"
             />
           </div>
 

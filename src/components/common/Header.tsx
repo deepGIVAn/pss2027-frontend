@@ -6,6 +6,7 @@ import Link from "next/link";
 import { LenisContext } from "./LenisProvider";
 import PillButton from "./PillButton";
 import Button from "./Button";
+import TicketsNavLink from "./TicketsNavLink";
 
 const SCROLL_THRESHOLD_PX = 5;
 
@@ -90,16 +91,23 @@ export default function Header() {
             </button>
 
             <div className="hidden items-center gap-8 md:flex">
-              {navItems.map((item) => (
-                <button
-                  key={item.label}
-                  onClick={() => scrollTo(item.href)}
-                  className="group relative text-[13px] font-normal tracking-wide text-black/80 transition-colors hover:text-black"
-                >
-                  {item.label}
-                  <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-250 group-hover:scale-x-100" />
-                </button>
-              ))}
+              {navItems.map((item) =>
+                item.label === "TICKETS" ? (
+                  <TicketsNavLink
+                    key={item.label}
+                    onClick={() => scrollTo(item.href)}
+                  />
+                ) : (
+                  <button
+                    key={item.label}
+                    onClick={() => scrollTo(item.href)}
+                    className="group relative text-[13px] font-medium tracking-wide text-black/80 transition-colors hover:text-black"
+                  >
+                    {item.label}
+                    <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-250 group-hover:scale-x-100" />
+                  </button>
+                )
+              )}
             </div>
 
             <div className="hidden md:block">
@@ -141,16 +149,24 @@ export default function Header() {
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8 animate-in fade-in duration-300">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="text-2xl font-light tracking-wide text-black"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.label === "TICKETS" ? (
+              <TicketsNavLink
+                key={item.label}
+                variant="mobile"
+                onClick={() => scrollTo(item.href)}
+              />
+            ) : (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="text-2xl font-light tracking-wide text-black"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
           <PillButton onClick={() => scrollTo("#inquiry")} className="mt-4">
             Register Interest
           </PillButton>

@@ -90,10 +90,7 @@ export default function Tickets() {
             GET YOUR TICKET
           </p>
           <p className="mt-4 text-sm text-white/80">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor
-            <br />
-            Lorem ipsum dolor sit amet,
+            100+ people have already applied. Seats are limited by design — PSS works because the room is curated.
           </p>
         </div>
 

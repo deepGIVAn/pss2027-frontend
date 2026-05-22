@@ -126,3 +126,42 @@ html.lenis {
     background: linear-gradient(to bottom, #007CBA 0%, #007CBA 30%, #0A2947 30%, #0A2947 65%, #007CBA 65%, #007CBA 100%);
   }
 }
+
+@keyframes tickets-wave-flow {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.tickets-nav-gradient-text {
+  display: inline-block;
+  /* Dark base with a narrow bright band — band sweeps LTR via background-position */
+  background-image: linear-gradient(
+    90deg,
+    #0a2947 0%,
+    #0a2947 38%,
+    #007cba 46%,
+    #6ec8f0 50%,
+    #007cba 54%,
+    #0a2947 62%,
+    #0a2947 100%
+  );
+  background-size: 200% auto;
+  background-repeat: no-repeat;
+  background-position: -200% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: tickets-wave-flow 2.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickets-nav-gradient-text {
+    animation: none;
+    background-position: 0% center;
+  }
+}
