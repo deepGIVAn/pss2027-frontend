@@ -194,7 +194,6 @@ export default function ExpectWhat() {
         .business-excellence-swiper .swiper-slide {
           transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
           opacity: 1;
-          filter: blur(1px);
           pointer-events: auto;
           z-index: 1;
         }
@@ -202,12 +201,10 @@ export default function ExpectWhat() {
         .business-excellence-swiper .swiper-slide:hover {
           opacity: 1;
           z-index: 10 !important;
-          filter: blur(0);
         }
         .business-excellence-swiper .swiper-slide-prev,
         .business-excellence-swiper .swiper-slide-next {
           opacity: 1;
-          filter: blur(0.5px);
           z-index: 5;
         }
       `}</style>

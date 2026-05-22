@@ -127,7 +127,7 @@ export default function WhattoExpect() {
             <StatCard
               bgClass="bg-gradient-to-r from-[#EAF5DA] to-[#A2C584]"
               textColor="#0F131A"
-              title="5th"
+              title="9th"
               subtitle="Edition"
             />
           </div>
@@ -193,7 +193,7 @@ export default function WhattoExpect() {
               bgClass="bg-gradient-to-r from-[#FDC78C] to-[#F39B6B]"
               textColor="#292E37"
               prefix=""
-              title="500+"
+              title="200+"
               subtitle="Delegates"
             />
           </div>
