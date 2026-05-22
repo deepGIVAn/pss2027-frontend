@@ -221,7 +221,7 @@ export default function GetInTouch() {
                   type="submit"
                   variant="primary"
                   size="md"
-                  className="px-8 text-xs tracking-wide"
+                  className="px-8 text-[13px] tracking-wide"
                 >
                   Send Message
                 </Button>

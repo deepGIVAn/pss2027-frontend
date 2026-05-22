@@ -223,7 +223,7 @@ export default function CorporateIndustry() {
           <Button
             variant="primary"
             size="md"
-            className="px-6 text-xs font-normal"
+            className="px-6 text-[13px] font-normal"
             onClick={() => {
               const el = document.querySelector("#speakers-all");
               if (el) el.scrollIntoView({ behavior: "smooth" });

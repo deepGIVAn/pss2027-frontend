@@ -94,7 +94,7 @@ export default function Header() {
                 <button
                   key={item.label}
                   onClick={() => scrollTo(item.href)}
-                  className="group relative text-xs font-normal tracking-wide text-black/80 transition-colors hover:text-black"
+                  className="group relative text-[13px] font-normal tracking-wide text-black/80 transition-colors hover:text-black"
                 >
                   {item.label}
                   <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-250 group-hover:scale-x-100" />
@@ -107,7 +107,7 @@ export default function Header() {
                 onClick={() => scrollTo("#inquiry")}
                 size="md"
                 variant="primary"
-                className="px-8 text-xs font-normal uppercase"
+                className="px-8 text-[13px] font-normal uppercase"
               >
                 Login
               </Button>

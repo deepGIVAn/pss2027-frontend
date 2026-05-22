@@ -60,7 +60,7 @@ export default function Sponsors() {
             <Button
               variant="primary"
               size="md"
-              className="px-10 text-xs font-normal"
+              className="px-10 text-[13px] font-normal"
               onClick={() => {
                 const el = document.querySelector("#inquiry");
                 if (el) el.scrollIntoView({ behavior: "smooth" });

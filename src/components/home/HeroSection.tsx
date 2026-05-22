@@ -55,14 +55,14 @@ const HeroSection = () => {
           <Button
             size="lg"
             variant="primary"
-            className="uppercase text-xs"
+            className="uppercase text-[13px]"
           >
             Secure Your Seat at PSS 2027
           </Button>
           <Button
             size="lg"
             variant="primary"
-            className="uppercase text-xs bg-[#1F2937] text-white hover:bg-black transition-all"
+            className="uppercase text-[13px] bg-[#1F2937] text-white hover:bg-black transition-all"
           >
             Bring Your Team as Corporate Delegates
           </Button>

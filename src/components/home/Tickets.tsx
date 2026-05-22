@@ -72,7 +72,7 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
           variant="primary"
           size="md"
           fullWidth
-          className="mt-6 shrink-0 py-2.5 text-[11px]"
+          className="mt-6 shrink-0 py-2.5 text-[13px]"
         >
           Book Now
         </Button>
