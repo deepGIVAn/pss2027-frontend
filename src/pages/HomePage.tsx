@@ -30,7 +30,6 @@ export default function HomePage() {
 			{/* <YearsJourney /> */}
 			<JourneySoFar />
 			<AboutSummit />
-			
 			<Tickets />
 			<Sponsors />
 			<GetInTouch />

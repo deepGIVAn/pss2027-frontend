@@ -1,3 +1,5 @@
+"use client";
+
 export default function TwoDaysTransformation() {
   const day1 = [
     { time: "08:00", title: "Registration & Welcome Coffee", tag: "SOCIAL" },

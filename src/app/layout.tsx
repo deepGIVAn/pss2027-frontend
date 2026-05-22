@@ -18,28 +18,61 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              html.curtain-pending #curtain-ssr-cover { display: flex !important; }
+              html.curtain-pending body > *:not(#curtain-ssr-cover) {
+                visibility: hidden !important;
+                pointer-events: none !important;
+              }
+              html.curtain-pending,
+              html.curtain-pending body {
+                background-color: #0a0b11 !important;
+              }
+            `,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              try {
-                var isHome = window.location.pathname === '/';
-                var isPreview = window.location.search.indexOf('preview=true') !== -1;
-                var hasSeen = sessionStorage.getItem('pss2027_curtain_seen');
-                if (isHome && (!hasSeen || isPreview)) {
-                  document.documentElement.classList.add('curtain-locked');
-                  var style = document.createElement('style');
-                  style.id = 'curtain-shield';
-                  style.innerHTML = 'body { background-color: #0A0B11 !important; visibility: hidden !important; }';
-                  document.head.appendChild(style);
-                }
-              } catch (e) {}
+              (function () {
+                try {
+                  var isHome = window.location.pathname === '/';
+                  var isPreview = window.location.search.indexOf('preview=true') !== -1;
+                  var hasSeen = sessionStorage.getItem('pss2027_curtain_seen');
+                  if (isHome && (!hasSeen || isPreview)) {
+                    document.documentElement.classList.add('curtain-locked', 'curtain-pending');
+                  }
+                } catch (e) {}
+              })();
             `,
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <div
+          id="curtain-ssr-cover"
+          className="fixed inset-0 z-[99999] hidden items-center justify-center bg-[#0A0B11]"
+          aria-hidden="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo.png"
+            alt=""
+            width={280}
+            height={93}
+            className="h-auto w-48 opacity-0 sm:w-60 md:w-72"
+          />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }
