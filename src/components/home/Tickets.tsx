@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Button from "../common/Button";
 
 type Ticket = {
   title: string;
@@ -66,12 +67,15 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
           {ticket.inclusions}
         </p>
 
-        <button
+        <Button
           type="button"
-          className="mt-6 w-full shrink-0 rounded-full bg-[var(--blue-primary)] py-2.5 text-[11px] font-medium text-white transition hover:bg-[var(--blue-primary)]"
+          variant="primary"
+          size="md"
+          fullWidth
+          className="mt-6 shrink-0 py-2.5 text-[11px]"
         >
           Book Now
-        </button>
+        </Button>
       </div>
     </div>
   );

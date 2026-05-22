@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { useMemo, useRef, useState } from "react";
+import Button from "../common/Button";
 
 import "swiper/css";
 
@@ -79,9 +80,15 @@ export default function JourneySoFar() {
 
             <div className="border-t border-dotted border-[#D1D1D1] w-full" />
 
-            <button className="w-full bg-[#007CBA] text-white px-8 py-3.5 rounded-full text-[15px] font-light hover:bg-[#006699] transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98]">
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              fullWidth
+              className="px-8 py-3.5 text-[15px] font-light shadow-md hover:shadow-lg"
+            >
               Google Maps
-            </button>
+            </Button>
           </div>
         </div>
 

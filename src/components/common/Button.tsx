@@ -52,7 +52,16 @@ function Button({
       {hasIcon && iconPosition === "left" && (
         <span className="shrink-0">{icon}</span>
       )}
-      {children && <span className="truncate">{children}</span>}
+      {children && (
+        <span className="relative inline-flex overflow-hidden">
+          <span className="translate-y-0 skew-y-0 transition ease-in-out duration-500 group-hover:translate-y-[-200%] group-hover:skew-y-6">
+            {children}
+          </span>
+          <span className="absolute translate-y-[200%] skew-y-6 transition ease-in-out duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
+            {children}
+          </span>
+        </span>
+      )}
       {hasIcon && iconPosition === "right" && (
         <span className="shrink-0">{icon}</span>
       )}
@@ -65,7 +74,7 @@ function Button({
       transition={{ type: "spring", stiffness: 600, damping: 35 }}
       {...props}
       className={twMerge(
-        "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
+        "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
         sizeClasses[size],
         variantClasses[variant],
         fullWidth ? "w-full" : "",

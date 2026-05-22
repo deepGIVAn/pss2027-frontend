@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import Button from "../common/Button";
 
 type Option = { label: string; value: string };
 
@@ -216,12 +217,14 @@ export default function GetInTouch() {
               </div>
 
               <div className="pt-2">
-                <button
+                <Button
                   type="submit"
-                  className="inline-flex items-center justify-center rounded-full bg-[var(--blue-primary)] px-8 py-3 text-xs font-medium tracking-wide text-white hover:brightness-95 transition"
+                  variant="primary"
+                  size="md"
+                  className="px-8 text-xs tracking-wide"
                 >
                   Send Message
-                </button>
+                </Button>
               </div>
             </div>
           </form>
