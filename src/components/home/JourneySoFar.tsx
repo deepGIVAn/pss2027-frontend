@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
+import { Autoplay } from "swiper/modules";
 import { useMemo, useRef, useState } from "react";
 import Button from "../common/Button";
 
@@ -26,6 +27,11 @@ export default function JourneySoFar() {
     <section className="w-full bg-white">
       <div className="relative w-full">
         <Swiper
+          modules={[Autoplay]}
+          autoplay={{
+            delay: 2000,
+            disableOnInteraction: false,
+          }}
           slidesPerView={1}
           loop
           centeredSlides

@@ -18,6 +18,7 @@ const navItems = [
   { label: "TICKETS", href: "#tickets" },
   { label: "BOOK LAUNCH", href: "#book-launch" },
   { label: "SPONSERS", href: "#sponsors" },
+  { label: "DELEGATES", href: "#delegates" },
 ];
 
 export default function Header() {
@@ -82,11 +83,11 @@ export default function Header() {
               <Image
                 src="/images/logo.png"
                 alt="PSS 2027"
-                width={120}
-                height={40}
+                width={180}
+                height={60}
                 unoptimized={true}
                 priority
-                className="h-13 w-auto"
+                className="h-16 w-auto"
               />
             </button>
 

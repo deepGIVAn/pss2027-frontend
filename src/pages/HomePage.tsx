@@ -23,7 +23,7 @@ export default function HomePage() {
       <WisdomSection />
       <Testimonial />
       <WhattoExpect />
-      <Message />
+      {/* <Message /> */}
       <CorporateIndustry />
       <ExpectWhat />
       <TwoDaysTransformation />

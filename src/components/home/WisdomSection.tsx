@@ -13,7 +13,8 @@ function WisdomSection() {
   const [duration, setDuration] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.8);
-  const [showControls, setShowControls] = useState(true);
+  const [showControls, setShowControls] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -42,7 +43,10 @@ function WisdomSection() {
     const video = videoRef.current;
     if (!video) return;
 
-    const onPlay = () => setIsPlaying(true);
+    const onPlay = () => {
+      setIsPlaying(true);
+      setHasStarted(true);
+    };
     const onPause = () => setIsPlaying(false);
     const onTimeUpdate = () => setCurrentTime(video.currentTime);
     const onDurationChange = () => setDuration(video.duration);
@@ -67,6 +71,10 @@ function WisdomSection() {
 
   // Controls Visibility Timer
   const resetControlsTimeout = () => {
+    if (!hasStarted) {
+      setShowControls(false);
+      return;
+    }
     setShowControls(true);
     if (controlsTimeoutRef.current) {
       clearTimeout(controlsTimeoutRef.current);
@@ -85,7 +93,7 @@ function WisdomSection() {
         clearTimeout(controlsTimeoutRef.current);
       }
     };
-  }, [isPlaying]);
+  }, [isPlaying, hasStarted]);
 
   const handleMouseMove = () => {
     resetControlsTimeout();

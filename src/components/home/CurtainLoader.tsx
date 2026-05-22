@@ -79,7 +79,7 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
           animate={{ y: isExiting ? "-100%" : "0%" }}
           transition={{
             duration: isExiting ? 0.95 : 0,
-            delay: isExiting ? 0.18 : 0,
+            delay: isExiting ? 0.68 : 0,
             ease: EASE_CURTAIN,
           }}
           onAnimationComplete={() => {

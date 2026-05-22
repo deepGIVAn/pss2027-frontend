@@ -162,8 +162,8 @@ export default function WhattoExpect() {
             <StatCard
               bgClass="bg-gradient-to-r from-[#FDF6CE] to-[#F9E179]"
               textColor="#2C2F3D"
-              title="50+"
-              subtitle="Corporate Delegates Expected"
+              title="125+"
+              subtitle="Subject Matter Experts (professional speakers)"
             />
           </div>
 
