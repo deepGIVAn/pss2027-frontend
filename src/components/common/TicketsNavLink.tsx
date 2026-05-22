@@ -155,7 +155,7 @@ function TicketsNavLink({
       type="button"
       {...props}
       className={twMerge(
-        "group relative font-bold tracking-wide",
+        "group relative font-semibold tracking-wide",
         variant === "desktop" && "text-[13px]",
         variant === "mobile" && "text-2xl font-light tracking-wide",
         className
