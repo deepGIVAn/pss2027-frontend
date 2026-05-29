@@ -1,7 +1,7 @@
 "use client";
 
 import HomeLayout from "../components/home/HomeLayout";
-import AboutSummit from "../components/home/AboutSummit";
+// import AboutSummit from "../components/home/AboutSummit";
 import CorporateIndustry from "../components/home/CorporateIndustry";
 import ExpectWhat from "../components/home/ExpectWhat";
 import GetInTouch from "../components/home/GetInTouch";
@@ -10,11 +10,11 @@ import JourneySoFar from "../components/home/JourneySoFar";
 import Sponsors from "../components/home/Sponsors";
 import Testimonial from "../components/home/Testimonial";
 import Tickets from "../components/home/Tickets";
-// import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
+import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
 import WhattoExpect from "../components/home/WhattoExpect";
 import WisdomSection from "../components/home/WisdomSection";
 // import YearsJourney from "../components/home/YearsJourney";
-// import Message from "../components/home/Message";
+import Message from "../components/home/Message";
 import HowPsaiAddsValue from "../components/home/HowPsaiAddsValue";
 
 export default function HomePage() {
@@ -23,6 +23,8 @@ export default function HomePage() {
       <HeroSection />
       <WisdomSection />
       <ExpectWhat />
+      <TwoDaysTransformation />
+      <Message />
       <Testimonial />
       <WhattoExpect />
       {/* <Message /> */}
@@ -30,10 +32,10 @@ export default function HomePage() {
       <CorporateIndustry />
       {/* <TwoDaysTransformation /> */}
       {/* <YearsJourney /> */}
+      <Sponsors />
       <JourneySoFar />
       {/* <AboutSummit /> */}
       <Tickets />
-      <Sponsors />
       <GetInTouch />
     </HomeLayout>
   );

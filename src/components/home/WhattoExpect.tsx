@@ -104,7 +104,7 @@ function StatCard({
 
 export default function WhattoExpect() {
   return (
-    <section id="expectations" className="w-full bg-white text-black py-8 md:py-16">
+    <section id="expectations" className="w-full bg-white text-black py-12 md:py-24">
       <div className="w-full">
 
           <div className="flex flex-col items-center text-center mb-12 md:mb-16">

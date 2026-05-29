@@ -10,6 +10,7 @@
 @theme inline {
   --color-blue-primary: var(--blue-primary);
   --color-black-primary: var(--black-primary);
+  --font-unbounded: var(--font-unbounded);
 }
 
 html {

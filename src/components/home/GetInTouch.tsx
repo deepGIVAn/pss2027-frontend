@@ -134,18 +134,18 @@ export default function GetInTouch() {
   return (
     <section
       id="inquiry"
-      className="w-full bg-black-primary text-white py-20 md:py-28"
+      className="w-full bg-[#F5F5F5] text-black py-20 md:py-28"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
           <div className="max-w-xl">
-            <p className="text-[10px] tracking-[0.24em] text-white/60">
+            <p className="text-[10px] tracking-[0.24em] text-[#0A0B11] font-semibold">
               GET IN TOUCH
             </p>
-            <h2 className="mt-5 text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
+            <h2 className="mt-5 text-xl md:text-5xl font-regular leading-[58px] tracking-tight text-[#0A0B11]">
               Let&apos;s talk.
             </h2>
-            <p className="mt-6 text-sm md:text-base leading-7 text-white/60">
+            <p className="mt-6 text-sm md:text-base leading-7 text-[#0A0B11]">
               Whether you&apos;re interested in sponsoring PSS 2027, applying to
               speak, or simply want to know more — we&apos;d love to hear from
               you. Drop us a line and we&apos;ll get back to you within 48 hours.
@@ -160,7 +160,7 @@ export default function GetInTouch() {
           </div>
 
           <form
-            className="w-full max-w-xl lg:ml-auto"
+            className="w-full max-w-xl lg:ml-auto bg-[#0A0B11] rounded-[28px] md:rounded-[36px] p-6 sm:p-8 md:p-10 lg:p-12 shadow-[0_20px_50px_rgba(10,41,71,0.15)] border border-[#0A2947]/50"
             onSubmit={(e) => e.preventDefault()}
           >
             <div className="space-y-8">

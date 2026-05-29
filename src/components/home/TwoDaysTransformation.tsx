@@ -1,175 +1,244 @@
 "use client";
 
+import React, { useState } from "react";
+import Button from "../common/Button";
+
 export default function TwoDaysTransformation() {
-  const day1 = [
-    { time: "08:00", title: "Registration & Welcome Coffee", tag: "SOCIAL" },
-    { time: "09:30", title: "Opening Keynote: The Future of Professional Speaking", tag: "KEYNOTE" },
-    { time: "10:30", title: "Breakout Masterclass Session 1", tag: "WORKSHOP" },
-    { time: "12:30", title: "Networking Lunch", tag: "SOCIAL" },
-    { time: "14:00", title: "Panel: Building a Global Speaking Career", tag: "PANEL" },
-    { time: "15:30", title: "Industry Insights: Corporate Speaking Trends", tag: "INSIGHT" },
-    { time: "17:00", title: "Book Launch & Author Meet", tag: "SOCIAL" },
-    { time: "18:30", title: "Welcome Reception", tag: "SOCIAL" },
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const day1Phases = [
+    {
+      phase: "01",
+      image: "/images/01.png",
+      verticalLabel: "DAY ",
+      subtitle: "Registration & Welcome Coffee",
+      date: (
+        <>
+          January 9, 2027
+        </>
+      ),
+      bgGradient: "from-[#5199BE] via-[#93D9EB] to-[#C9F8FB]",
+      themeColor: "#0082BD",
+      keyMoments: "Lorem",
+      outcome: "Lorem",
+    },
+    {
+      phase: "02",
+      image: "/images/01.png",
+      verticalLabel: "DAY",
+      subtitle: "Opening Keynote: The Future of Professional Speaking",
+      date: (
+        <>
+          January 9, 2027
+        </>
+      ),
+      bgGradient: "from-[#CEAC43] via-[#F0DD8F] to-[#FAEEB6]",
+      themeColor: "#947221",
+      keyMoments: "Lorem",
+      outcome: "Lorem",
+    },
+    {
+      phase: "05",
+      image: "/images/01.png",
+      verticalLabel: "DAY",
+      subtitle: "Breakout Masterclass Session 1",
+      date: (
+        <>
+          January 9, 2027
+        </>
+      ),
+      bgGradient: "from-[#5199BE] via-[#93D9EB] to-[#C9F8FB]",
+      themeColor: "#0082BD",
+      keyMoments: "Lorem",
+      outcome: "Lorem",
+    },
   ];
 
-  const day2 = [
-    { time: "08:00", title: "Morning Yoga & Networking", tag: "SOCIAL" },
-    { time: "09:30", title: "Keynote: The Art of Commanding the Stage", tag: "KEYNOTE" },
-    { time: "10:30", title: "Breakout Masterclass Session 2", tag: "WORKSHOP" },
-    { time: "12:30", title: "Gala Lunch", tag: "SOCIAL" },
-    { time: "14:00", title: "Awards Ceremony: Speaker of the Year", tag: "HIGHLIGHT" },
-    { time: "15:30", title: "Panel: AI & The Future of Keynotes", tag: "PANEL" },
-    { time: "17:00", title: "Closing Keynote: Leave Them Changed", tag: "KEYNOTE" },
-    { time: "18:30", title: "Afterparty & Celebrations", tag: "HIGHLIGHT" },
+  const day2Phases = [
+    {
+      phase: "03",
+      image: "/images/02.png",
+      verticalLabel: "DAY",
+      subtitle: "Morning Yoga & Networking",
+      date: (
+        <>
+          January 10, 2027
+        </>
+      ),
+      bgGradient: "from-[#CEAC43] via-[#F0DD8F] to-[#FAEEB6]",
+      themeColor: "#947221",
+      keyMoments: "Lorem",
+      outcome: "Lorem",
+    },
+    {
+      phase: "04",
+      image: "/images/02.png",
+      verticalLabel: "DAY",
+      subtitle: "Keynote: The Art of Commanding the Stage",
+      date: (
+        <>
+          January 10, 2027
+        </>
+      ),
+      bgGradient: "from-[#5199BE] via-[#93D9EB] to-[#C9F8FB]",
+      themeColor: "#0082BD",
+      keyMoments: "Lorem",
+      outcome: "Lorem",
+    },
+    {
+      phase: "06",
+      image: "/images/02.png",
+      verticalLabel: "DAY",
+      subtitle: "Breakout Masterclass Session 2",
+      date: (
+        <>
+          January 10, 2027
+        </>
+      ),
+      bgGradient: "from-[#CEAC43] via-[#F0DD8F] to-[#FAEEB6]",
+      themeColor: "#947221",
+      keyMoments: "Lorem",
+      outcome: "Lorem",
+    },
   ];
 
-  const tagClass = (tag: string) => {
-    switch (tag) {
-      case "KEYNOTE":
-        return "bg-blue-50 text-blue-600 border-blue-100";
-      case "WORKSHOP":
-        return "bg-emerald-50 text-emerald-700 border-emerald-100";
-      case "PANEL":
-        return "bg-violet-50 text-violet-700 border-violet-100";
-      case "INSIGHT":
-        return "bg-amber-50 text-amber-700 border-amber-100";
-      case "HIGHLIGHT":
-        return "bg-rose-50 text-rose-700 border-rose-100";
-      default:
-        return "bg-black/5 text-black/60 border-black/10";
-    }
-  };
+  const renderPhaseCard = (item: any, isBlurred: boolean = false) => (
+    <div
+      key={item.phase}
+      className={`flex flex-col md:flex-row items-stretch w-full min-h-[220px] md:h-[180px] bg-gradient-to-r ${
+        item.bgGradient
+      } border-none shadow-none overflow-hidden gap-4 md:gap-6 transition-all duration-500 ${
+        isBlurred ? "opacity-45 select-none pointer-events-none" : ""
+      }`}
+    >
+      {/* Left Area (Phase Label & Number) */}
+      <div className="flex shrink-0 items-center justify-start px-6 py-6 md:py-0 w-full md:w-[150px] lg:w-[180px]">
+        <div className="flex items-center gap-4">
+          <span className="text-white/70 text-xs md:text-[40px] font-unbounded font-semibold uppercase select-none [writing-mode:vertical-lr] rotate-180 leading-none whitespace-nowrap">
+            {item.verticalLabel}
+          </span>
+          <img
+            src={item.image}
+            alt={item.phase}
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = "/images/01.png";
+            }}
+            className="h-[80px] md:h-[180px] w-auto object-contain select-none"
+          />
+        </div>
+      </div>
+
+      {/* Right Info Area */}
+      <div className="p-6 md:p-8 flex-1 flex flex-col justify-center">
+        <div>
+          <span
+            className="text-xs md:text-sm font-light tracking-wider uppercase block mb-4"
+            style={{ color: item.themeColor }}
+          >
+            {item.subtitle}
+          </span>
+          <h3
+            className="text-xl md:text-xl font-semibold leading-none mt-2 uppercase tracking-tight"
+            style={{ color: item.themeColor }}
+          >
+            {item.date}
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 mt-6">
+          <div>
+            <span
+              className="text-[12px] font-semibold tracking-wider uppercase block"
+              style={{ color: item.themeColor }}
+            >
+              KEY MOMENTS
+            </span>
+            <p className="text-xs md:text-[12px] font-regular mt-1 text-neutral-800">
+              {item.keyMoments}
+            </p>
+          </div>
+          <div>
+            <span
+              className="text-[12px] font-semibold tracking-wider uppercase block"
+              style={{ color: item.themeColor }}
+            >
+              OUTCOME
+            </span>
+            <p className="text-xs md:text-[12px] font-regular mt-1 text-neutral-800">
+              {item.outcome}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
-    <section id="programme" className="w-full bg-[#F6F6F6] py-12 md:py-20 px-4 md:px-16">
-      <div
-        className="mx-auto w-full bg-black-primary rounded-[24px] md:rounded-[40px] px-6 py-12 md:px-16 md:py-20 text-white relative overflow-hidden shadow-xl"
-      >
-
+    <section id="programme" className="w-full bg-[#F6F6F6] pt-16 pb-48 md:pt-24 md:pb-80 px-4 md:px-16">
+      <div className="max-w-[1400px] mx-auto">
         {/* Header Section */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 md:mb-16 relative z-10">
-          <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight uppercase">
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <h2 className="text-3xl md:text-5xl leading-tight tracking-tight uppercase">
             Two Days.
             <br />
             One Transformation.
           </h2>
-          <div className="mt-6">
-            <p className=" text-sm leading-6 text-white max-w-2xl mx-auto">
-              A carefully curated two-day journey designed to level up every
-              aspect of your speaking career.
+          <div className="mt-4">
+            <p className="text-sm md:text-base leading-relaxed text-neutral-500 max-w-3xl mx-auto font-medium">
+              A carefully curated two-day journey designed to level up every aspect of your speaking career.
             </p>
           </div>
         </div>
 
-        {/* Cards Grid */}
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch relative z-10">
-          {/* Left Card - Day 1 */}
-          <div
-            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden"
-          >
-            {/* Top background image */}
-            <div
-              className="absolute top-0 inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
-              style={{
-                backgroundImage: "url('/images/pss_bg_card.jpeg')",
-                maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)"
-              }}
-            />
-            <div className="relative z-10">
+        {/* Column Grid (Day 1 on Left, Day 2 on Right) */}
+        <div className="flex flex-col gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            {/* Day 1 Column - first two phases */}
+            <div className="flex flex-col gap-6">
+              {day1Phases.slice(0, 2).map((phase) => renderPhaseCard(phase))}
+            </div>
 
-              {/* Day Label & Date */}
-              <span className="text-[11px] md:text-xs tracking-[0.25em] font-bold text-black/50 uppercase">
-                DAY 1
-              </span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-black-primary leading-snug tracking-tight mt-1">
-                January 9, 2027
-              </h3>
-
-              {/* Divider */}
-              <div className="border-t border-black/10 my-6"></div>
-
-              {/* Schedule List */}
-              <div className="flex flex-col gap-4">
-                {day1.map((item) => (
-                  <div key={`${item.time}-${item.title}`} className="flex items-start gap-4 py-2 border-b border-black/5 last:border-b-0 last:pb-0">
-                    {/* Time block */}
-                    <div className="flex items-center gap-1.5 shrink-0 w-[70px] text-black/70">
-                      <svg className="w-3.5 h-3.5 text-black/45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <circle cx="12" cy="12" r="10" />
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" />
-                      </svg>
-                      <span className="text-[13px] font-semibold tabular-nums">{item.time}</span>
-                    </div>
-                    {/* Title */}
-                    <span className="flex-1 text-[13px] md:text-[14px] text-black/85 leading-relaxed font-normal">
-                      {item.title}
-                    </span>
-                    {/* Tag */}
-                    <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[9px] font-semibold tracking-wider ${tagClass(item.tag)}`}>
-                      {item.tag}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            {/* Day 2 Column - first two phases */}
+            <div className="flex flex-col gap-6">
+              {day2Phases.slice(0, 2).map((phase) => renderPhaseCard(phase))}
             </div>
           </div>
 
-          {/* Right Card - Day 2 */}
-          <div
-            className="bg-white rounded-[24px] md:rounded-[24px] p-8 md:p-10 flex flex-col justify-between border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden"
-          >
-            {/* Top background image */}
-            <div
-              className="absolute top-0 inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
-              style={{
-                backgroundImage: "url('/images/pss_bg_card.jpeg')",
-                maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)"
-              }}
-            />
-            <div className="relative z-10">
-
-              {/* Day Label & Date */}
-              <span className="text-[11px] md:text-xs tracking-[0.25em] font-bold text-black/50 uppercase">
-                DAY 2
-              </span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-black-primary leading-snug tracking-tight mt-1">
-                January 10, 2027
-              </h3>
-
-              {/* Divider */}
-              <div className="border-t border-black/10 my-6"></div>
-
-              {/* Schedule List */}
-              <div className="flex flex-col gap-4">
-                {day2.map((item) => (
-                  <div key={`${item.time}-${item.title}`} className="flex items-start gap-4 py-2 border-b border-black/5 last:border-b-0 last:pb-0">
-                    {/* Time block */}
-                    <div className="flex items-center gap-1.5 shrink-0 w-[70px] text-black/70">
-                      <svg className="w-3.5 h-3.5 text-black/45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <circle cx="12" cy="12" r="10" />
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" />
-                      </svg>
-                      <span className="text-[13px] font-semibold tabular-nums">{item.time}</span>
-                    </div>
-                    {/* Title */}
-                    <span className="flex-1 text-[13px] md:text-[14px] text-black/85 leading-relaxed font-normal">
-                      {item.title}
-                    </span>
-                    {/* Tag */}
-                    <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[9px] font-semibold tracking-wider ${tagClass(item.tag)}`}>
-                      {item.tag}
-                    </span>
-                  </div>
-                ))}
-              </div>
+          {/* Faded/Blurry Row containing 3rd set of cards */}
+          <div className="relative mt-2 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+              {/* Phase 5 */}
+              <div>{renderPhaseCard(day1Phases[2], !isExpanded)}</div>
+              {/* Phase 6 */}
+              <div>{renderPhaseCard(day2Phases[2], !isExpanded)}</div>
             </div>
+
+            {/* White Gradient Fade & Center View All Button */}
+            {!isExpanded && (
+              <div className="absolute inset-0 bg-gradient-to-t from-[#F6F6F6] via-[#F6F6F6]/80 to-transparent flex items-end justify-center pb-6 z-20">
+                <Button
+                  onClick={() => setIsExpanded(true)}
+                  className="px-8"
+                >
+                  View All
+                </Button>
+              </div>
+            )}
           </div>
+
+          {/* Centered Show Less Button when Expanded */}
+          {isExpanded && (
+            <div className="flex justify-center mt-6">
+              <Button
+                onClick={() => setIsExpanded(false)}
+                className="px-8 py-3.5 border-2 border-[#0082BD] hover:bg-[#0082BD]/5 text-[#0082BD] font-bold text-sm tracking-widest uppercase rounded-full transition-all duration-300 cursor-pointer"
+              >
+                Show Less
+              </Button>
+            </div>
+          )}
         </div>
-
       </div>
     </section>
   );
 }
-

@@ -67,12 +67,14 @@ export default function Testimonial() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="w-full py-20 md:py-28 overflow-hidden">
-      <div className="mx-auto w-full max-w-[1440px] px-6">
+    <section className="relative w-full pb-28 bg-black-primary overflow-hidden">
+      {/* Cinematic Golden Ambient Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.04)_0%,rgba(0,0,0,0)_70%)] blur-[100px] pointer-events-none z-0" />
+
+      <div className="mx-auto w-full max-w-[1440px] px-6 relative z-10">
         {/* Subtitle & Title */}
         <div className="flex flex-col items-center text-center mb-12 md:mb-16">
-          {/* <span className="subtitle-1 mb-3">TESTIMONIALS</span> */}
-         <h2 className="text-3xl md:text-5xl font-regular leading-tight tracking-tight text-black uppercase">
+          <h2 className="text-3xl md:text-5xl font-regular leading-tight tracking-tight text-white uppercase">
             PSAI FOR YOU
           </h2>
         </div> 
@@ -109,15 +111,31 @@ export default function Testimonial() {
             {testimonials.map((item, idx) => {
               const isSlideActive = idx === active;
               return (
-                <SwiperSlide key={item.id} className="transition-opacity duration-100">
+                <SwiperSlide key={item.id} className="transition-opacity duration-100 py-6 px-4 md:px-6 relative">
+                  
+                  {/* Exact Golden Dot Grid Pattern Placement behind the white card */}
+                  <div
+                    className="absolute pointer-events-none text-[#EBD07F]/35 rounded-2xl"
+                    style={{
+                      zIndex: 0,
+                      top: "2.5rem",
+                      left: "2.5rem",
+                      right: "0.25rem",
+                      bottom: "0.25rem",
+                      backgroundImage: "radial-gradient(currentColor 1.5px, transparent 1.5px)",
+                      backgroundSize: "10px 10px",
+                      backgroundPosition: "bottom right",
+                    }}
+                  />
+
                   <motion.div
                     initial={{ opacity: 0.8, scale: 0.98 }}
                     animate={{
                       opacity: isSlideActive ? 1 : 1,
-                      scale: isSlideActive ? 1 : 0.96,
+                      scale: isSlideActive ? 1 : 1,
                     }}
                     transition={{ duration: 0.1 }}
-                    className="relative overflow-hidden bg-white border border-gray-300 rounded-xl p-2 md:p-4 flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8 shadow-[0_15px_40px_rgba(0,0,0,0.03)] min-h-[220px] group"
+                    className="relative overflow-hidden bg-white border border-gray-300 rounded-xl p-2 md:p-4 flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8 shadow-[0_15px_40px_rgba(0,0,0,0.03)] min-h-[220px] group z-10"
                   >
                     {/* Brand watermark background pattern */}
                     <div className="absolute -right-10 bottom-4 w-[180px] h-[180px] md:w-[240px] md:h-[100px] opacity-[0.1] group-hover:opacity-[0.5] transition-opacity duration-100 pointer-events-none select-none z-0">
@@ -130,7 +148,7 @@ export default function Testimonial() {
                       />
                     </div>
 
-                    <div className="absolute w-16 h-16 bg-[#0A2947] top-0 right-0 translate-x-1/2 -translate-y-1/2 rotate-[45deg]">
+                    <div className="absolute w-16 h-16 bg-[#CEAC44] top-0 right-0 translate-x-1/2 -translate-y-1/2 rotate-[45deg]">
                     </div>
 
                     {/* Left: Speaker Image */}
@@ -181,7 +199,7 @@ export default function Testimonial() {
                   aria-current={isActive}
                   onClick={() => swiperRef.current?.slideToLoop(idx)}
                   className={`h-2 rounded-full transition-all duration-100 ${
-                    isActive ? "w-6 bg-[#007CBA]" : "w-2 bg-gray-300 hover:bg-gray-400"
+                    isActive ? "w-6 bg-[#CEAC44]" : "w-2 bg-gray-300 hover:bg-gray-400"
                   }`}
                 />
               );
