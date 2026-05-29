@@ -53,14 +53,14 @@ export default function HowPsaiAddsValue() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="w-full lg:w-1/3 bg-[#EFF4F9] rounded-[36px] md:rounded-[40px] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden z-0 border border-[#EFF4F9] order-2 lg:order-1"
+            className="w-full lg:w-1/3 bg-[#EFF4F9] rounded-[36px] md:rounded-[40px] p-8 md:p-10 flex flex-col justify-between relative z-0 border border-[#EFF4F9] order-2 lg:order-1"
           >
             {/* Rotated background shadow box */}
             <div className="absolute inset-0 bg-[#EFF4F9] rounded-[44px] -rotate-[4deg] -z-10 origin-center opacity-30 scale-[1.02] translate-y-1.5 -translate-x-4 border border-[#EFF4F9]/50" />
 
             {/* Top background image */}
             <div
-              className="absolute top-0 inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
+              className="absolute top-0 rounded-[36px] md:rounded-[40px] inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
               style={{
                 backgroundImage: "url('/images/pss_bg_card.jpeg')",
                 maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)",
@@ -142,14 +142,14 @@ export default function HowPsaiAddsValue() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="w-full lg:w-1/3 bg-[#EFF4F9] rounded-[36px] md:rounded-[40px] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden z-0 border border-[#EFF4F9] order-3"
+            className="w-full lg:w-1/3 bg-[#EFF4F9] rounded-[36px] md:rounded-[40px] p-8 md:p-10 flex flex-col justify-between relative z-0 border border-[#EFF4F9] order-3"
           >
             {/* Rotated background shadow box */}
             <div className="absolute inset-0 bg-[#EFF4F9] rounded-[44px] rotate-[4deg] -z-10 origin-center opacity-30 scale-[1.02] translate-y-1.5 translate-x-4 border border-[#EFF4F9]/50" />
             
             {/* Top background image */}
             <div
-              className="absolute top-0 inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
+              className="absolute top-0 rounded-[36px] md:rounded-[40px] inset-x-0 h-[140px] bg-cover bg-center pointer-events-none opacity-45"
               style={{
                 backgroundImage: "url('/images/pss_bg_card.jpeg')",
                 maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)",
