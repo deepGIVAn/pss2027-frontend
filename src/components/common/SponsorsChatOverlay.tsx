@@ -142,7 +142,7 @@ export default function SponsorsChatOverlay() {
                             href={btn.link}
                             target={btn.link.startsWith("#") ? "_self" : "_blank"}
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center bg-[#0A2947]/5 hover:bg-[#007CBA]/10 text-[#0A2947] hover:text-[#007CBA] border border-gray-100 hover:border-[#007CBA]/10 font-medium text-[11px] px-3 py-1.5 rounded-full transition-all active:scale-95 cursor-pointer"
+                            className="inline-flex items-center justify-center bg-[#0A2947] hover:bg-[#0A2947]/80 text-white font-medium text-[11px] px-3 py-1.5 rounded-full transition-all active:scale-95 cursor-pointer"
                           >
                             {btn.label}
                           </a>
