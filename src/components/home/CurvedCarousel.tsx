@@ -4,12 +4,17 @@ import React, { useRef, useEffect, useState } from "react";
 import * as THREE from "three";
 
 const IMAGES = [
+  "/images/carousel/11.avif",
+  "/images/carousel/13.avif",
+  "/images/carousel/9.avif",
+  "/images/carousel/14.avif",
+  "/images/carousel/15.avif",
   "/images/carousel/1.webp",
   "/images/carousel/2.webp",
   "/images/carousel/3.webp",
   "/images/carousel/4.webp",
   "/images/carousel/5.webp",
-  "/images/carousel/6.webp",
+  "/images/carousel/6.avif",
   "/images/carousel/8.webp",
 ];
 
@@ -20,7 +25,7 @@ interface CurvedCarouselProps {
 }
 
 const CurvedCarousel = ({
-  baseSpeed = 0.08,
+  baseSpeed = 0.20,
   curveAmount = 0.03,
   cornerRadius = 0.0
 }: CurvedCarouselProps) => {

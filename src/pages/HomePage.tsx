@@ -21,15 +21,15 @@ export default function HomePage() {
     <HomeLayout>
       <HeroSection />
       <WisdomSection />
+      <ExpectWhat />
       <Testimonial />
       <WhattoExpect />
       {/* <Message /> */}
       <CorporateIndustry />
-      <ExpectWhat />
       <TwoDaysTransformation />
       {/* <YearsJourney /> */}
       <JourneySoFar />
-      <AboutSummit />
+      {/* <AboutSummit /> */}
       <Tickets />
       <Sponsors />
       <GetInTouch />
