@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+// import React from "react";
 import { motion } from "framer-motion";
 import {
   IconBriefcase,
@@ -37,13 +37,14 @@ export default function HowPsaiAddsValue() {
             {/* Rotated background shadow box */}
             <div className="absolute inset-0 bg-[#EFF4F9] rounded-[44px] -rotate-[4deg] -z-10 origin-center opacity-30 scale-[1.02] translate-y-1.5 -translate-x-4 border border-[#EFF4F9]/50" />
             
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
+              <h3 className="text-[32px] md:text-[28px] lg:text-[40px] text-[#0A2947] font-semibold leading-none mb-2 text-center">Corporates</h3>
               {/* Item 1 */}
               <div className="border-b border-black/10 pb-6 last:border-b-0 last:pb-0">
                 <div className="text-[#007CBA] mb-4">
                   <IconBriefcase size={28} stroke={1.5} />
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2">The C-Suite</h3>
+                <h4 className="text-xl font-bold text-black mb-2">The C-Suite</h4>
                 <p className="text-sm text-black/80 leading-relaxed font-light">
                   Steering enterprise and industry transformation through Agentic AI.
                 </p>
@@ -54,7 +55,7 @@ export default function HowPsaiAddsValue() {
                 <div className="text-[#007CBA] mb-4">
                   <IconUsers size={28} stroke={1.5} />
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2">Industry Decision Makers</h3>
+                <h4 className="text-xl font-bold text-black mb-2">Industry Decision Makers</h4>
                 <p className="text-sm text-black/80 leading-relaxed font-light">
                   Driving large scale adoption of autonomous and intelligent systems.
                 </p>
@@ -65,7 +66,7 @@ export default function HowPsaiAddsValue() {
                 <div className="text-[#007CBA] mb-4">
                   <IconAtom size={28} stroke={1.5} />
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2">Engineers & Researchers</h3>
+                <h4 className="text-xl font-bold text-black mb-2">Engineers & Researchers</h4>
                 <p className="text-sm text-black/80 leading-relaxed font-light">
                   Building models that push cognitive boundaries.
                 </p>
@@ -108,13 +109,14 @@ export default function HowPsaiAddsValue() {
             {/* Rotated background shadow box */}
             <div className="absolute inset-0 bg-[#EFF4F9] rounded-[44px] rotate-[4deg] -z-10 origin-center opacity-30 scale-[1.02] translate-y-1.5 translate-x-4 border border-[#EFF4F9]/50" />
             
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
+              <h3 className="text-[32px] md:text-[28px] lg:text-[40px] text-[#0A2947] font-semibold leading-none mb-2 text-center">Speakers</h3>
               {/* Item 1 */}
               <div className="border-b border-black/10 pb-6 last:border-b-0 last:pb-0">
                 <div className="text-[#007CBA] mb-4">
                   <IconRocket size={28} stroke={1.5} />
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2">Founders, Startups & MSMEs</h3>
+                <h4 className="text-xl font-bold text-black mb-2">Founders, Startups & MSMEs</h4>
                 <p className="text-sm text-black/80 leading-relaxed font-light">
                   Building and scaling real world Agentic AI solutions.
                 </p>
@@ -125,7 +127,7 @@ export default function HowPsaiAddsValue() {
                 <div className="text-[#007CBA] mb-4">
                   <IconNetwork size={28} stroke={1.5} />
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2">Policy & Ecosystem Builders</h3>
+                <h4 className="text-xl font-bold text-black mb-2">Policy & Ecosystem Builders</h4>
                 <p className="text-sm text-black/80 leading-relaxed font-light">
                   Shaping national AI vision, governance, and enablement frameworks.
                 </p>
@@ -136,7 +138,7 @@ export default function HowPsaiAddsValue() {
                 <div className="text-[#007CBA] mb-4">
                   <IconHierarchy2 size={28} stroke={1.5} />
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2">Future Workforce Architects</h3>
+                <h4 className="text-xl font-bold text-black mb-2">Future Workforce Architects</h4>
                 <p className="text-sm text-black/80 leading-relaxed font-light">
                   Designing skills, roles, and pathways for the human and agent workplace.
                 </p>
