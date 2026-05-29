@@ -10,11 +10,11 @@ import JourneySoFar from "../components/home/JourneySoFar";
 import Sponsors from "../components/home/Sponsors";
 import Testimonial from "../components/home/Testimonial";
 import Tickets from "../components/home/Tickets";
-import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
+// import TwoDaysTransformation from "../components/home/TwoDaysTransformation";
 import WhattoExpect from "../components/home/WhattoExpect";
 import WisdomSection from "../components/home/WisdomSection";
-import YearsJourney from "../components/home/YearsJourney";
-import Message from "../components/home/Message";
+// import YearsJourney from "../components/home/YearsJourney";
+// import Message from "../components/home/Message";
 import HowPsaiAddsValue from "../components/home/HowPsaiAddsValue";
 
 export default function HomePage() {
@@ -28,7 +28,7 @@ export default function HomePage() {
       {/* <Message /> */}
       <HowPsaiAddsValue />
       <CorporateIndustry />
-      <TwoDaysTransformation />
+      {/* <TwoDaysTransformation /> */}
       {/* <YearsJourney /> */}
       <JourneySoFar />
       {/* <AboutSummit /> */}

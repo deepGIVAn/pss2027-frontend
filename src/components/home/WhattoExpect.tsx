@@ -144,17 +144,17 @@ export default function WhattoExpect() {
 
           {/* Card 5: Image (col-start-4 col-end-6 row-start-2 row-end-3) */}
           <div className="col-span-1 md:col-start-4 md:col-end-6 md:row-start-2 md:row-end-3 h-[110px] md:h-auto">
-            <ImageCard src="/images/card7.webp" alt="Summit amphitheater stage" />
+            <ImageCard src="/images/carousel/11.avif" alt="Summit amphitheater stage" />
           </div>
 
           {/* Card 6: Video (col-start-6 col-end-8 row-start-2 row-end-4) */}
           <div className="col-span-2 md:col-start-6 md:col-end-8 md:row-start-2 md:row-end-4 h-[220px] md:h-auto">
-            <ImageCard src="/images/card9.webp" alt="Keynote session panel speakers" />
+            <ImageCard src="/images/carousel/14.avif" alt="Keynote session panel speakers" />
           </div>
 
           {/* Card 7: Image (col-start-1 col-end-2 row-start-3 row-end-4) */}
           <div className="col-span-1 md:col-start-1 md:col-end-2 md:row-start-3 md:row-end-4 h-[110px] md:h-auto">
-            <ImageCard src="/images/card5.avif" alt="Summit dynamic stage lights" />
+            <ImageCard src="/images/carousel/13.avif" alt="Summit dynamic stage lights" />
           </div>
 
           {/* Card 8: Stat "1,800+ Attendees" (col-start-2 col-end-4 row-start-3 row-end-4) */}
@@ -205,12 +205,12 @@ export default function WhattoExpect() {
 
           {/* Card 14: Image (col-start-6 col-end-7 row-start-4 row-end-5) */}
           <div className="col-span-1 md:col-start-6 md:col-end-7 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
-            <ImageCard src="/images/sndlast.webp" alt="Sandeep speaking on stage" />
+            <ImageCard src="/images/carousel/2.webp" alt="Sandeep speaking on stage" />
           </div>
 
           {/* Card 15: Image (col-start-7 col-end-8 row-start-4 row-end-5) */}
           <div className="col-span-1 md:col-start-7 md:col-end-8 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
-            <ImageCard src="/images/lastcorner.jpeg" alt="Summit attendees celebration" />
+            <ImageCard src="/images/carousel/15.avif" alt="Summit attendees celebration" />
           </div>
 
         </div>
