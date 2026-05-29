@@ -36,7 +36,7 @@ const cards: ExpectCard[] = [
   {
     title: "Breakout Masterclasses",
     description: "Hands-on learning from the best in the world",
-    image: "/images/pss/22.avif",
+    image: "/images/pss/77.avif",
   },
   {
     title: "Panel Conversations",
