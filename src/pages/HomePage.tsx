@@ -22,11 +22,11 @@ export default function HomePage() {
       <HeroSection />
       <WisdomSection />
       <ExpectWhat />
+      <TwoDaysTransformation />
+      <Message />
       <Testimonial />
       <WhattoExpect />
-      {/* <Message /> */}
       <CorporateIndustry />
-      <TwoDaysTransformation />
       {/* <YearsJourney /> */}
       <JourneySoFar />
       {/* <AboutSummit /> */}
