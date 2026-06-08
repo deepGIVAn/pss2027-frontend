@@ -21,6 +21,11 @@ export default function Sponsors() {
         </div>
 
         <div className="mt-14 flex flex-col items-center gap-10">
+          <p className="text-[22px] text-black/60 font-medium tracking-wide text-center">
+            Sponsors To Be Announced
+          </p>
+
+          {/* Hidden for now:
           <div className="w-full max-w-[600px] text-center">
             <p className="text-[18px] tracking-[0.26em] text-black/85">
               KNOWLEDGE PARTNER
@@ -52,6 +57,7 @@ export default function Sponsors() {
               </div>
             </div>
           </div>
+          */}
 
           <div className="pt-2">
             <Button

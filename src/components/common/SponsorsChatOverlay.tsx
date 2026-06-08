@@ -108,14 +108,18 @@ export default function SponsorsChatOverlay() {
             </div>
 
             {/* List of Sponsor Cards (Row Layout inside a scrollable body) */}
-            <div className="p-4 overflow-y-auto flex flex-col gap-3 flex-1 no-scrollbar">
+            <div className="p-8 overflow-y-auto flex flex-col items-center justify-center gap-3 flex-1 no-scrollbar text-center">
+              <IconHeartHandshake className="text-gray-300 h-12 w-12 animate-pulse" />
+              <p className="text-gray-500 font-medium text-sm">
+                Sponsors To Be Announced
+              </p>
+              {/* Hide for now, keep data intact
               {sponsorsData.map((sponsor, index) => {
                 return (
                   <div
                     key={index}
                     className="flex items-start gap-4 bg-gray-50/50 hover:bg-gray-50 border border-gray-100/80 rounded-xl p-3.5 transition-colors shadow-sm"
                   >
-                    {/* Logo Box */}
                     <div className="w-14 h-14 bg-white border border-gray-100 rounded-lg flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-inner mt-0.5">
                       <img
                         src={sponsor.logoUrl}
@@ -125,7 +129,6 @@ export default function SponsorsChatOverlay() {
                       />
                     </div>
 
-                    {/* Sponsor Details */}
                     <div className="flex flex-col min-w-0 flex-1">
                       <h4 className="font-bold text-[14px] text-[#0A2947] leading-snug mb-1">
                         {sponsor.name}
@@ -134,7 +137,6 @@ export default function SponsorsChatOverlay() {
                         {sponsor.description}
                       </p>
                       
-                      {/* Sponsor Action Buttons */}
                       <div className="flex flex-wrap gap-2">
                         {sponsor.buttons.map((btn, btnIdx) => (
                           <a
@@ -152,6 +154,7 @@ export default function SponsorsChatOverlay() {
                   </div>
                 );
               })}
+              */}
             </div>
           </motion.div>
         )}

@@ -128,7 +128,7 @@ export default function ExpectWhat() {
             transition={{ delay: 0.1 }}
             className="space-y-2 max-w-6xl mx-auto"
           >
-            <Subtitle text="Experience transformative conversations, groundbreaking ideas, and global networking." />
+            <Subtitle text="Packed with keynotes, masterclasses, a gala night, and the conversations you've been waiting to have." />
           </motion.div>
         </div>
 

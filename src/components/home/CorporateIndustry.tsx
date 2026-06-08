@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
+import { Autoplay } from "swiper/modules";
 
 import "swiper/css";
 
@@ -145,24 +146,33 @@ export default function CorporateIndustry() {
       id="speakers"
       className="relative w-full overflow-hidden bg-black-primary text-white"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-4 md:px-6 pt-20 md:pt-28">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="max-w-xl">
-            <h2 className="heading-1 text-center md:text-left">
-             SELECTED SPEAKERS FROM PAST EVENTS
-            </h2>
-
-            {/* <p className="mt-6 text-sm leading-6 text-white/70">
-              Every voice on stage is selected for the topic they can
-              <br className="hidden md:block" />
-              uniquely deliver not their follower count. International experts
-              matched to the challenges European design teams face today.
-            </p> */}
-          </div>
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 md:px-6 pt-24 md:pt-28 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div className="max-w-xl mx-auto md:mx-0">
+          <h2 className="heading-1 text-center md:text-left">
+           SELECTED SPEAKERS FROM PAST EVENTS
+          </h2>
+        </div>
+        <div className="flex items-center justify-end gap-2 sm:gap-3 z-20 md:translate-y-11">
+          <button
+            type="button"
+            aria-label="Previous speaker"
+            onClick={() => swiperRef.current?.slidePrev()}
+            className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white text-black transition hover:bg-neutral-200 cursor-pointer"
+          >
+            <ArrowIcon direction="left" className="h-5 w-5 sm:h-6 sm:w-6" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next speaker"
+            onClick={() => swiperRef.current?.slideNext()}
+            className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white text-black transition hover:bg-neutral-200 cursor-pointer"
+          >
+            <ArrowIcon direction="right" className="h-5 w-5 sm:h-6 sm:w-6" />
+          </button>
         </div>
       </div>
 
-      <div className="relative mt-14 md:mt-20">
+      <div className="relative mt-8 md:mt-12">
         <Image
           src="/svgs/industry_brands_bg.svg"
           alt=""
@@ -175,25 +185,14 @@ export default function CorporateIndustry() {
         />
 
         <div className="relative mx-auto w-full">
-          <button
-            type="button"
-            aria-label="Previous speaker"
-            onClick={() => swiperRef.current?.slidePrev()}
-            className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30"
-          >
-            <ArrowIcon direction="left" className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next speaker"
-            onClick={() => swiperRef.current?.slideNext()}
-            className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30"
-          >
-            <ArrowIcon direction="right" className="h-5 w-5" />
-          </button>
-
           <div className="relative z-10 px-6 max-w-[1440px] mx-auto">
             <Swiper
+              modules={[Autoplay]}
+              autoplay={{
+                delay: 2500,
+                disableOnInteraction: false,
+              }}
+              loop={true}
               onSwiper={(s) => {
                 swiperRef.current = s;
               }}
