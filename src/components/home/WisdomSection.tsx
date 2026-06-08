@@ -175,10 +175,10 @@ function WisdomSection() {
       aria-label="Official Video Preview"
     >
       {/* Umbrella Curve Top */}
-      <div className="absolute top-0 left-1/2 w-[140%] -translate-x-1/2 -translate-y-[99%] pointer-events-none overflow-hidden leading-[0]">
+      <div className="absolute top-0 left-1/2 w-[155%] md:w-[135%] -translate-x-1/2 -translate-y-[98%] md:-translate-y-[99%] pointer-events-none overflow-hidden leading-[0]">
         <svg
           viewBox="0 0 1440 120"
-          className="w-full h-[60px] md:h-[140px] fill-black-primary"
+          className="w-full h-[50px] md:h-[140px] fill-black-primary"
           preserveAspectRatio="none"
         >
           <path d="M0,120 C480,0 960,0 1440,120 Z" />
@@ -197,12 +197,12 @@ function WisdomSection() {
           viewport={{ once: true }}
           className="text-center mb-8 md:mb-12 max-w-5xl"
         >
-          <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight leading-tight">
+          <h2 className="heading-1 text-white uppercase">
             Hear from the{" "}
             <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#E3C770] via-[#F5E2A3] to-[#E3C770]">
-              Chairperson
-            </span>
-            , PSS 2027
+              Chair
+            </span>{" "}
+            PSS 2027
           </h2>
         </motion.div>
 
@@ -212,7 +212,7 @@ function WisdomSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.7 }}
           viewport={{ once: true }}
-          className="w-full max-w-5xl mx-auto px-2 md:px-6 relative"
+          className="w-full max-w-5xl mx-auto relative"
         >
           {/* Outer glowing border */}
           <div className="absolute -inset-0.5 bg-gradient-to-r from-transparent via-[#E3C770]/20 to-transparent rounded-3xl blur-xl opacity-30 group-hover/player:opacity-75 transition-opacity duration-500 pointer-events-none" />
@@ -227,9 +227,9 @@ function WisdomSection() {
             <div className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
               {/* Faint static border behind to keep structure clear */}
               <div className="absolute inset-0 rounded-2xl border border-white/10" />
-              
+
               {/* Spinning gradient */}
-              <motion.div 
+              <motion.div
                 className="absolute top-1/2 left-1/2 w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_30%,#E4C973_50%,transparent_70%)]"
                 animate={{ rotate: 360 }}
                 transition={{
@@ -238,7 +238,7 @@ function WisdomSection() {
                   ease: "linear"
                 }}
               />
-              
+
               {/* Inner card background mask to reveal only the border */}
               <div className="absolute inset-[1px] bg-[#1A1A1C] rounded-[15px]" />
             </div>
@@ -273,13 +273,13 @@ function WisdomSection() {
                     exit={{ opacity: 0, scale: 0.8 }}
                     transition={{ duration: 0.3 }}
                     onClick={togglePlay}
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 px-6 py-3 md:px-8 md:py-4 rounded-full flex items-center justify-center gap-3 bg-black/75 border border-white/15 backdrop-blur-md text-white hover:bg-black hover:scale-105 transition-all duration-300 shadow-[0_15px_40px_rgba(0,0,0,0.9)] cursor-pointer group/playbtn"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[85%] max-w-[340px] md:w-auto px-4 py-3 md:px-8 md:py-4 rounded-full flex items-center justify-center gap-3 bg-black/75 border border-white/15 backdrop-blur-md text-white hover:bg-black hover:scale-105 transition-all duration-300 shadow-[0_15px_40px_rgba(0,0,0,0.9)] cursor-pointer group/playbtn"
                   >
                     {/* Play icon */}
-                    <svg className="w-4 h-4 fill-current text-white transition-transform group-hover/playbtn:scale-110" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 fill-current text-white transition-transform group-hover/playbtn:scale-110 flex-shrink-0" viewBox="0 0 24 24">
                       <path d="M8 5v14l11-7z" />
                     </svg>
-                    <span className="text-sm md:text-base font-semibold tracking-wide select-none">
+                    <span className="text-sm md:text-base font-semibold tracking-wide select-none whitespace-nowrap xs:whitespace-normal">
                       Discover What’s Coming in 2027
                     </span>
                   </motion.button>

@@ -27,8 +27,7 @@ export default function HomePage() {
       <Message />
       <Testimonial />
       <WhattoExpect />
-      {/* <Message /> */}
-      <HowPsaiAddsValue />
+      {/* <HowPsaiAddsValue /> */}
       <CorporateIndustry />
       {/* <TwoDaysTransformation /> */}
       {/* <YearsJourney /> */}

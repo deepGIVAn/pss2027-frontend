@@ -145,21 +145,19 @@ export default function CorporateIndustry() {
       id="speakers"
       className="relative w-full overflow-hidden bg-black-primary text-white"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6 pt-20 md:pt-28">
+      <div className="mx-auto w-full max-w-[1440px] px-4 md:px-6 pt-20 md:pt-28">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="max-w-xl">
-            <h2 className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
-              CURATED FOR WHAT MATTERS NOW IN THE
-              <br />
-              CORPORATE INDUSTRY
+            <h2 className="heading-1 text-center md:text-left">
+             SELECTED SPEAKERS FROM PAST EVENTS
             </h2>
 
-            <p className="mt-6 text-sm leading-6 text-white/70">
+            {/* <p className="mt-6 text-sm leading-6 text-white/70">
               Every voice on stage is selected for the topic they can
               <br className="hidden md:block" />
               uniquely deliver not their follower count. International experts
               matched to the challenges European design teams face today.
-            </p>
+            </p> */}
           </div>
         </div>
       </div>
@@ -173,7 +171,7 @@ export default function CorporateIndustry() {
           height={1000}
           priority={false}
           unoptimized={true}
-          className="pointer-events-none !w-full absolute -top-28 left-0 object-cover"
+          className="pointer-events-none !w-full absolute top-5 md:-top-28 left-0 object-cover"
         />
 
         <div className="relative mx-auto w-full">
@@ -181,7 +179,7 @@ export default function CorporateIndustry() {
             type="button"
             aria-label="Previous speaker"
             onClick={() => swiperRef.current?.slidePrev()}
-            className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30 md:flex"
+            className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30"
           >
             <ArrowIcon direction="left" className="h-5 w-5" />
           </button>
@@ -189,7 +187,7 @@ export default function CorporateIndustry() {
             type="button"
             aria-label="Next speaker"
             onClick={() => swiperRef.current?.slideNext()}
-            className="absolute right-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30 md:flex"
+            className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30"
           >
             <ArrowIcon direction="right" className="h-5 w-5" />
           </button>

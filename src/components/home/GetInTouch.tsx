@@ -134,15 +134,15 @@ export default function GetInTouch() {
   return (
     <section
       id="inquiry"
-      className="w-full bg-[#F5F5F5] text-black py-20 md:py-28"
+      className="w-full bg-[#F5F5F5] text-black py-12 md:py-32"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6">
+      <div className="mx-auto w-full max-w-[1440px] px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
-          <div className="max-w-xl">
-            <p className="text-[10px] tracking-[0.24em] text-[#0A0B11] font-semibold">
+          <div className="max-w-xl text-center lg:text-left mx-auto lg:mx-0">
+            <p className="text-[14px] tracking-[0.24em] text-[#0A0B11] font-semibold">
               GET IN TOUCH
             </p>
-            <h2 className="mt-5 text-xl md:text-5xl font-regular leading-[58px] tracking-tight text-[#0A0B11]">
+            <h2 className="mt-5 heading-1 uppercase text-[#0A0B11]">
               Let&apos;s talk.
             </h2>
             <p className="mt-6 text-sm md:text-base leading-7 text-[#0A0B11]">
@@ -216,7 +216,7 @@ export default function GetInTouch() {
                 />
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex justify-center lg:justify-start">
                 <Button
                   type="submit"
                   variant="primary"

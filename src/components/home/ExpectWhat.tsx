@@ -21,39 +21,39 @@ const cards: ExpectCard[] = [
   {
     title: "Book Launches & Displays",
     description: "Where ideas find their permanent form",
-    image: "/images/pss/55.avif",
+    image: "/images/pss/1.avif",
   },
   {
     title: "Networking That Matters",
     description: "Connections that outlast the event",
-    image: "/images/pss/66.avif",
+    image: "/images/pss/2.avif",
   },
   {
     title: "Transformative Keynotes",
     description: "Ideas that reshape how you think about speaking",
-    image: "/images/pss/11.avif",
+    image: "/images/pss/3.avif",
   },
   {
     title: "Breakout Masterclasses",
     description: "Hands-on learning from the best in the world",
-    image: "/images/pss/77.avif",
+    image: "/images/pss/4.avif",
   },
   {
     title: "Panel Conversations",
     description: "Real dialogue between industry leaders",
-    image: "/images/pss/33.avif",
+    image: "/images/pss/5.avif",
   },
   {
     title: "Awards & Gala Night",
     description: "Celebrating excellence on and off the stage",
-    image: "/images/pss/44.avif",
+    image: "/images/pss/6.avif",
   },
 ];
 
 function HeadingTitle({ text, className = "" }: { text: string; className?: string }) {
   return (
     <h2
-      className={`text-center text-xl md:text-5xl font-regular leading-normal md:leading-[58px] tracking-tight text-black uppercase ${className}`}
+      className={`text-center heading-1 text-black uppercase ${className}`}
     >
       {text}
     </h2>
@@ -62,7 +62,7 @@ function HeadingTitle({ text, className = "" }: { text: string; className?: stri
 
 function Subtitle({ text, className = "" }: { text: string; className?: string }) {
   return (
-    <p className={`text-center mt-4 text-sm md:text-base leading-6 text-black/90 ${className}`}>
+    <p className={`text-center mt-4 subtitle-2  ${className}`}>
       {text}
     </p>
   );

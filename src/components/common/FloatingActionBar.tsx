@@ -44,7 +44,7 @@ export default function FloatingActionBar({
 
           {/* Delegates Button */}
           <button
-            onClick={() => scrollTo("#inquiry")}
+            onClick={() => scrollTo("")}
             className="flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-5 cursor-pointer group flex-1 sm:flex-initial"
           >
             <Image

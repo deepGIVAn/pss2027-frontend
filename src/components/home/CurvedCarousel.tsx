@@ -58,10 +58,14 @@ const CurvedCarousel = ({
     const planeWidth = 9.5;
     const planeHeight = 8.0;
 
+    let currentScale = width < 768 ? 0.58 : 1.0;
+    camera.position.z = width < 768 ? 13 : 22;
+    let currentCurve = width < 768 ? curveAmount * 3.5 : curveAmount;
+
     const options = {
       speed: baseSpeed,
       gap: planeWidth - 0.01, // Tiny overlap to remove visible gaps
-      curve: curveAmount,
+      curve: currentCurve,
       direction: -1,
     };
 
@@ -119,8 +123,8 @@ const CurvedCarousel = ({
     `;
 
     const slideAmount = IMAGES.length;
-    const planeSpace = options.gap;
-    const totalWidth = slideAmount * planeSpace;
+    let planeSpace = (planeWidth * currentScale) - 0.01;
+    let totalWidth = slideAmount * planeSpace;
 
     IMAGES.forEach((img, i) => {
       loader.load(img, (texture) => {
@@ -131,7 +135,7 @@ const CurvedCarousel = ({
         const material = new THREE.ShaderMaterial({
           uniforms: {
             uTex: { value: texture },
-            uCurve: { value: options.curve },
+            uCurve: { value: currentCurve },
             uCornerRadius: { value: cornerRadius }
           },
           vertexShader,
@@ -141,6 +145,7 @@ const CurvedCarousel = ({
         });
 
         const mesh = new THREE.Mesh(geometry, material);
+        mesh.scale.set(currentScale, currentScale, 1);
         mesh.position.x = (i - slideAmount / 2) * planeSpace;
         // Tiny Z-offset to prevent z-fighting when cards overlap
         mesh.position.z = i * 0.001;
@@ -152,15 +157,56 @@ const CurvedCarousel = ({
     });
 
     let scrollX = 0;
+    let velocity = 0;
+    let isDragging = false;
+    let startX = 0;
+    let dragStartScrollX = 0;
+    let lastX = 0;
     let requestRef: number;
 
+    const onPointerDown = (e: PointerEvent) => {
+      isDragging = true;
+      startX = e.clientX;
+      lastX = startX;
+      dragStartScrollX = scrollX;
+      velocity = 0;
+      container.style.cursor = "grabbing";
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!isDragging) return;
+      const currentX = e.clientX;
+      const deltaX = currentX - startX;
+      const pxToUnits = (camera.position.z / container.clientWidth) * 2.5;
+      
+      scrollX = dragStartScrollX + deltaX * pxToUnits;
+      velocity = (currentX - lastX) * pxToUnits;
+      lastX = currentX;
+    };
+
+    const onPointerUp = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      container.style.cursor = "grab";
+    };
+
+    container.addEventListener("pointerdown", onPointerDown);
+    container.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    container.style.cursor = "grab";
+
     const animate = () => {
-      // Use a fixed delta to prevent "jumping" or "jitter" during frame drops or scrolls.
-      // This ensures perfectly smooth movement relative to the display refresh.
       const fixedDelta = 1 / 60;
 
-      // Slower, stable movement
-      scrollX += options.direction * (options.speed * 0.5) * fixedDelta * 10.0;
+      if (isDragging) {
+        velocity *= 0.8;
+      } else {
+        scrollX += velocity;
+        velocity *= 0.92; // decay velocity
+
+        // Slower, stable movement auto-scroll
+        scrollX += options.direction * (options.speed * 0.5) * fixedDelta * 10.0;
+      }
 
       planes.forEach((mesh, i) => {
         let posX = (i - slideAmount / 2) * planeSpace + scrollX;
@@ -186,12 +232,29 @@ const CurvedCarousel = ({
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+
+      const isMobile = w < 768;
+      currentScale = isMobile ? 0.58 : 1.0;
+      camera.position.z = isMobile ? 13 : 22;
+      currentCurve = isMobile ? curveAmount * 3.5 : curveAmount;
+
+      planeSpace = (planeWidth * currentScale) - 0.01;
+      totalWidth = slideAmount * planeSpace;
+
+      planes.forEach((mesh) => {
+        mesh.scale.set(currentScale, currentScale, 1);
+        const mat = mesh.material as THREE.ShaderMaterial;
+        mat.uniforms.uCurve.value = currentCurve;
+      });
     };
     window.addEventListener("resize", handleResize);
 
     return () => {
       cancelAnimationFrame(requestRef);
       window.removeEventListener("resize", handleResize);
+      container.removeEventListener("pointerdown", onPointerDown);
+      container.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
 
 
       renderer.dispose();
@@ -211,7 +274,7 @@ const CurvedCarousel = ({
     <div className="relative w-full overflow-hidden">
       <div
         ref={containerRef}
-        className="w-full h-[500px] md:h-[500px] relative transition-opacity duration-1000"
+        className="w-full h-[280px] md:h-[500px] relative transition-opacity duration-1000"
         style={{
           opacity: isLoaded ? 1 : 0,
           cursor: "default"

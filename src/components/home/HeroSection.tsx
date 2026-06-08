@@ -9,7 +9,7 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative z-[5] flex min-h-screen w-full flex-col items-center bg-white pt-32"
+      className="relative z-[5] flex min-h-0 w-full flex-col items-center bg-white mt-10 md:mt-none pt-32"
     >
       <div className="max-w-5xl w-full flex flex-col items-center text-center z-10 px-4">
         {/* Date & Location
@@ -29,7 +29,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="text-[44px] md:text-[64px] leading-[1.05] font-semibold text-black mb-6 tracking-[-0.03em] uppercase"
+          className="text-[34px] md:text-[64px] leading-[1.05] font-semibold text-black mb-6 tracking-[-0.03em] uppercase"
         >
           PROFESSIONAL SPEAKERS <br />
           SUMMIT 2027
@@ -42,7 +42,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="text-black text-lg md:text-[21px] max-w-4xl mb-10 font-normal"
         >
-          India's Premier Professional Speakers Summit returns to New Delhi on 9–10 January 2027. Where speakers get seen and corporates find voices that deliver.
+          9th & 10th January 2027
         </motion.p>
 
         {/* CTA Buttons */}
@@ -59,18 +59,18 @@ const HeroSection = () => {
           >
             Secure Your Seat at PSS 2027
           </Button>
-          <Button
+          {/* <Button
             size="lg"
             variant="primary"
             className="uppercase text-[13px] bg-[#1F2937] text-white hover:bg-black transition-all"
           >
             Bring Your Team as Corporate Delegates
-          </Button>
+          </Button> */}
         </motion.div>
       </div>
 
       {/* Curved carousel: dark backing so WebGL transparency matches Wisdom section */}
-      <div className="relative z-[6] mt-[-100px] w-full 2xl:mt-[-80px]">
+      <div className="relative z-[6] mt-[-40px] md:mt-[-100px] mb-[-15px] md:mb-0 w-full 2xl:mt-[-65px]">
         <CurvedCarousel />
       </div>
     </section>

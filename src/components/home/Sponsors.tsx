@@ -15,7 +15,7 @@ export default function Sponsors() {
     <section id="sponsors" className="w-full bg-[#F5F5F5] text-black">
       <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
         <div className="text-center">
-          <h2 className="mt-5 text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
+          <h2 className="heading-1 uppercase">
             With the support of industry leaders
           </h2>
         </div>

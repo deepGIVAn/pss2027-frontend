@@ -5,32 +5,23 @@ import Button from "../common/Button";
 
 type Ticket = {
   title: string;
-  description: string;
   price: string;
   inclusions: string;
+  link: string;
 };
 
 const tickets: Ticket[] = [
   {
-    title: "PSAI MEMBERS ONLY",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini",
-    price: "INR 17,999",
-    inclusions: "Inclusive of Summit ticket, gala dinner and taxes",
-  },
-  {
-    title: "GSF ASSOCIATE MEMBERS ONLY",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini",
-    price: "INR 17,999",
-    inclusions: "Inclusive of Summit ticket, gala dinner and taxes",
+    title: "PSAI MEMBERS",
+    price: "INR 14,999",
+    inclusions: "Includes GST",
+    link: "https://rzp.io/rzp/Y3eIfnS",
   },
   {
     title: "NON MEMBERS",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini",
-    price: "INR 17,999",
-    inclusions: "Inclusive of Summit ticket, gala dinner and taxes",
+    price: "INR 15,999",
+    inclusions: "Includes GST",
+    link: "https://rzp.io/rzp/tIiGfRLi",
   },
 ];
 
@@ -49,14 +40,9 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
         <div className="absolute left-1/2 top-0 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black-primary" />
         <div className="absolute left-1/2 bottom-0 h-9 w-9 -translate-x-1/2 translate-y-1/2 rounded-full bg-black-primary" />
 
-        <h3 className="shrink-0 text-2xl font-semibold leading-snug text-black md:min-h-[4.5rem]">
+        <h3 className="shrink-0 text-[22px] md:text-2xl font-semibold leading-snug text-black md:min-h-[3rem]">
           {ticket.title}
         </h3>
-        <div className="mt-3 min-h-0 flex-1">
-          <p className="text-[11px] leading-5 text-black/90 line-clamp-6">
-            {ticket.description}
-          </p>
-        </div>
         <div className="my-5 shrink-0 border-t border-dotted border-black/20" />
 
         <p className="shrink-0 text-[18px] font-semibold tracking-wide text-black">
@@ -67,15 +53,22 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
           {ticket.inclusions}
         </p>
 
-        <Button
-          type="button"
-          variant="primary"
-          size="md"
-          fullWidth
-          className="mt-6 shrink-0 py-2.5 text-[13px]"
+        <a
+          href={ticket.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 block w-full shrink-0"
         >
-          Book Now
-        </Button>
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            fullWidth
+            className="py-2.5 text-[13px]"
+          >
+            Book Now
+          </Button>
+        </a>
       </div>
     </div>
   );
@@ -84,31 +77,20 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
 export default function Tickets() {
   return (
     <section id="tickets" className="w-full bg-black-primary text-white">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-20 md:py-28">
+      <div className="mx-auto w-full max-w-[1440px] px-4 md:px-6 py-12 md:py-32">
         <div className="text-center">
-          <p className="text-xl md:text-5xl font-regular leading-[58px] tracking-tight">
+          <p className="heading-1">
             GET YOUR TICKET
           </p>
-          <p className="mt-4 text-sm text-white/80">
+          {/* <p className="mt-4 text-sm text-white/80">
             100+ people have already applied. Seats are limited by design — PSS works because the room is curated.
-          </p>
+          </p> */}
         </div>
 
-        <div className="mt-14 max-w-[940px] mx-auto grid w-full grid-cols-1 justify-items-center gap-7 md:grid-cols-3 md:gap-2 md:justify-items-stretch">
+        <div className="mt-14 max-w-[620px] mx-auto grid w-full grid-cols-2 justify-items-center gap-2 md:justify-items-stretch">
           {tickets.map((t) => (
             <TicketCard key={t.title} ticket={t} />
           ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <p className="text-[18px] text-white/60">Included with onsite ticket</p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-[14px] text-white">
-            <span>Materials &amp; Recordings</span>
-            <span>Hatch Welcome Kit</span>
-            <span>Food &amp; Drinks</span>
-            <span>Certificate of Attendance</span>
-          </div>
         </div>
 
         <div className="mt-14 text-center">
@@ -116,12 +98,12 @@ export default function Tickets() {
             ACCEPTED PAYMENT METHODS
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-10 text-white/60">
+          <div className="mt-6 flex items-center justify-center gap-4 md:gap-10 text-white/60">
             <div className="flex items-center gap-3">
               <Image src="/svgs/card.svg" alt="" width={50} height={50} />
               <div className="text-left">
-                <p className="text-[16px] text-white/70">Credit Card</p>
-                <p className="text-[14px] text-white/35">
+                <p className="text-[14px] md:text-[16px] text-white/70">Credit Card</p>
+                <p className="text-[10px] md:text-[14px] text-white/35">
                   VISA, Mastercard, AMEX
                 </p>
               </div>
@@ -130,8 +112,8 @@ export default function Tickets() {
             <div className="flex items-center gap-3">
               <Image src="/svgs/upi.svg" alt="" width={50} height={50} />
               <div className="text-left">
-                <p className="text-[16px] text-white/70">UPI</p>
-                <p className="text-[14px] text-white/35">Pay with Razorpay</p>
+                <p className="text-[14px] md:text-[16px] text-white/70">UPI</p>
+                <p className="text-[10px] md:text-[14px] text-white/35">Pay with Razorpay</p>
               </div>
             </div>
           </div>

@@ -22,43 +22,43 @@ interface TestimonialData {
 const testimonials: TestimonialData[] = [
   {
     id: 1,
-    quote: "Life has shifted in many ways... I had never felt more alive!",
-    name: "Waleska Cerpa",
-    role: "Trainer & Financial Coach",
-    company: "Mindvalley",
-    image: "/images/speakers/13.png",
+    quote: "This platform is absolutely amazing! It has helped us scale our operations efficiently.",
+    name: "John Doe",
+    role: "Software Engineer",
+    company: "TechCorp",
+    image: "/images/dummy-1.jpg",
   },
   {
     id: 2,
-    quote: "Mindvalley has been a university where I grew up and let it happen.",
-    name: "Jennifer Partridge",
-    role: "Founder",
-    company: "Dream Awake Tap",
-    image: "/images/speakers/11.png",
+    quote: "A game-changer for our team's productivity. The UI is incredibly clean and intuitive.",
+    name: "Jane Smith",
+    role: "Product Manager",
+    company: "InnovateLtd",
+    image: "/images/dummy-2.jpg",
   },
   {
     id: 3,
-    quote: "The energy and caliber of speakers is unmatched. PSS is the ultimate destination for the speaking industry.",
-    name: "Mithyll Dave",
-    role: "Brand Alchemist",
-    company: "sevdesk",
-    image: "/images/speakers/2.png",
+    quote: "The attention to detail and smooth user experience makes it a joy to use every day.",
+    name: "Michael Johnson",
+    role: "UX Designer",
+    company: "DesignStudio",
+    image: "/images/dummy-1.jpg",
   },
   {
     id: 4,
-    quote: "I've gained invaluable insights and made life-long connections that have completely transformed my business.",
-    name: "Eugene Seah",
-    role: "Certified Speaking Professional",
-    company: "Notion",
-    image: "/images/speakers/7.png",
+    quote: "Highly recommended for any business looking to streamline their workflow and collaboration.",
+    name: "Sarah Williams",
+    role: "Marketing Director",
+    company: "GrowthCo",
+    image: "/images/dummy-2.jpg",
   },
   {
     id: 5,
-    quote: "A breathtaking experience of pure inspiration. It completely shifts your mindset on what is possible.",
-    name: "Elena Polunchukova",
-    role: "Conscious Leadership Expert",
-    company: "Figma",
-    image: "/images/speakers/8.png",
+    quote: "Incredible support and top-notch features. It has exceeded our expectations in every way.",
+    name: "David Brown",
+    role: "CEO",
+    company: "LaunchPad",
+    image: "/images/dummy-1.jpg",
   },
 ];
 
@@ -67,15 +67,15 @@ export default function Testimonial() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="relative w-full pb-28 bg-black-primary overflow-hidden">
+    <section className="relative w-full pb-28 bg-black-primary overflow-hidden -mt-px">
       {/* Cinematic Golden Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.04)_0%,rgba(0,0,0,0)_70%)] blur-[100px] pointer-events-none z-0" />
 
       <div className="mx-auto w-full max-w-[1440px] px-6 relative z-10">
         {/* Subtitle & Title */}
         <div className="flex flex-col items-center text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-5xl font-regular leading-tight tracking-tight text-white uppercase">
-            PSAI FOR YOU
+          <h2 className="heading-1 text-white uppercase">
+            PSS Pulse
           </h2>
         </div> 
 
@@ -106,12 +106,12 @@ export default function Testimonial() {
               setActive(s.realIndex ?? 0);
             }}
             onSlideChange={(s) => setActive(s.realIndex ?? 0)}
-            className="!overflow-visible"
+            className="!overflow-visible testimonial-swiper"
           >
             {testimonials.map((item, idx) => {
               const isSlideActive = idx === active;
               return (
-                <SwiperSlide key={item.id} className="transition-opacity duration-100 py-6 px-4 md:px-6 relative">
+                <SwiperSlide key={item.id} className="transition-opacity duration-100 py-6 px-4 md:px-6 relative flex flex-col">
                   
                   {/* Exact Golden Dot Grid Pattern Placement behind the white card */}
                   <div
@@ -135,10 +135,10 @@ export default function Testimonial() {
                       scale: isSlideActive ? 1 : 1,
                     }}
                     transition={{ duration: 0.1 }}
-                    className="relative overflow-hidden bg-white border border-gray-300 rounded-xl p-2 md:p-4 flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8 shadow-[0_15px_40px_rgba(0,0,0,0.03)] min-h-[220px] group z-10"
+                    className="relative overflow-hidden bg-white border border-gray-300 rounded-xl p-2 md:p-4 flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8 shadow-[0_15px_40px_rgba(0,0,0,0.03)] min-h-[220px] group z-10 flex-1"
                   >
                     {/* Brand watermark background pattern */}
-                    <div className="absolute -right-10 bottom-4 w-[180px] h-[180px] md:w-[240px] md:h-[100px] opacity-[0.1] group-hover:opacity-[0.5] transition-opacity duration-100 pointer-events-none select-none z-0">
+                    <div className="absolute right-0 md:-right-10 bottom-4 w-[120px] h-[120px] md:w-[240px] md:h-[100px] opacity-[0.1] group-hover:opacity-[0.5] transition-opacity duration-100 pointer-events-none select-none z-0">
                       <Image
                         src="/images/logo2.png"
                         alt=""
@@ -207,6 +207,21 @@ export default function Testimonial() {
           </div>
         </div>
       </div>
+
+      <style jsx global>{`
+        .testimonial-swiper.swiper {
+          overflow: visible !important;
+        }
+        .testimonial-swiper .swiper-wrapper {
+          display: flex !important;
+          align-items: stretch !important;
+        }
+        .testimonial-swiper .swiper-slide {
+          height: auto !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+      `}</style>
     </section>
   );
 }

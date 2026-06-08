@@ -109,7 +109,7 @@ export default function WhattoExpect() {
 
           <div className="flex flex-col items-center text-center mb-12 md:mb-16">
           {/* <span className="subtitle-1 mb-3">TESTIMONIALS</span> */}
-         <h2 className="text-3xl md:text-5xl font-regular leading-tight tracking-tight text-black uppercase">
+         <h2 className="heading-1 text-black uppercase">
             PSS 2027 at a Glance
           </h2>
         </div> 

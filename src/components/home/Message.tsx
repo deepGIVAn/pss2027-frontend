@@ -3,21 +3,7 @@
 import React, { useRef, useState, useEffect, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-interface MessageProps {
-  title?: string;
-  description?: string;
-  highlightText?: string;
-  accentText?: string;
-  className?: string;
-}
-
-function Message({
-  title = "Lorem ipsum dolor sit amet",
-  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-  highlightText = "Lorem, President",
-  accentText = "Professional Speakers Summit",
-  className = "",
-}: MessageProps) {
+function Message() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -181,36 +167,16 @@ function Message({
     toggleFullscreen();
   };
 
-  const renderTitle = (str: string) => {
-    const target = "sit amet";
-    const index = str.toLowerCase().indexOf(target);
-    if (index === -1) return str;
-
-    const before = str.substring(0, index);
-    const match = str.substring(index, index + target.length);
-    const after = str.substring(index + target.length);
-
-    return (
-      <>
-        {before}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E3C770] via-[#F5E2A3] to-[#E3C770] font-semibold">
-          {match}
-        </span>
-        {after}
-      </>
-    );
-  };
-
   return (
     <section
-      className={`relative z-[9] w-full overflow-visible bg-black-primary pb-24 pt-10 ${className}`}
+      className="relative z-[9] w-full overflow-visible bg-black-primary pb-24 pt-10"
       aria-label="Summit Video Message"
     >
       {/* Umbrella Curve Top referencing WisdomSection */}
-      <div className="absolute top-0 left-1/2 w-[140%] -translate-x-1/2 -translate-y-[99%] pointer-events-none overflow-hidden leading-[0] z-0">
+      <div className="absolute top-0 left-1/2 w-[140%] -translate-x-1/2 -translate-y-[70%] md:-translate-y-[99%] pointer-events-none overflow-hidden leading-[0] z-0">
         <svg
           viewBox="0 0 1440 120"
-          className="w-full h-[60px] md:h-[140px] fill-black-primary"
+          className="w-full h-[45px] md:h-[140px] fill-black-primary"
           preserveAspectRatio="none"
         >
           <path d="M0,120 C480,0 960,0 1440,120 Z" />
@@ -231,6 +197,13 @@ function Message({
             viewport={{ once: true }}
             className="w-full relative z-20 -mt-[28.125%]"
           >
+            {/* Heading in the white part above the video */}
+            <div className="absolute bottom-full left-0 right-0 text-center mb-8 md:mb-14 pointer-events-none">
+              <h2 className="heading-1 uppercase text-[#0A0B11]">
+                MESSAGE FROM PRESIDENT PSAI
+              </h2>
+            </div>
+
             {/* Outer Glowing Golden Aura */}
             <div className="absolute -inset-1 bg-gradient-to-r from-transparent via-[#E3C770]/15 to-transparent rounded-3xl blur-2xl opacity-40 pointer-events-none" />
 
@@ -402,60 +375,7 @@ function Message({
             </div>
           </motion.div>
 
-          {/* Bottom Portion: Elegant Centered Lorem Message Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            viewport={{ once: true }}
-            className="w-full flex flex-col items-center text-center max-w-4xl"
-          >
-            {/* Elegant Header Title */}
-            <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight leading-tight mb-8">
-              {renderTitle(title)}
-            </h2>
 
-            {/* Layout with Golden-Blue Brand Accent Lines surrounding description */}
-            <div className="flex flex-col items-center relative w-full px-4 md:px-8">
-              
-              {/* Wrapped description framed by left and right vertical accent lines */}
-              <div className="flex items-stretch justify-center gap-6 md:gap-8 max-w-3xl w-full my-6">
-                
-                {/* Left vertical brand accent line (3-color gradient) with increased height */}
-                <motion.div
-                  initial={{ scaleY: 0, opacity: 0 }}
-                  whileInView={{ scaleY: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="w-[2px] -my-3 md:-my-6 rounded-full shrink-0 z-10 origin-top bg-gradient-to-b from-[#E3C770] via-[#0076B1] to-[#0A2947]"
-                />
-
-                {/* Description paragraph */}
-                <p className="text-gray-300/90 text-sm md:text-base lg:text-[17px] font-normal leading-relaxed tracking-normal flex-1 py-1">
-                  {description}
-                </p>
-
-                {/* Right vertical brand accent line (3-color gradient) with increased height */}
-                <motion.div
-                  initial={{ scaleY: 0, opacity: 0 }}
-                  whileInView={{ scaleY: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="w-[2px] -my-3 md:-my-6 rounded-full shrink-0 z-10 origin-bottom bg-gradient-to-b from-[#E3C770] via-[#0076B1] to-[#0A2947]"
-                />
-              </div>
-
-              {/* President / Summit Signature details */}
-              <div className="flex flex-col items-center mt-2">
-                <p className="text-white text-base md:text-lg font-semibold tracking-wide">
-                  {highlightText}
-                </p>
-                <p className="text-transparent bg-clip-text bg-gradient-to-r from-[#E3C770] to-[#F5E2A3] font-medium text-xs md:text-sm tracking-widest uppercase mt-1">
-                  {accentText}
-                </p>
-              </div>
-            </div>
-          </motion.div>
 
         </div>
       </div>
