@@ -24,32 +24,42 @@ const HeroSection = () => {
           <span>NEW DELHI</span>
         </motion.div> */}
 
+        {/* Date Subheading */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+          className="text-black text-lg md:text-[18px] max-w-4xl mb-4 font-normal"
+        >
+          9th & 10th January 2027
+        </motion.p>
+
         {/* Main Heading */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="text-[34px] md:text-[64px] leading-[1.05] font-semibold text-black mb-6 tracking-[-0.03em] uppercase"
         >
           PROFESSIONAL SPEAKERS <br />
           SUMMIT 2027
         </motion.h1>
 
-        {/* Subheading */}
+        {/* Tagline Subheading */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           className="text-black text-lg md:text-[21px] max-w-4xl mb-10 font-normal"
         >
-          9th & 10th January 2027
+          Where Speakers Get Seen and Corporates Find Voices That Deliver
         </motion.p>
 
         {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="flex flex-col sm:flex-row items-center gap-5 mb-6"
         >
           <Button
