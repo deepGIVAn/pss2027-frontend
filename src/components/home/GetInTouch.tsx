@@ -139,9 +139,6 @@ export default function GetInTouch() {
       <div className="mx-auto w-full max-w-[1440px] px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
           <div className="max-w-xl text-center lg:text-left mx-auto lg:mx-0">
-            <p className="text-[14px] tracking-[0.24em] text-[#0A0B11] font-semibold">
-              GET IN TOUCH
-            </p>
             <h2 className="mt-5 heading-1 uppercase text-[#0A0B11]">
               Let&apos;s talk.
             </h2>
@@ -151,12 +148,30 @@ export default function GetInTouch() {
               you. Drop us a line and we&apos;ll get back to you within 48 hours.
             </p>
 
-            <a
-              href="mailto:hello@pss2027.com"
-              className="mt-8 inline-block text-sm text-[var(--blue-primary)] hover:brightness-110 transition"
-            >
-              hello@pss2027.com
-            </a>
+            <div className="mt-10 flex flex-col gap-6 text-left">
+              <div>
+                <span className="block text-[16px] tracking-[0.15em] text-black uppercase">
+                  Sponsorships / Corporates
+                </span>
+                <a
+                  href="mailto:chair@pss2027.com"
+                  className="mt-1 inline-block text-lg font-semibold text-[var(--blue-primary)] hover:brightness-110 transition"
+                >
+                  chair@pss2027.com
+                </a>
+              </div>
+              <div>
+                <span className="block text-[16px] tracking-[0.15em] text-black uppercase">
+                  General Inquiries
+                </span>
+                <a
+                  href="mailto:info@pss2027.com"
+                  className="mt-1 inline-block text-lg font-semibold text-[var(--blue-primary)] hover:brightness-110 transition"
+                >
+                  info@pss2027.com
+                </a>
+              </div>
+            </div>
           </div>
 
           <form
@@ -165,7 +180,7 @@ export default function GetInTouch() {
           >
             <div className="space-y-8">
               <div>
-                <label className="block text-[10px] tracking-[0.22em] text-white/55">
+                <label className="block text-[12px] tracking-[0.15em] text-white">
                   YOUR NAME
                 </label>
                 <input
@@ -177,7 +192,7 @@ export default function GetInTouch() {
               </div>
 
               <div>
-                <label className="block text-[10px] tracking-[0.22em] text-white/55">
+                <label className="block text-[12px] tracking-[0.15em] text-white">
                   EMAIL ADDRESS
                 </label>
                 <input
@@ -190,7 +205,7 @@ export default function GetInTouch() {
               </div>
 
               <div>
-                <label className="block text-[10px] tracking-[0.22em] text-white/55">
+                <label className="block text-[10px] tracking-[0.22em] text-white">
                   WHAT BRINGS YOU HERE?
                 </label>
                 <StyledSelect
@@ -206,7 +221,7 @@ export default function GetInTouch() {
               </div>
 
               <div>
-                <label className="block text-[10px] tracking-[0.22em] text-white/55">
+                <label className="block text-[12px] tracking-[0.15em] text-white">
                   YOUR MESSAGE
                 </label>
                 <textarea

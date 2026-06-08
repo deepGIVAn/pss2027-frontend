@@ -22,42 +22,42 @@ interface TestimonialData {
 const testimonials: TestimonialData[] = [
   {
     id: 1,
-    quote: "This platform is absolutely amazing! It has helped us scale our operations efficiently.",
-    name: "John Doe",
-    role: "Software Engineer",
-    company: "TechCorp",
+    quote: "",
+    name: "",
+    role: "",
+    company: "",
     image: "/images/dummy-1.jpg",
   },
   {
     id: 2,
-    quote: "A game-changer for our team's productivity. The UI is incredibly clean and intuitive.",
-    name: "Jane Smith",
-    role: "Product Manager",
-    company: "InnovateLtd",
+    quote: "",
+    name: "",
+    role: "",
+    company: "",
     image: "/images/dummy-2.jpg",
   },
   {
     id: 3,
-    quote: "The attention to detail and smooth user experience makes it a joy to use every day.",
-    name: "Michael Johnson",
-    role: "UX Designer",
-    company: "DesignStudio",
+    quote: "",
+    name: "",
+    role: "",
+    company: "",
     image: "/images/dummy-1.jpg",
   },
   {
     id: 4,
-    quote: "Highly recommended for any business looking to streamline their workflow and collaboration.",
-    name: "Sarah Williams",
-    role: "Marketing Director",
-    company: "GrowthCo",
+    quote: "",
+    name: "",
+    role: "",
+    company: "",
     image: "/images/dummy-2.jpg",
   },
   {
     id: 5,
-    quote: "Incredible support and top-notch features. It has exceeded our expectations in every way.",
-    name: "David Brown",
-    role: "CEO",
-    company: "LaunchPad",
+    quote: "",
+    name: "",
+    role: "",
+    company: "",
     image: "/images/dummy-1.jpg",
   },
 ];
@@ -169,7 +169,7 @@ export default function Testimonial() {
                     {/* Right: Content */}
                     <div className="flex flex-col justify-center flex-1 text-center md:text-left z-10 max-w-xl">
                       <blockquote className="text-lg md:text-[22px] font-medium leading-relaxed text-black/90 tracking-tight">
-                        “{item.quote}”
+                        {/* “{item.quote}” */}
                       </blockquote>
                       
                       <div className="mt-5">

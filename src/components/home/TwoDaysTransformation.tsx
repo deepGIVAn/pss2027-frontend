@@ -189,9 +189,9 @@ export default function TwoDaysTransformation() {
             One Transformation.
           </h2>
           <div className="mt-4">
-            <p className="text-sm md:text-base leading-relaxed text-neutral-500 max-w-4xl mx-auto font-medium">
+            {/* <p className="text-sm md:text-base leading-relaxed text-neutral-500 max-w-4xl mx-auto font-medium">
               Packed with keynotes, masterclasses, a gala night, and the conversations you've been waiting to have.
-            </p>
+            </p> */}
           </div>
         </div>
 

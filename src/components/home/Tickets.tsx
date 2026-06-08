@@ -94,7 +94,7 @@ export default function Tickets() {
         </div>
 
         <div className="mt-14 text-center">
-          <p className="text-[16px] tracking-[0.28em] text-white">
+          <p className="text-[16px] tracking-[0.15em] text-white">
             ACCEPTED PAYMENT METHODS
           </p>
 
