@@ -1,13 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperType } from "swiper";
-import { Autoplay } from "swiper/modules";
-
-import "swiper/css";
-
 import Button from "../common/Button";
 
 type Speaker = {
@@ -19,200 +12,160 @@ type Speaker = {
 
 const speakers: Speaker[] = [
   {
-    company: "Delivery Hero",
-    image: "/images/10.png",
-    flag: "/images/flags/german-flag.avif",
-    country: "Germany",
-  },
-  {
-    company: "sevdesk",
-    image: "/images/9.png",
-    flag: "/images/flags/flag-of-india.webp",
-    country: "India",
-  },
-  {
-    company: "Rare Folks",
-    image: "/images/8.png",
+    company: "Mike Handcock",
+    image: "/images/speakers/1.jpg",
     flag: "/images/flags/flag-of-south-africa.png",
     country: "South Africa",
   },
   {
-    company: "Deepgram",
-    image: "/images/7.png",
+    company: "Janice B Gordon",
+    image: "/images/speakers/2.jpg",
     flag: "/images/flags/flag-of-the-united-kingdom.png",
     country: "United Kingdom",
   },
   {
-    company: "SAP",
-    image: "/images/6.png",
-    flag: "/images/flags/flag-of-india.webp",
-    country: "India",
-  },
-  {
-    company: "Limen Labs",
-    image: "/images/55.png",
-    flag: "/images/flags/flag-of-maldives.png",
-    country: "Maldive",
-  },
-  {
-    company: "Notion",
-    image: "/images/4.png",
+    company: "Eugene Seah",
+    image: "/images/speakers/3.jpg",
     flag: "/images/flags/flag-of-singapore.png",
     country: "Singapore",
   },
   {
-    company: "Figma",
-    image: "/images/3.png",
+    company: "Elena Polunchikova",
+    image: "/images/speakers/4.jpg",
     flag: "/images/flags/flag-of-russia.jpg",
     country: "Russia",
   },
   {
-    company: "Spotify",
-    image: "/images/22.png",
+    company: "Dorgi Dhradhul",
+    image: "/images/speakers/5.jpg",
+    flag: "/images/flags/flag-of-bhutan.png",
+    country: "Bhutan",
+  },
+  {
+    company: "Stefan Dietz",
+    image: "/images/speakers/6.jpg",
+    flag: "/images/flags/german-flag.avif",
+    country: "Germany",
+  },
+  {
+    company: "Amitabh Kant",
+    image: "/images/speakers/7.jpg",
     flag: "/images/flags/flag-of-india.webp",
     country: "India",
   },
   {
-    company: "Klarna",
-    image: "/images/11.png",
-    flag: "/images/flags/flag-of-bhutan.png",
-    country: "Bhutan",
+    company: "Ashish Vidyarthi",
+    image: "/images/speakers/8.webp",
+    flag: "/images/flags/flag-of-india.webp",
+    country: "India",
+  },
+  {
+    company: "Paul du Toit CSP",
+    image: "/images/speakers/9.jpeg",
+    flag: "/images/flags/flag-of-south-africa.png",
+    country: "South Africa",
+  },
+  {
+    company: "Paritosh Pathak",
+    image: "/images/speakers/10.jpg",
+    flag: "/images/flags/flag-of-india.webp",
+    country: "India",
+  },
+  {
+    company: "Julia Grace",
+    image: "/images/speakers/11.webp",
+    flag: "/images/flags/flag-of-new-zealand.png",
+    country: "New Zealand",
+  },
+  {
+    company: "M Laschkoling",
+    image: "/images/dummy-1.jpg",
+    flag: "https://flagcdn.com/w80/at.png",
+    country: "Austria",
+  },
+  {
+    company: "Fredrik Haren",
+    image: "/images/speakers/13.jpg",
+    flag: "https://flagcdn.com/w80/se.png",
+    country: "Sweden",
+  },
+  {
+    company: "Marianna Pascal",
+    image: "/images/speakers/14.jpg",
+    flag: "/images/flags/flag-of-singapore.png",
+    country: "Singapore",
+  },
+  {
+    company: "Rael Bricker CSP",
+    image: "/images/speakers/15.jpg",
+    flag: "/images/flags/flag-of-australia.png",
+    country: "Australia",
+  },
+  {
+    company: "Afeef Hussain",
+    image: "/images/speakers/16.jpg",
+    flag: "/images/flags/flag-of-maldives.png",
+    country: "Maldives",
   },
 ];
 
-function ArrowIcon({
-  direction,
-  className,
-}: {
-  direction: "left" | "right";
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d={direction === "left" ? "M15 6L9 12L15 18" : "M9 6L15 12L9 18"}
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function SpeakerCard({ speaker }: { speaker: Speaker }) {
   return (
-    <div className="group flex w-full flex-col">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[15px] bg-[#F0F0F0]">
+    <div className="group flex w-full flex-col relative overflow-hidden rounded-[15px] aspect-[4/5] bg-[#111] border border-neutral-800 shadow-lg">
+      {/* Speaker Image */}
+      <Image
+        src={speaker.image}
+        alt={speaker.company}
+        fill
+        unoptimized
+        sizes="(max-width: 768px) 50vw, 300px"
+        className="object-cover transition-transform duration-500 scale-[1.01] group-hover:scale-[1.05]"
+      />
+
+      {/* Top Right Country Flag */}
+      <div className="absolute top-3 right-3 z-10 w-9 h-6 sm:w-11 sm:h-7 overflow-hidden rounded-[4px] border border-white/20 shadow-md">
         <Image
-          src={speaker.image}
-          alt={speaker.company}
+          src={speaker.flag}
+          alt={speaker.country}
           fill
           unoptimized
-          sizes="(max-width: 768px) 60vw, 200px"
-          className="object-cover transition-transform duration-500 scale-[1.01] group-hover:scale-[1.03]"
+          className="object-cover"
         />
       </div>
 
-      <div className="mt-4 px-1 relative z-[5]">
-         <p className="text-xs font-medium tracking-tight text-white">
+      {/* Bottom Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent flex flex-col justify-end p-4">
+        {/* Left Aligned Text */}
+        <h3 className="text-base sm:text-lg md:text-xl font-bold text-white uppercase leading-tight tracking-wide">
+          {speaker.company}
+        </h3>
+        <p className="text-[10px] sm:text-xs text-neutral-300 font-medium mt-0.5">
           {speaker.country}
         </p>
-        <div className="h-14 flex items-start justify-start mt-2">
-          <Image
-            src={speaker.flag}
-            alt={speaker.country}
-            title={speaker.country}
-            width={100}
-            height={100}
-            className="object-contain h-[35px] w-auto me-auto rounded-[6px]"
-          />
-        </div>
       </div>
     </div>
   );
 }
 
 export default function CorporateIndustry() {
-  const swiperRef = useRef<SwiperType | null>(null);
-
   return (
     <section
       id="speakers"
       className="relative w-full overflow-hidden bg-black-primary text-white"
     >
-      <div className="relative mx-auto w-full max-w-[1440px] px-4 md:px-6 pt-24 md:pt-28 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div className="max-w-xl mx-auto md:mx-0">
-          <h2 className="heading-1 text-center md:text-left">
-           SELECTED SPEAKERS FROM PAST EVENTS
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 md:px-6 pt-24 md:pt-28 flex flex-col items-center">
+        <div className="max-w-5xl text-center">
+          <h2 className="heading-1">
+            SELECTED SPEAKERS FROM PAST EVENTS
           </h2>
-        </div>
-        <div className="flex items-center justify-end gap-2 sm:gap-3 z-20 md:translate-y-11">
-          <button
-            type="button"
-            aria-label="Previous speaker"
-            onClick={() => swiperRef.current?.slidePrev()}
-            className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white text-black transition hover:bg-neutral-200 cursor-pointer"
-          >
-            <ArrowIcon direction="left" className="h-5 w-5 sm:h-6 sm:w-6" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next speaker"
-            onClick={() => swiperRef.current?.slideNext()}
-            className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white text-black transition hover:bg-neutral-200 cursor-pointer"
-          >
-            <ArrowIcon direction="right" className="h-5 w-5 sm:h-6 sm:w-6" />
-          </button>
         </div>
       </div>
 
-      <div className="relative mt-8 md:mt-12">
-        <Image
-          src="/svgs/industry_brands_bg.svg"
-          alt=""
-          aria-hidden
-          width={1640}
-          height={1000}
-          priority={false}
-          unoptimized={true}
-          className="pointer-events-none !w-full absolute top-5 md:-top-28 left-0 object-cover"
-        />
-
-        <div className="relative mx-auto w-full">
-          <div className="relative z-10 px-6 max-w-[1440px] mx-auto">
-            <Swiper
-              modules={[Autoplay]}
-              autoplay={{
-                delay: 2500,
-                disableOnInteraction: false,
-              }}
-              loop={true}
-              onSwiper={(s) => {
-                swiperRef.current = s;
-              }}
-              spaceBetween={20}
-              slidesPerView={2}
-              breakpoints={{
-                640: { slidesPerView: 3, spaceBetween: 22 },
-                768: { slidesPerView: 3, spaceBetween: 24 },
-                1024: { slidesPerView: 4, spaceBetween: 26 },
-                1280: { slidesPerView: 5, spaceBetween: 28 },
-              }}
-              className="!overflow-visible !py-2"
-            >
-              {speakers.map((speaker) => (
-                <SwiperSlide key={speaker.image}>
-                  <SpeakerCard speaker={speaker} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
+      <div className="relative mt-8 md:mt-12 px-4 md:px-6 max-w-[1440px] mx-auto z-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6 relative z-10">
+          {speakers.map((speaker) => (
+            <SpeakerCard key={speaker.company} speaker={speaker} />
+          ))}
         </div>
       </div>
 
