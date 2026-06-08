@@ -248,7 +248,8 @@ function WisdomSection() {
               {/* The HTML5 Video Element */}
               <video
                 ref={videoRef}
-                src="/videos/where-india-speaking-industry-converges.mp4"
+                src=""
+                poster="/images/wisdom-2.png"
                 className="w-full h-full object-cover"
                 playsInline
                 preload="metadata"
