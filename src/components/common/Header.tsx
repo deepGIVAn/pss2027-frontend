@@ -54,9 +54,9 @@ export default function Header() {
     <>
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-center px-3 pt-3 sm:px-4 sm:pt-4 md:px-6 md:pt-4">
         <nav
-          className={`pointer-events-auto flex w-full max-w-[1440px] items-center rounded-2xl border transition-all duration-300 sm:rounded-full ${
+          className={`pointer-events-auto flex w-full max-w-[1440px] items-center rounded-full border transition-all duration-300 sm:rounded-full ${
             scrolled
-              ? "border-black/12 bg-white/95 shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+              ? "border-black/12 bg-white/95  shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl"
               : "border-black/8 bg-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-xl"
           }`}
         >
@@ -73,7 +73,7 @@ export default function Header() {
                 height={60}
                 unoptimized={true}
                 priority
-                className="h-16 w-auto"
+                className="h-14 md:h-16 w-auto"
               />
             </Link>
 

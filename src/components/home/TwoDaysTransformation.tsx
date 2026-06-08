@@ -221,7 +221,7 @@ export default function TwoDaysTransformation() {
               <Button
                 className="px-8"
               >
-                View All
+                View Details
               </Button>
             </div>
           </div>
