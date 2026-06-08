@@ -141,30 +141,46 @@ const TicketsSweepText = memo(function TicketsSweepText({
   );
 });
 
-type TicketsNavLinkProps = ComponentProps<"button"> & {
-  variant?: "desktop" | "mobile";
-};
+import Link from "next/link";
+
+type TicketsNavLinkProps = 
+  | (ComponentProps<"button"> & { href?: undefined; variant?: "desktop" | "mobile" })
+  | (ComponentProps<typeof Link> & { href: string; variant?: "desktop" | "mobile" });
 
 function TicketsNavLink({
   className,
   variant = "desktop",
   ...props
 }: TicketsNavLinkProps) {
-  return (
-    <button
-      type="button"
-      {...props}
-      className={twMerge(
-        "group relative font-semibold tracking-wide",
-        variant === "desktop" && "text-[13px]",
-        variant === "mobile" && "text-2xl font-light tracking-wide",
-        className
-      )}
-    >
+  const commonClassName = twMerge(
+    "group relative font-semibold tracking-wide",
+    variant === "desktop" && "text-[13px]",
+    variant === "mobile" && "text-[18px] font-medium tracking-wider",
+    className
+  );
+
+  const content = (
+    <>
       <TicketsSweepText
         className={variant === "desktop" ? "tracking-[-0.03em]" : undefined}
       />
       <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-250 group-hover:scale-x-100" />
+    </>
+  );
+
+  if ("href" in props && props.href) {
+    const { href, ...linkProps } = props;
+    return (
+      <Link href={href} {...(linkProps as any)} className={commonClassName}>
+        {content}
+      </Link>
+    );
+  }
+
+  const { ...buttonProps } = props;
+  return (
+    <button type="button" {...(buttonProps as any)} className={commonClassName}>
+      {content}
     </button>
   );
 }

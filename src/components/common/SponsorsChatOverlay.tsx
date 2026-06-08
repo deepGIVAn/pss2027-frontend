@@ -61,7 +61,7 @@ export default function SponsorsChatOverlay() {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-24 left-4 sm:bottom-6 sm:left-6 z-50 flex items-center gap-2 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-3 px-5 shadow-[0_12px_30px_rgba(10,41,71,0.2)] border border-white/10 cursor-pointer select-none group"
+        className="fixed bottom-4 md:bottom-24 left-4 sm:bottom-6 sm:left-6 z-50 flex items-center gap-2 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-3 px-5 shadow-[0_12px_30px_rgba(10,41,71,0.2)] border border-white/10 cursor-pointer select-none group"
       >
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
