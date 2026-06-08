@@ -18,13 +18,13 @@ const navItems = [
   { label: "SPEAKERS", href: Path.speakers },
   { label: "TICKETS", href: Path.tickets },
   { label: "SPONSORS", href: Path.sponsors },
+  { label: "DOWNLOAD", href: Path.download },
   { label: "DELEGATES", href: Path.delegates },
 ];
 
 const dropdownItems = [
   { label: "ACCOMMODATION", href: Path.accommodation },
   { label: "CALL FOR SPEAKERS", href: Path.callForSpeakers },
-  { label: "DOWNLOAD", href: Path.download },
 ];
 
 export default function Header() {

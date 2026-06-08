@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, memo, useCallback } from "react";
+import { useState, memo, useCallback } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -19,6 +19,16 @@ type ExpectCard = {
 
 const cards: ExpectCard[] = [
   {
+    title: "Breakout Masterclasses",
+    description: "Hands-on learning from the best in the world",
+    image: "/images/pss/4.avif",
+  },
+  {
+    title: "Panel Conversations",
+    description: "Real dialogue between industry leaders",
+    image: "/images/pss/5.avif",
+  },
+  {
     title: "Book Launches & Displays",
     description: "Where ideas find their permanent form",
     image: "/images/pss/1.avif",
@@ -32,16 +42,6 @@ const cards: ExpectCard[] = [
     title: "Transformative Keynotes",
     description: "Ideas that reshape how you think about speaking",
     image: "/images/pss/3.avif",
-  },
-  {
-    title: "Breakout Masterclasses",
-    description: "Hands-on learning from the best in the world",
-    image: "/images/pss/4.avif",
-  },
-  {
-    title: "Panel Conversations",
-    description: "Real dialogue between industry leaders",
-    image: "/images/pss/5.avif",
   },
   {
     title: "Awards & Gala Night",

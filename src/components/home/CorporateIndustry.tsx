@@ -78,9 +78,9 @@ const speakers: Speaker[] = [
     country: "New Zealand",
   },
   {
-    company: "M Laschkoling",
-    image: "/images/dummy-1.jpg",
-    flag: "https://flagcdn.com/w80/at.png",
+    company: "Laschkolnig Martin",
+    image: "/images/speakers/laschkolnig-martin.png",
+    flag: "/images/flags/austria.png",
     country: "Austria",
   },
   {
@@ -156,7 +156,7 @@ export default function CorporateIndustry() {
       <div className="relative mx-auto w-full max-w-[1440px] px-4 md:px-6 pt-24 md:pt-28 flex flex-col items-center">
         <div className="max-w-5xl text-center">
           <h2 className="heading-1">
-            SELECTED SPEAKERS FROM PAST EVENTS
+            SELECTED SPEAKERS FROM PAST EPISODES
           </h2>
         </div>
       </div>

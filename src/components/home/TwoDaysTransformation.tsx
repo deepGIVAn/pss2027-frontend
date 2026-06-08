@@ -1,16 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Button from "../common/Button";
 
 export default function TwoDaysTransformation() {
-  const [isExpanded, setIsExpanded] = useState(false);
 
   const phases = [
     {
       phase: "01",
-      image: "/images/01.png",
-      verticalLabel: "DAY",
+      verticalLabel: "PRE",
+      phaseText: "SUMMIT",
       subtitle: "Meet & Greet Bash*",
       date: (
         <>
@@ -24,7 +23,7 @@ export default function TwoDaysTransformation() {
     },
     {
       phase: "02",
-      image: "/images/02.png",
+      image: "/images/01.png",
       verticalLabel: "DAY",
       date: (
         <>
@@ -41,7 +40,7 @@ export default function TwoDaysTransformation() {
     },
     {
       phase: "03",
-      image: "/images/03.png",
+      image: "/images/02.png",
       verticalLabel: "DAY",
       subtitle: "Summit Day-2",
       date: (
@@ -56,8 +55,8 @@ export default function TwoDaysTransformation() {
     },
     {
       phase: "04",
-      image: "/images/04.png",
-      verticalLabel: "DAY",
+      verticalLabel: "POST",
+      phaseText: "SUMMIT",
       subtitle: "Delhi in a Day*",
       date: (
         <>
@@ -71,31 +70,13 @@ export default function TwoDaysTransformation() {
     },
     {
       phase: "05",
-      image: "/images/05.png",
-      verticalLabel: "DAY",
-      subtitle: "Keynote: The Art of Commanding the Stage",
-      date: (
-        <>
-          12th January 2027
-        </>
-      ),
+      isInvisible: true,
       bgGradient: "from-[#5199BE] via-[#93D9EB] to-[#C9F8FB]",
-      textColorClass: "text-[#0082BD]",
-      Time: "11:30 am – 1:00 pm",
     },
     {
       phase: "06",
-      image: "/images/06.png",
-      verticalLabel: "DAY",
-      subtitle: "Breakout Masterclass Session 2",
-      date: (
-        <>
-          13th January 2027
-        </>
-      ),
+      isInvisible: true,
       bgGradient: "from-[#CEAC43] via-[#F0DD8F] to-[#FAEEB6]",
-      textColorClass: "text-[#947221]",
-      Time: "2:00 pm – 3:30 pm",
     },
   ];
 
@@ -106,7 +87,7 @@ export default function TwoDaysTransformation() {
         item.bgGradient
       } border-none shadow-none overflow-hidden gap-6 md:gap-10 transition-all duration-500 py-2 md:py-0 ${
         isBlurred ? "opacity-45 select-none pointer-events-none" : ""
-      }`}
+      } ${item.isInvisible ? "opacity-0 select-none pointer-events-none" : ""}`}
     >
       {/* Ticket-style Left & Right Cutout Notches */}
       <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#F6F6F6] z-10 shadow-[inner_0_0_8px_rgba(0,0,0,0.1)]" />
@@ -115,17 +96,25 @@ export default function TwoDaysTransformation() {
       {/* Left Area (Phase Label & Number) */}
       <div className="flex shrink-0 items-center justify-start pl-6 md:pl-10 pr-2 py-2 md:py-0 w-[110px] md:w-[140px] lg:w-[160px]">
         <div className="flex items-center justify-start gap-3 md:gap-4">
-          <span className="text-white/70 text-[20px] md:text-[32px] font-unbounded font-semibold uppercase select-none [writing-mode:vertical-lr] rotate-180 leading-none whitespace-nowrap">
+          <span className={`text-white/70 font-unbounded font-semibold uppercase select-none [writing-mode:vertical-lr] rotate-180 leading-none whitespace-nowrap ${
+            item.phaseText ? "text-[15px] md:text-[24px]" : "text-[20px] md:text-[32px]"
+          }`}>
             {item.verticalLabel}
           </span>
-          <img
-            src={item.image}
-            alt={item.phase}
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = "/images/01.png";
-            }}
-            className="h-[70px] md:h-[130px] w-auto object-contain select-none"
-          />
+          {item.phaseText ? (
+            <span className="text-white text-[15px] md:text-[24px] font-unbounded font-bold uppercase select-none [writing-mode:vertical-lr] rotate-180 leading-none whitespace-nowrap">
+              {item.phaseText}
+            </span>
+          ) : (
+            <img
+              src={item.image}
+              alt={item.phase}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = "/images/01.png";
+              }}
+              className="h-[70px] md:h-[130px] w-auto object-contain select-none"
+            />
+          )}
         </div>
       </div>
 
@@ -224,33 +213,18 @@ export default function TwoDaysTransformation() {
           {/* Faded/Blurry Row containing 3rd set of cards */}
           <div className="relative mt-2 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-              {phases.slice(4).map((phase) => renderPhaseCard(phase, !isExpanded))}
+              {phases.slice(4).map((phase) => renderPhaseCard(phase))}
             </div>
 
             {/* White Gradient Fade & Center View All Button */}
-            {!isExpanded && (
-              <div className="absolute inset-0 bg-gradient-to-t from-[#F6F6F6] via-[#F6F6F6]/80 to-transparent flex items-end justify-center pb-6 z-20">
-                <Button
-                  onClick={() => setIsExpanded(true)}
-                  className="px-8"
-                >
-                  View All
-                </Button>
-              </div>
-            )}
-          </div>
-
-          {/* Centered Show Less Button when Expanded */}
-          {isExpanded && (
-            <div className="flex justify-center mt-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F6F6F6] via-[#F6F6F6]/80 to-transparent flex items-end justify-center pb-6 z-20">
               <Button
-                onClick={() => setIsExpanded(false)}
-                className="px-8 py-3.5 border-2 border-[#0082BD] hover:bg-[#0082BD]/5 text-[#0082BD] font-bold text-sm tracking-widest uppercase rounded-full transition-all duration-300 cursor-pointer"
+                className="px-8"
               >
-                Show Less
+                View All
               </Button>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>
