@@ -69,6 +69,26 @@ function WisdomSection() {
     };
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && !video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   // Controls Visibility Timer
   const resetControlsTimeout = () => {
     if (!hasStarted) {
@@ -249,6 +269,7 @@ function WisdomSection() {
               <video
                 ref={videoRef}
                 src=""
+                // src="/videos/where-india-speaking-industry-converges.mp4"
                 poster="/images/wisdom-2.png"
                 className="w-full h-full object-cover"
                 playsInline

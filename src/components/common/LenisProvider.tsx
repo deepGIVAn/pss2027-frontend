@@ -15,8 +15,14 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
   useEffect(() => {
     const instance = new Lenis({
-      lerp: 0.08,
-      wheelMultiplier: 0.9,
+      duration: 1.4,
+      easing: (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+      infinite: false,
     });
 
     lenisRef.current = instance;

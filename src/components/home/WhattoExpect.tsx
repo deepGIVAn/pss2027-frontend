@@ -1,5 +1,6 @@
 "use client";
 
+import React, { useRef, useEffect } from "react";
 import Image from "next/image";
 import { Anton } from "next/font/google";
 import { motion } from "framer-motion";
@@ -26,7 +27,6 @@ function ImageCard({ src, alt, className = "" }: { src: string; alt: string; cla
           src={src}
           alt={alt}
           fill
-          unoptimized={true}
           sizes="(max-width: 768px) 50vw, 20vw"
           className="object-cover"
         />
@@ -36,6 +36,30 @@ function ImageCard({ src, alt, className = "" }: { src: string; alt: string; cla
 }
 
 function VideoCard({ src, className = "" }: { src: string; className?: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <motion.div
       whileHover="hover"
@@ -49,8 +73,8 @@ function VideoCard({ src, className = "" }: { src: string; className?: string })
         className="relative w-full h-full"
       >
         <video
+          ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
           muted
           loop
           playsInline

@@ -22,7 +22,7 @@ export default function WebLayout({
 }: WebLayoutProps) {
 	return (
 		<LenisProvider>
-			<div className="bg-background w-screen overflow-x-clip">
+			<div className="bg-background w-full overflow-x-clip">
 				{header && <Header />}
 				<main className="min-h-screen">{children}</main>
 				{footer && <Footer />}

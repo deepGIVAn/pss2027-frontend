@@ -81,7 +81,7 @@ const TicketsSweepText = memo(function TicketsSweepText({
 
     const tick = (now: number) => {
       if (!visibleRef.current) {
-        rafRef.current = requestAnimationFrame(tick);
+        rafRef.current = null;
         return;
       }
       if (startMsRef.current === null) startMsRef.current = now;
@@ -114,7 +114,15 @@ const TicketsSweepText = memo(function TicketsSweepText({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visibleRef.current = entry?.isIntersecting ?? true;
+        const isIntersecting = entry?.isIntersecting ?? true;
+        visibleRef.current = isIntersecting;
+        if (isIntersecting) {
+          if (rafRef.current === null && !motionQuery.matches) {
+            startAnimation();
+          }
+        } else {
+          stopLoop();
+        }
       },
       { threshold: 0 }
     );

@@ -57,8 +57,7 @@ export default function JourneySoFar() {
                     fill
                     sizes="100vw"
                     className="object-cover"
-                    priority={src === "/images/journey1.png"}
-                    unoptimized={true}
+                    priority={src === "/images/journey2.jpeg"}
                   />
                 </div>
               </SwiperSlide>

@@ -117,7 +117,6 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
         src={speaker.image}
         alt={speaker.company}
         fill
-        unoptimized
         sizes="(max-width: 768px) 50vw, 300px"
         className="object-cover transition-transform duration-500 scale-[1.01] group-hover:scale-[1.05]"
       />

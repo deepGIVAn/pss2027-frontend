@@ -162,7 +162,8 @@ const CurvedCarousel = ({
     let startX = 0;
     let dragStartScrollX = 0;
     let lastX = 0;
-    let requestRef: number;
+    let requestRef: number | null = null;
+    let isIntersecting = true;
 
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
@@ -196,6 +197,10 @@ const CurvedCarousel = ({
     container.style.cursor = "grab";
 
     const animate = () => {
+      if (!isIntersecting) {
+        requestRef = null;
+        return;
+      }
       const fixedDelta = 1 / 60;
 
       if (isDragging) {
@@ -222,6 +227,22 @@ const CurvedCarousel = ({
       renderer.render(scene, camera);
       requestRef = requestAnimationFrame(animate);
     };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const currentlyIntersecting = entry ? entry.isIntersecting : true;
+        if (currentlyIntersecting && !isIntersecting) {
+          isIntersecting = true;
+          if (requestRef === null) {
+            requestRef = requestAnimationFrame(animate);
+          }
+        } else {
+          isIntersecting = currentlyIntersecting;
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(container);
 
     requestRef = requestAnimationFrame(animate);
 
@@ -250,7 +271,10 @@ const CurvedCarousel = ({
     window.addEventListener("resize", handleResize);
 
     return () => {
-      cancelAnimationFrame(requestRef);
+      if (requestRef !== null) {
+        cancelAnimationFrame(requestRef);
+      }
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       container.removeEventListener("pointerdown", onPointerDown);
       container.removeEventListener("pointermove", onPointerMove);

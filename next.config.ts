@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         hostname: "in-previewenginepublic.nimbuspop.com",
         pathname: "/image/**",
       },
+      {
+        protocol: "https",
+        hostname: "flagcdn.com",
+        pathname: "/**",
+      },
     ],
   },
   output: "standalone",
