@@ -68,16 +68,6 @@ export default function TwoDaysTransformation() {
       Time: "",
       note: "Not included in Summit Ticket",
     },
-    {
-      phase: "05",
-      isInvisible: true,
-      bgGradient: "from-[#5199BE] via-[#93D9EB] to-[#C9F8FB]",
-    },
-    {
-      phase: "06",
-      isInvisible: true,
-      bgGradient: "from-[#CEAC43] via-[#F0DD8F] to-[#FAEEB6]",
-    },
   ];
 
   const renderPhaseCard = (item: any, isBlurred: boolean = false) => (
@@ -210,20 +200,12 @@ export default function TwoDaysTransformation() {
             {phases.slice(0, 4).map((phase) => renderPhaseCard(phase))}
           </div>
 
-          {/* Faded/Blurry Row containing 3rd set of cards */}
-          <div className="relative mt-2 overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-              {phases.slice(4).map((phase) => renderPhaseCard(phase))}
-            </div>
-
-            {/* White Gradient Fade & Center View All Button */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#F6F6F6] via-[#F6F6F6]/80 to-transparent flex items-end justify-center pb-6 z-20">
-              <Button
-                className="px-8"
-              >
-                View Details
-              </Button>
-            </div>
+          <div className="flex justify-center mt-6 md:mt-12 z-20">
+            <Button
+              className="px-8"
+            >
+              View Details
+            </Button>
           </div>
         </div>
       </div>

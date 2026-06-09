@@ -63,7 +63,7 @@ export default function Header() {
           <div className="flex h-18 w-full items-center justify-between px-4 sm:px-5 md:px-6">
             <Link
               href={Path.home}
-              className="flex items-center gap-3 font-semibold text-sm tracking-[0.1em] text-black"
+              className="flex shrink-0 items-center gap-3 font-semibold text-sm tracking-[0.1em] text-black"
               aria-label="Go to top"
             >
               <Image
@@ -73,22 +73,23 @@ export default function Header() {
                 height={60}
                 unoptimized={true}
                 priority
-                className="h-14 md:h-16 w-auto"
+                className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto transition-all duration-300"
               />
             </Link>
 
-            <div className="hidden items-center gap-8 md:flex">
+            <div className="hidden items-center lg:flex lg:gap-3 xl:gap-6 2xl:gap-8">
               {navItems.map((item) =>
                 item.label === "TICKETS" ? (
                   <TicketsNavLink
                     key={item.label}
                     href={item.href}
+                    className="text-[11px] xl:text-[13px]"
                   />
                 ) : (
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="group relative text-[13px] font-medium tracking-wide text-black/80 transition-colors hover:text-black"
+                    className="group relative text-[11px] xl:text-[13px] font-medium tracking-wide text-black/80 transition-colors hover:text-black shrink-0"
                   >
                     {item.label}
                     <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-250 group-hover:scale-x-100" />
@@ -97,8 +98,8 @@ export default function Header() {
               )}
 
               {/* RESOURCES dropdown */}
-              <div className="group relative py-2">
-                <button className="flex items-center gap-1 text-[13px] font-medium tracking-wide text-black/80 transition-colors hover:text-black focus:outline-none cursor-pointer">
+              <div className="group relative py-2 shrink-0">
+                <button className="flex items-center gap-1 text-[11px] xl:text-[13px] font-medium tracking-wide text-black/80 transition-colors hover:text-black focus:outline-none cursor-pointer">
                   RESOURCES
                   <svg
                     className="h-3 w-3 transition-transform duration-200 group-hover:rotate-180"
@@ -125,10 +126,10 @@ export default function Header() {
               </div>
             </div>
 
-            <div className="hidden md:block">
+            <div className="hidden lg:block shrink-0">
               <Link
                 href={Path.login}
-                className="group inline-flex items-center justify-center rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-blue-primary text-white hover:brightness-95 focus-visible:ring-[var(--blue-primary)] h-10 px-8 text-[13px] font-normal uppercase"
+                className="group inline-flex items-center justify-center rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-blue-primary text-white hover:brightness-95 focus-visible:ring-[var(--blue-primary)] lg:h-9 xl:h-10 px-5 xl:px-8 text-[11px] xl:text-[13px] font-normal uppercase"
               >
                 <span className="relative inline-flex overflow-hidden">
                   <span className="translate-y-0 skew-y-0 transition ease-in-out duration-500 group-hover:translate-y-[-200%] group-hover:skew-y-6">
@@ -146,7 +147,7 @@ export default function Header() {
                 setMobileOpen((v) => !v);
                 setResourcesOpen(false);
               }}
-              className="flex flex-col gap-1.5 p-2 md:hidden"
+              className="flex flex-col gap-1.5 p-2 lg:hidden"
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
             >
