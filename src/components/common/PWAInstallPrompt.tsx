@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IconShare, IconPlus, IconX, IconDownload, IconDeviceMobile } from "@tabler/icons-react";
+import { IconShare, IconPlus, IconX, IconDownload, IconDeviceMobile, IconDots } from "@tabler/icons-react";
 
 export default function PWAInstallPrompt() {
   const [isVisible, setIsVisible] = useState(false);
@@ -20,15 +20,9 @@ export default function PWAInstallPrompt() {
 
     if (isStandalone) return;
 
-    // 2. Check dismissal cookie/localStorage (lockout for 7 days)
-    const dismissalTime = localStorage.getItem("pwa-prompt-dismissed");
-    if (dismissalTime) {
-      const now = new Date().getTime();
-      const sevenDays = 7 * 24 * 60 * 60 * 1000;
-      if (now - parseInt(dismissalTime, 10) < sevenDays) {
-        return;
-      }
-    }
+    // 2. Check dismissal in sessionStorage
+    const isDismissed = sessionStorage.getItem("pwa-prompt-dismissed");
+    if (isDismissed === "true") return;
 
     // 3. Detect iOS
     const ua = navigator.userAgent.toLowerCase();
@@ -44,6 +38,13 @@ export default function PWAInstallPrompt() {
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+
+    // Track when the app is successfully installed to hide prompts
+    const handleAppInstalled = () => {
+      setIsVisible(false);
+      sessionStorage.setItem("pwa-prompt-dismissed", "true");
+    };
+    window.addEventListener("appinstalled", handleAppInstalled);
 
     // 5. Trigger visible state after 4 seconds OR scroll event
     let timer: NodeJS.Timeout;
@@ -73,12 +74,13 @@ export default function PWAInstallPrompt() {
       clearTimeout(timer);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("appinstalled", handleAppInstalled);
     };
   }, []);
 
   const handleDismiss = () => {
     setIsVisible(false);
-    localStorage.setItem("pwa-prompt-dismissed", new Date().getTime().toString());
+    sessionStorage.setItem("pwa-prompt-dismissed", "true");
   };
 
   const handleInstallAndroid = async () => {
@@ -90,6 +92,7 @@ export default function PWAInstallPrompt() {
     if (outcome === "accepted") {
       console.log("User accepted the install prompt");
       setIsVisible(false);
+      sessionStorage.setItem("pwa-prompt-dismissed", "true");
     }
     setDeferredPrompt(null);
   };
@@ -115,12 +118,12 @@ export default function PWAInstallPrompt() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="w-full max-w-md bg-black-primary/95 text-white rounded-3xl p-6 shadow-[0_20px_50px_rgba(0,124,186,0.3)] border border-white/10 backdrop-blur-md relative"
+            className="w-full max-w-md bg-white text-black rounded-3xl p-6 shadow-[0_20px_50px_rgba(0,124,186,0.18)] border border-black/8 backdrop-blur-md relative"
           >
             {/* Close Button */}
             <button
               onClick={handleDismiss}
-              className="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 transition-colors"
+              className="absolute top-4 right-4 p-2 rounded-full bg-black/5 hover:bg-black/10 text-black/70 transition-colors"
               aria-label="Close"
             >
               <IconX size={18} />
@@ -132,36 +135,36 @@ export default function PWAInstallPrompt() {
                 <IconDeviceMobile size={28} className="text-white animate-pulse" />
               </div>
               <div>
-                <h3 className="font-unbounded text-base font-bold tracking-tight text-white">
+                <h3 className="font-unbounded text-base font-semibold tracking-tight text-black">
                   Install PSS 2027 App
                 </h3>
-                <p className="text-xs text-white/60">Professional Speakers Summit</p>
+                <p className="text-xs text-black/60 font-sans">Professional Speakers Summit</p>
               </div>
             </div>
 
             {/* Description */}
-            <p className="text-sm text-white/80 leading-relaxed mb-6 font-sans">
+            <p className="text-sm text-black/80 leading-relaxed mb-6 font-sans">
               Add PSS 2027 to your home screen for instant access, smooth performance, and offline compatibility.
             </p>
 
             {/* Conditional Platform Actions */}
             {isIOS ? (
               /* iOS Steps Guide */
-              <div className="space-y-4 bg-white/5 rounded-2xl p-4 border border-white/5">
+              <div className="space-y-4 bg-black/5 rounded-2xl p-4 border border-black/5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
                     1
                   </div>
-                  <p className="text-xs text-white/80 leading-5">
-                    Tap the <span className="inline-flex items-center align-middle mx-1 p-1 bg-white/10 rounded"><IconShare size={14} className="text-[#007CBA]" /> Share</span> button in Safari's toolbar.
+                  <p className="text-xs text-black/80 leading-5 font-sans">
+                    Tap the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconShare size={14} className="text-[#007CBA] mr-0.5" /> Share</span> button in Safari OR the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconDots size={14} className="text-[#007CBA] mr-0.5" /> 3-dots</span> menu in Chrome/Firefox.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
                     2
                   </div>
-                  <p className="text-xs text-white/80 leading-5">
-                    Scroll down and select <span className="inline-flex items-center align-middle mx-1 p-1 bg-white/10 rounded"><IconPlus size={14} className="text-[#007CBA]" /> Add to Home Screen</span>.
+                  <p className="text-xs text-black/80 leading-5 font-sans">
+                    Scroll down and select <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconPlus size={14} className="text-[#007CBA] mr-0.5" /> Add to Home Screen</span>.
                   </p>
                 </div>
               </div>
@@ -170,14 +173,14 @@ export default function PWAInstallPrompt() {
               <div className="flex gap-3">
                 <button
                   onClick={handleDismiss}
-                  className="flex-1 py-3 px-4 rounded-xl border border-white/20 text-xs font-semibold hover:bg-white/5 transition-all text-white/80"
+                  className="flex-1 py-3 px-4 rounded-xl border border-black/15 text-xs font-semibold hover:bg-black/5 transition-all text-black/70 font-sans"
                 >
                   Not Now
                 </button>
                 <button
                   onClick={handleInstallAndroid}
                   disabled={!deferredPrompt}
-                  className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#007CBA] to-[#0A2947] hover:brightness-110 shadow-md shadow-[#007CBA]/20 text-xs font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-50 text-white"
+                  className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#007CBA] to-[#0A2947] hover:brightness-110 shadow-md shadow-[#007CBA]/20 text-xs font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-50 text-white font-sans"
                 >
                   <IconDownload size={16} />
                   Install Now
