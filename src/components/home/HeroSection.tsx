@@ -25,14 +25,6 @@ const HeroSection = () => {
         </motion.div> */}
 
         {/* Date Subheading */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="text-black text-lg md:text-[18px] max-w-4xl mb-4 font-normal"
-        >
-          9th & 10th January 2027
-        </motion.p>
 
         {/* Main Heading */}
         <motion.h1
@@ -44,6 +36,15 @@ const HeroSection = () => {
           PROFESSIONAL SPEAKERS <br />
           SUMMIT 2027
         </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+          className="text-black text-lg md:text-[18px] max-w-4xl mb-6 font-semibold"
+        >
+          9th & 10th January 2027
+        </motion.p>
 
         {/* Tagline Subheading */}
         <motion.p
