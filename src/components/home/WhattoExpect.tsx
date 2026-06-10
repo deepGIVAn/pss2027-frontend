@@ -162,12 +162,12 @@ export default function WhattoExpect() {
           </div>
 
           {/* Card 4: Image (col-start-7 col-end-8 row-start-1 row-end-2) */}
-          <div className="col-span-1 md:col-start-7 md:col-end-8 md:row-start-1 md:row-end-2 h-[110px] md:h-auto">
+          <div className="col-span-1 md:col-start-7 md:col-end-8 md:row-start-1 md:row-end-2 aspect-square md:aspect-auto md:h-auto">
             <ImageCard src="/images/rightcorner.webp" alt="Hands-on interactive masterclass session" />
           </div>
 
           {/* Card 5: Image (col-start-4 col-end-6 row-start-2 row-end-3) */}
-          <div className="col-span-1 md:col-start-4 md:col-end-6 md:row-start-2 md:row-end-3 h-[110px] md:h-auto">
+          <div className="col-span-1 md:col-start-4 md:col-end-6 md:row-start-2 md:row-end-3 aspect-square md:aspect-auto md:h-auto">
             <ImageCard src="/images/carousel/11.avif" alt="Summit amphitheater stage" />
           </div>
 
@@ -192,12 +192,12 @@ export default function WhattoExpect() {
           </div>
 
           {/* Card 9: Image (col-start-4 col-end-5 row-start-3 row-end-4) */}
-          <div className="col-span-1 md:col-start-4 md:col-end-5 md:row-start-3 md:row-end-4 h-[110px] md:h-auto">
+          <div className="col-span-1 md:col-start-4 md:col-end-5 md:row-start-3 md:row-end-4 aspect-square md:aspect-auto md:h-auto">
             <ImageCard src="/images/card1.avif" alt="Speaker on stage" />
           </div>
 
           {/* Card 10: Stat "150+ Speakers" (col-start-5 col-end-6 row-start-3 row-end-4) */}
-          <div className="col-span-1 md:col-start-5 md:col-end-6 md:row-start-3 md:row-end-4 h-[110px] md:h-auto">
+          <div className="col-span-1 md:col-start-5 md:col-end-6 md:row-start-3 md:row-end-4 aspect-square md:aspect-auto md:h-auto">
             <StatCard
               bgClass="bg-gradient-to-r from-[#CBFAFC] to-[#99E8EB]"
               textColor="#2B2D3D"
@@ -207,7 +207,7 @@ export default function WhattoExpect() {
           </div>
 
           {/* Card 11: Image (col-start-1 col-end-3 row-start-4 row-end-5) */}
-          <div className="col-span-2 md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-5 h-[110px] md:h-auto">
+          <div className="col-span-2 md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-5 h-[300px] md:h-auto">
             <ImageCard src="/images/card3.avif" alt="Keynote session panel speakers" />
           </div>
 
