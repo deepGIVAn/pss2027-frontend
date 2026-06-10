@@ -15,7 +15,7 @@ import WhattoExpect from "../components/home/WhattoExpect";
 import WisdomSection from "../components/home/WisdomSection";
 // import YearsJourney from "../components/home/YearsJourney";
 import Message from "../components/home/Message";
-import HowPsaiAddsValue from "../components/home/HowPsaiAddsValue";
+// import HowPsaiAddsValue from "../components/home/HowPsaiAddsValue";
 
 export default function HomePage() {
   return (

@@ -34,7 +34,7 @@ const talks: Talk[] = [
     title: "When Designers Ship Code",
     speaker: "Emmet Connolly, Intercom",
     thumbnail: "/images/speakers/4.png",
-    posterSrc: "/images/journey1.jpeg",
+    posterSrc: "/images/journey1.avif",
   },
 ];
 

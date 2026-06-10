@@ -12,10 +12,10 @@ import "swiper/css";
 export default function JourneySoFar() {
   const slides = useMemo(
     () => [
-      "/images/journey2.jpeg",
-      "/images/journey1.jpeg",
-      "/images/journey3.jpeg",
-      "/images/journey4.jpeg",
+      "/images/journey2.avif",
+      "/images/journey1.avif",
+      "/images/journey3.avif",
+      "/images/journey4.avif",
       "/images/journey5.avif",
       "/images/journey6.avif",
       "/images/journey7.avif",
@@ -57,7 +57,7 @@ export default function JourneySoFar() {
                     fill
                     sizes="100vw"
                     className="object-cover"
-                    priority={src === "/images/journey2.jpeg"}
+                    priority={src === "/images/journey2.avif"}
                   />
                 </div>
               </SwiperSlide>
