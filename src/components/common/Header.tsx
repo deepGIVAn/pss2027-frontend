@@ -69,11 +69,11 @@ export default function Header() {
               <Image
                 src="/images/logo.png"
                 alt="PSS 2027"
-                width={180}
-                height={60}
+                width={1483}
+                height={813}
                 unoptimized={true}
                 priority
-                className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto transition-all duration-300"
+                className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-all duration-300"
               />
             </Link>
 
