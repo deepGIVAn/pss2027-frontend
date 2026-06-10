@@ -4,7 +4,7 @@ import { useContext, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { LenisContext } from "./LenisProvider";
-import TicketsNavLink from "./TicketsNavLink";
+import SweepNavLink from "./SweepNavLink";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { Path } from "@/src/lib/path";
@@ -79,9 +79,10 @@ export default function Header() {
 
             <div className="hidden items-center lg:flex lg:gap-3 xl:gap-6 2xl:gap-8">
               {navItems.map((item) =>
-                item.label === "TICKETS" ? (
-                  <TicketsNavLink
+                item.label === "TICKETS" || item.label === "DOWNLOAD" ? (
+                  <SweepNavLink
                     key={item.label}
+                    label={item.label}
                     href={item.href}
                     className="text-[11px] xl:text-[13px]"
                   />
@@ -189,9 +190,10 @@ export default function Header() {
                   transition={{ duration: 0.3, delay: index * 0.04 }}
                   className="w-full text-center"
                 >
-                  {item.label === "TICKETS" ? (
-                    <TicketsNavLink
+                  {item.label === "TICKETS" || item.label === "DOWNLOAD" ? (
+                    <SweepNavLink
                       variant="mobile"
+                      label={item.label}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                     />

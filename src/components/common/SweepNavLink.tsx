@@ -37,13 +37,15 @@ function applyGradientStyles(el: HTMLElement, position = "0% center") {
   el.style.setProperty("color", "transparent");
 }
 
-type TicketsSweepTextProps = {
+type SweepTextProps = {
+  label: string;
   className?: string;
 };
 
-const TicketsSweepText = memo(function TicketsSweepText({
+const SweepText = memo(function SweepText({
+  label,
   className,
-}: TicketsSweepTextProps) {
+}: SweepTextProps) {
   const overlayRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef<number | null>(null);
   const startMsRef = useRef<number | null>(null);
@@ -137,13 +139,13 @@ const TicketsSweepText = memo(function TicketsSweepText({
 
   return (
     <span className={twMerge("relative inline-block", className)}>
-      <span className="text-[#1d2324]">TICKETS</span>
+      <span className="text-[#1d2324]">{label}</span>
       <span
         ref={overlayRef}
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-clip-text text-transparent"
       >
-        TICKETS
+        {label}
       </span>
     </span>
   );
@@ -151,15 +153,16 @@ const TicketsSweepText = memo(function TicketsSweepText({
 
 import Link from "next/link";
 
-type TicketsNavLinkProps = 
-  | (ComponentProps<"button"> & { href?: undefined; variant?: "desktop" | "mobile" })
-  | (ComponentProps<typeof Link> & { href: string; variant?: "desktop" | "mobile" });
+type SweepNavLinkProps = 
+  | (ComponentProps<"button"> & { label: string; href?: undefined; variant?: "desktop" | "mobile" })
+  | (ComponentProps<typeof Link> & { label: string; href: string; variant?: "desktop" | "mobile" });
 
-function TicketsNavLink({
+function SweepNavLink({
+  label,
   className,
   variant = "desktop",
   ...props
-}: TicketsNavLinkProps) {
+}: SweepNavLinkProps) {
   const commonClassName = twMerge(
     "group relative font-semibold tracking-wide",
     variant === "desktop" && "text-[13px]",
@@ -169,7 +172,8 @@ function TicketsNavLink({
 
   const content = (
     <>
-      <TicketsSweepText
+      <SweepText
+        label={label}
         className={variant === "desktop" ? "tracking-[-0.03em]" : undefined}
       />
       <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-250 group-hover:scale-x-100" />
@@ -177,20 +181,20 @@ function TicketsNavLink({
   );
 
   if ("href" in props && props.href) {
-    const { href, ...linkProps } = props;
+    const { href, ...linkProps } = props as ComponentProps<typeof Link> & { href: string };
     return (
-      <Link href={href} {...(linkProps as any)} className={commonClassName}>
+      <Link href={href} {...linkProps} className={commonClassName}>
         {content}
       </Link>
     );
   }
 
-  const { ...buttonProps } = props;
+  const { ...buttonProps } = props as ComponentProps<"button">;
   return (
-    <button type="button" {...(buttonProps as any)} className={commonClassName}>
+    <button type="button" {...buttonProps} className={commonClassName}>
       {content}
     </button>
   );
 }
 
-export default memo(TicketsNavLink);
+export default memo(SweepNavLink);
