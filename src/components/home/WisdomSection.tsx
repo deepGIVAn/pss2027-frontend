@@ -111,7 +111,7 @@ function WisdomSection() {
                     />
 
                     {/* Custom Circular Central Play Button Overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/20 pointer-events-auto">
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-auto">
                       {/* Click interceptor to play */}
                       <div 
                         onClick={handlePlayClick}
