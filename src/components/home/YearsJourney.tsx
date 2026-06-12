@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ImageWithLoader from "../common/ImageWithLoader";
 
 import PillButton from "../common/PillButton";
 
@@ -142,12 +143,12 @@ export default function YearsJourney() {
               </div>
               <div className="max-w-xl flex-1">
                 <div className="overflow-hidden rounded">
-                  <img
+                  <ImageWithLoader
                     src={panel.image}
                     alt={`PSS ${panel.year}`}
-                    className="journey-image w-full object-cover"
-                    style={{ aspectRatio: "16/10" }}
-                    loading="lazy"
+                    fill
+                    className="journey-image object-cover"
+                    containerClassName="w-full relative aspect-[16/10]"
                   />
                 </div>
               </div>

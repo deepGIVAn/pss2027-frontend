@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { Autoplay } from "swiper/modules";
@@ -51,13 +51,14 @@ export default function JourneySoFar() {
             {slides.map((src) => (
               <SwiperSlide key={src}>
                 <div className="relative w-full h-full bg-black/5">
-                  <Image
+                  <ImageWithLoader
                     src={src}
                     alt="Journey so far"
                     fill
                     sizes="100vw"
                     className="object-cover"
                     priority={src === "/images/journey2.avif"}
+                    useSkeleton={src !== "/images/journey2.avif"}
                   />
                 </div>
               </SwiperSlide>

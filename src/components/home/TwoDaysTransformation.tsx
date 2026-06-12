@@ -2,6 +2,7 @@
 
 import React from "react";
 import Button from "../common/Button";
+import ImageWithLoader from "../common/ImageWithLoader";
 
 export default function TwoDaysTransformation() {
 
@@ -96,12 +97,12 @@ export default function TwoDaysTransformation() {
               {item.phaseText}
             </span>
           ) : (
-            <img
+            <ImageWithLoader
               src={item.image}
               alt={item.phase}
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = "/images/01.png";
-              }}
+              width={130}
+              height={130}
+              useSkeleton={false}
               className="h-[70px] md:h-[130px] w-auto object-contain select-none"
             />
           )}

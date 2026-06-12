@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ImageWithLoader from "../common/ImageWithLoader";
 import Button from "../common/Button";
 
 type Speaker = {
@@ -113,21 +113,23 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
   return (
     <div className="group flex w-full flex-col relative overflow-hidden rounded-[15px] aspect-[4/5] bg-[#111] border border-neutral-800 shadow-lg">
       {/* Speaker Image */}
-      <Image
+      <ImageWithLoader
         src={speaker.image}
         alt={speaker.company}
         fill
         sizes="(max-width: 768px) 50vw, 300px"
+        variant="dark"
         className="object-cover transition-transform duration-500 scale-[1.01] group-hover:scale-[1.05]"
       />
 
       {/* Top Right Country Flag */}
       <div className="absolute top-3 right-3 z-10 w-9 h-6 sm:w-11 sm:h-7 overflow-hidden rounded-[4px] border border-white/20 shadow-md">
-        <Image
+        <ImageWithLoader
           src={speaker.flag}
           alt={speaker.country}
           fill
           unoptimized
+          useSkeleton={false}
           className="object-cover"
         />
       </div>

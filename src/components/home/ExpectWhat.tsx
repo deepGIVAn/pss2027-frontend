@@ -2,7 +2,7 @@
 
 import { useState, memo, useCallback } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { EffectCoverflow, Navigation } from "swiper/modules";
@@ -84,12 +84,12 @@ const ExpectCardTile = memo(({ card, onClick, index }: ExpectCardTileProps) => {
       className="relative aspect-5/7 rounded-[20px] overflow-hidden group transition-all duration-700 border border-black/10 [box-shadow:0_0_20px_rgba(0,0,0,0.05)] group-[.swiper-slide-active]:[box-shadow:0_0_40px_rgba(0,0,0,0.15)] cursor-pointer"
       onClick={handleCardClick}
     >
-      <Image
+      <ImageWithLoader
         src={card.image}
         alt={card.title}
         fill
         sizes="(max-width: 640px) 70vw, (max-width: 1024px) 40vw, 20vw"
-        className="object-cover transition-opacity duration-500"
+        className="object-cover"
       />
     </div>
   );

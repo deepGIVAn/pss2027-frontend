@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import Image from "next/image";
+import ImageWithLoader from "../common/ImageWithLoader";
 import { Anton } from "next/font/google";
 import { motion } from "framer-motion";
 
@@ -23,7 +23,7 @@ function ImageCard({ src, alt, className = "" }: { src: string; alt: string; cla
         transition={{ duration: 0.4, ease: "easeOut" }}
         className="relative w-full h-full"
       >
-        <Image
+        <ImageWithLoader
           src={src}
           alt={alt}
           fill

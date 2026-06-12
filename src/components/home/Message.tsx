@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ImageWithLoader from "../common/ImageWithLoader";
 
 function Message() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -230,9 +231,11 @@ function Message() {
 
               {/* Inner Video Container */}
               <div className="relative w-full h-full overflow-hidden bg-black rounded-lg border border-white/5 z-10">
-                <img
+                <ImageWithLoader
                   src="/images/president.avif"
                   alt="Thumbnail"
+                  fill
+                  variant="dark"
                   className="w-full h-full object-cover"
                 />
 

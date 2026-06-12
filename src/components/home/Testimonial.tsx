@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Image from "next/image";
+import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { Autoplay } from "swiper/modules";
@@ -139,12 +139,13 @@ export default function Testimonial() {
                   >
                     {/* Brand watermark background pattern */}
                     <div className="absolute right-0 md:-right-10 bottom-4 w-[120px] h-[120px] md:w-[240px] md:h-[100px] opacity-[0.1] group-hover:opacity-[0.5] transition-opacity duration-100 pointer-events-none select-none z-0">
-                      <Image
+                      <ImageWithLoader
                         src="/images/logo2.png"
                         alt=""
                         fill
                         className="object-contain"
                         unoptimized
+                        useSkeleton={false}
                       />
                     </div>
 
@@ -153,7 +154,7 @@ export default function Testimonial() {
 
                     {/* Left: Speaker Image */}
                     <div className="relative w-24 h-24 md:w-50 md:h-50 rounded-2xl bg-[#0A0B11] shrink-0 overflow-hidden shadow-sm z-10">
-                      <Image
+                      <ImageWithLoader
                         src={item.image}
                         alt={item.name}
                         fill

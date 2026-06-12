@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import ImageWithLoader from "../common/ImageWithLoader";
 import { useState } from "react";
 import { IconPlayerPlay, IconPlayerPlayFilled } from "@tabler/icons-react";
 
@@ -69,11 +69,12 @@ export default function AboutSummit() {
                     }`}
                   >
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-black/30 sm:h-16 sm:w-16">
-                      <Image
+                      <ImageWithLoader
                         src={talk.thumbnail}
                         alt=""
                         fill
                         sizes="64px"
+                        variant="dark"
                         className="object-cover"
                       />
                     </div>
@@ -101,13 +102,15 @@ export default function AboutSummit() {
             </aside>
 
             <div className="relative min-h-[180px] flex-1 lg:min-h-0">
-              <Image
+              <ImageWithLoader
                 key={active.id}
                 src={active.posterSrc}
                 alt=""
                 fill
                 priority={active.id === talks[0].id}
+                useSkeleton={active.id !== talks[0].id}
                 sizes="(max-width: 1024px) 100vw, 75vw"
+                variant="dark"
                 className="object-cover rounded-[15px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/35 to-black/30" aria-hidden />

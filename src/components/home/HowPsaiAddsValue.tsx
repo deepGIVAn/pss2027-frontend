@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ImageWithLoader from "../common/ImageWithLoader";
 import {
   IconBriefcase,
   IconUsers,
@@ -124,9 +125,10 @@ export default function HowPsaiAddsValue() {
                   transition={{ duration: 0.8 }}
                   className="absolute inset-0 w-full h-full"
                 >
-                  <img
+                  <ImageWithLoader
                     src={CAROUSEL_IMAGES[currentImageIndex]}
                     alt={`Summit Image ${currentImageIndex}`}
+                    fill
                     className="w-full h-full object-cover"
                   />
                 </motion.div>
