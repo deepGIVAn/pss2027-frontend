@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Footer from "./Footer";
 import Header from "./Header";
-import LenisProvider from "./LenisProvider";
+// import LenisProvider from "./LenisProvider";
+import CookieConsent from "./CookieConsent";
 
 interface WebLayoutProps {
 	children: React.ReactNode;
@@ -46,6 +47,7 @@ export default function WebLayout({
 			{header && <Header />}
 			<main className="min-h-screen">{children}</main>
 			{footer && <Footer />}
+			<CookieConsent />
 		</div>
 	);
 
@@ -54,8 +56,10 @@ export default function WebLayout({
 	}
 
 	return (
-		<LenisProvider>
+		// <LenisProvider>
+		<>
 			{layoutContent}
-		</LenisProvider>
+		</>
+		// </LenisProvider>
 	);
 }

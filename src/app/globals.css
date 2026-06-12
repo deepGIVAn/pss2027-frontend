@@ -17,7 +17,7 @@ html {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -26,7 +26,7 @@ body {
   overflow-x: hidden;
 }
 
-html.lenis {
+/* html.lenis {
   height: auto;
 }
 
@@ -44,7 +44,7 @@ html.lenis {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
-}
+} */
 
 ::-webkit-scrollbar {
   width: 4px;
