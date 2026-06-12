@@ -96,11 +96,11 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
             <Image
               src="/images/logo.png"
               alt="PSS 2027 Logo"
-              width={280}
-              height={93}
+              width={1483}
+              height={813}
               priority
               unoptimized
-              className="h-auto w-48 sm:w-60 md:w-72"
+              className="h-auto w-48 sm:w-60 md:w-72 object-contain"
             />
           </motion.div>
         </motion.div>

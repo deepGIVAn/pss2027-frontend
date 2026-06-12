@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Unbounded } from "next/font/google";
 import "./globals.css";
+import PWARegister from "../components/common/PWARegister";
+import PWAInstallPrompt from "../components/common/PWAInstallPrompt";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,6 +17,19 @@ const unbounded = Unbounded({
 export const metadata: Metadata = {
   title: "PSS 2027 - Professional Speakers Summit",
   description: "PSS 2027 - Professional Speakers Summit",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "PSS 2027",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0A0B11",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -28,7 +43,12 @@ export default function RootLayout({
       className={`${inter.variable} ${unbounded.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        {children}
+        <PWARegister />
+        <PWAInstallPrompt />
+      </body>
     </html>
   );
 }
+
