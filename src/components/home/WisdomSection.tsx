@@ -1,14 +1,42 @@
 'use client';
 
-import React, { memo, useState } from 'react';
+import React, { memo, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 
 function WisdomSection() {
   const [isPlaying, setIsPlaying] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<any>(null);
+
+  useEffect(() => {
+    let activePlayer: any = null;
+    if (iframeRef.current) {
+      import("@vimeo/player").then(({ default: Player }) => {
+        if (!iframeRef.current) return;
+        const player = new Player(iframeRef.current);
+        playerRef.current = player;
+        activePlayer = player;
+        player.on("ended", () => {
+          setIsPlaying(false);
+          player.unload();
+        });
+      });
+    }
+    return () => {
+      if (activePlayer) {
+        activePlayer.destroy();
+      }
+    };
+  }, []);
 
   const handlePlayClick = () => {
     setIsPlaying(true);
+    if (playerRef.current) {
+      playerRef.current.play().catch((err: any) => {
+        console.error("Playback failed", err);
+      });
+    }
   };
 
   return (
@@ -84,15 +112,14 @@ function WisdomSection() {
 
             {/* Inner Rounded Video Frame (exactly 16:9 ratio, no aspect ratio distortion from parent padding) */}
             <div className="relative w-full aspect-video overflow-hidden bg-black border border-white/5 z-10 rounded-lg md:rounded-xl">
-              {isPlaying && (
-                <iframe
-                  src="https://player.vimeo.com/video/1200829690?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1&autoplay=1"
-                  className="w-full h-full border-0"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  title="PSS 2027 Chair Invite"
-                />
-              )}
+              <iframe
+                ref={iframeRef}
+                src="https://player.vimeo.com/video/1200829690?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1"
+                className="w-full h-full border-0"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="PSS 2027 Chair Invite"
+              />
 
               <AnimatePresence>
                 {!isPlaying && (
