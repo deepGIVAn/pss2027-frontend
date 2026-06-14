@@ -120,7 +120,7 @@ export default function DownloadPage() {
             </h1>
             
             <p className="text-black/60 text-base md:text-lg font-normal leading-relaxed max-w-xl mx-auto">
-              Follow this quick, elder-friendly guide to add PSS 2027 to your Home Screen for easy, one-tap access anytime.
+              Follow this quick, user-friendly guide to add PSS 2027 to your Home Screen for easy, one-tap access anytime.
             </p>
           </div>
 
@@ -197,7 +197,6 @@ export default function DownloadPage() {
                           <p className={`text-sm leading-relaxed transition-colors ${
                             isStepActive ? "text-black/80" : "text-black/50 group-hover:text-black/70"
                           }`}>
-                            {/* Highlight specific words to make it easier for elders */}
                             {step.desc.split(step.highlight).map((part, i, arr) => (
                               <span key={i}>
                                 {part}
@@ -343,7 +342,6 @@ export default function DownloadPage() {
           {/* Mobile View (Single-column layout with screenshots stacked inline) */}
           <div className="md:hidden flex flex-col gap-6 w-full px-2">
             
-            {/* Help Prompt for Elders */}
             <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200/50 flex items-center gap-3.5 mb-2">
               <div className="bg-amber-100 p-2.5 rounded-full shrink-0 text-amber-700">
                 <IconDeviceMobile size={22} />
