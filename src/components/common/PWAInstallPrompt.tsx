@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconShare, IconPlus, IconX, IconDownload, IconDeviceMobile, IconDots } from "@tabler/icons-react";
+import Link from "next/link";
+import { Path } from "@/src/lib/path";
+
 
 export default function PWAInstallPrompt() {
   const [isVisible, setIsVisible] = useState(false);
@@ -150,22 +153,34 @@ export default function PWAInstallPrompt() {
             {/* Conditional Platform Actions */}
             {isIOS ? (
               /* iOS Steps Guide */
-              <div className="space-y-4 bg-black/5 rounded-2xl p-4 border border-black/5">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
-                    1
+              <div className="space-y-4">
+                <div className="space-y-4 bg-black/5 rounded-2xl p-4 border border-black/5">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
+                      1
+                    </div>
+                    <p className="text-xs text-black/80 leading-5 font-sans">
+                      Tap the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconShare size={14} className="text-[#007CBA] mr-0.5" /> Share</span> button in Safari OR the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconDots size={14} className="text-[#007CBA] mr-0.5" /> 3-dots</span> menu in Chrome/Firefox.
+                    </p>
                   </div>
-                  <p className="text-xs text-black/80 leading-5 font-sans">
-                    Tap the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconShare size={14} className="text-[#007CBA] mr-0.5" /> Share</span> button in Safari OR the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconDots size={14} className="text-[#007CBA] mr-0.5" /> 3-dots</span> menu in Chrome/Firefox.
-                  </p>
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
+                      2
+                    </div>
+                    <p className="text-xs text-black/80 leading-5 font-sans">
+                      Scroll down and select <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconPlus size={14} className="text-[#007CBA] mr-0.5" /> Add to Home Screen</span>.
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
-                    2
-                  </div>
-                  <p className="text-xs text-black/80 leading-5 font-sans">
-                    Scroll down and select <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconPlus size={14} className="text-[#007CBA] mr-0.5" /> Add to Home Screen</span>.
-                  </p>
+                
+                <div className="pt-2">
+                  <Link
+                    href={Path.download}
+                    onClick={handleDismiss}
+                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#007CBA] to-[#0A2947] hover:brightness-110 shadow-md shadow-[#007CBA]/20 text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-white font-sans text-center cursor-pointer"
+                  >
+                    Need help? View Visual Installation Guide →
+                  </Link>
                 </div>
               </div>
             ) : (
