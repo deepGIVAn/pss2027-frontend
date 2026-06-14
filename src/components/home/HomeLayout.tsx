@@ -1,7 +1,7 @@
 "use client";
 
-import { useContext, useCallback, useEffect, useState } from "react";
-import { LenisContext } from "../common/LenisProvider";
+import { useContext, useCallback, useEffect, useRef, useState } from "react";
+import { LenisContext } from "../common/LenisContext";
 import WebLayout from "../common/WebLayout";
 import CurtainLoader from "./CurtainLoader";
 import FloatingActionBar from "../common/FloatingActionBar";
@@ -22,6 +22,7 @@ export default function HomeLayout({
 }: HomeLayoutProps) {
   const lenis = useContext(LenisContext);
   const [showBar, setShowBar] = useState(false);
+  const showBarRef = useRef(false);
 
   const scrollTo = useCallback(
     (target: string) => {
@@ -40,31 +41,48 @@ export default function HomeLayout({
   );
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+
+    const updateShowBar = () => {
+      rafId = null;
       const sections = document.querySelectorAll("section");
-      // The 3rd section is at index 2 (0-indexed: Hero = 0, Wisdom = 1, Testimonial = 2)
       const targetSection = sections[2];
+      let next = false;
+
       if (targetSection) {
-        const rect = targetSection.getBoundingClientRect();
-        // Show the bar if the top of the 3rd section has entered the viewport
-        setShowBar(rect.top <= window.innerHeight);
+        next = targetSection.getBoundingClientRect().top <= window.innerHeight;
       } else {
-        // Fallback threshold scroll position
         const y = lenis ? lenis.scroll : window.scrollY;
-        setShowBar(y > 700);
+        next = y > 700;
+      }
+
+      if (next !== showBarRef.current) {
+        showBarRef.current = next;
+        setShowBar(next);
       }
     };
 
-    // Initial check
-    handleScroll();
+    const scheduleUpdate = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateShowBar);
+      }
+    };
+
+    updateShowBar();
 
     if (lenis) {
-      const unsub = lenis.on("scroll", handleScroll);
-      return () => unsub();
+      const unsub = lenis.on("scroll", scheduleUpdate);
+      return () => {
+        unsub();
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
     }
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [lenis]);
 
   return (
@@ -79,5 +97,3 @@ export default function HomeLayout({
     </WebLayout>
   );
 }
-
-

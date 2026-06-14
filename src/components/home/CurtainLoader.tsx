@@ -3,7 +3,7 @@
 import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { LenisContext } from "../common/LenisProvider";
+import { LenisContext } from "../common/LenisContext";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_CURTAIN = [0.65, 0, 0.35, 1] as const;

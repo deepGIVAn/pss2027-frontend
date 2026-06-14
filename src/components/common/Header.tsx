@@ -1,9 +1,9 @@
 "use client";
 
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LenisContext } from "./LenisProvider";
+import { LenisContext } from "./LenisContext";
 import SweepNavLink from "./SweepNavLink";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -29,25 +29,45 @@ const dropdownItems = [
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const lenis = useContext(LenisContext);
 
   useEffect(() => {
+    let rafId: number | null = null;
+
     const updateScrolled = () => {
+      rafId = null;
       const y = lenis ? lenis.scroll : window.scrollY;
-      setScrolled(y >= SCROLL_THRESHOLD_PX);
+      const next = y >= SCROLL_THRESHOLD_PX;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setScrolled(next);
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateScrolled);
+      }
     };
 
     updateScrolled();
 
     if (lenis) {
-      const unsub = lenis.on("scroll", updateScrolled);
-      return () => unsub();
+      const unsub = lenis.on("scroll", scheduleUpdate);
+      return () => {
+        unsub();
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
     }
 
-    window.addEventListener("scroll", updateScrolled, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrolled);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [lenis]);
 
   return (

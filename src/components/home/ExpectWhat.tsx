@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, memo, useCallback } from "react";
+import { useCallback, useState, memo } from "react";
 import { motion } from "framer-motion";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";

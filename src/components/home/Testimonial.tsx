@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { Autoplay } from "swiper/modules";
 import { motion } from "framer-motion";
+import { useSwiperAutoplayInView } from "@/src/lib/useSwiperAutoplayInView";
 
 // Import Swiper styles
 import "swiper/css";
@@ -63,11 +64,17 @@ const testimonials: TestimonialData[] = [
 ];
 
 export default function Testimonial() {
-  const swiperRef = useRef<SwiperType | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [active, setActive] = useState(0);
 
+  useSwiperAutoplayInView(sectionRef, swiper);
+
   return (
-    <section className="relative w-full pb-28 bg-black-primary overflow-hidden -mt-px">
+    <section
+      ref={sectionRef}
+      className="relative w-full pb-28 bg-black-primary overflow-hidden -mt-px"
+    >
       {/* Cinematic Golden Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.04)_0%,rgba(0,0,0,0)_70%)] blur-[100px] pointer-events-none z-0" />
 
@@ -102,7 +109,7 @@ export default function Testimonial() {
               },
             }}
             onSwiper={(s) => {
-              swiperRef.current = s;
+              setSwiper(s);
               setActive(s.realIndex ?? 0);
             }}
             onSlideChange={(s) => setActive(s.realIndex ?? 0)}
@@ -198,7 +205,7 @@ export default function Testimonial() {
                   type="button"
                   aria-label={`Go to testimonial slide ${idx + 1}`}
                   aria-current={isActive}
-                  onClick={() => swiperRef.current?.slideToLoop(idx)}
+                  onClick={() => swiper?.slideToLoop(idx)}
                   className={`h-2 rounded-full transition-all duration-100 ${
                     isActive ? "w-6 bg-[#CEAC44]" : "w-2 bg-gray-300 hover:bg-gray-400"
                   }`}

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import Image, { ImageProps } from "next/image";
 import { cn } from "@/src/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { LenisContext } from "./LenisProvider";
+import { LenisContext } from "./LenisContext";
 
 interface ImageWithLoaderProps extends Omit<ImageProps, "onLoad" | "onError"> {
   containerClassName?: string;
@@ -29,15 +29,50 @@ export default function ImageWithLoader({
 }: ImageWithLoaderProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const lenis = useContext(LenisContext);
+  const imageRef = useRef<HTMLImageElement>(null);
 
-  // Set default skeleton color based on variant
+  useEffect(() => {
+    setIsLoaded(false);
+  }, [src]);
+
+  useLayoutEffect(() => {
+    const markIfLoaded = () => {
+      const img = imageRef.current;
+      if (img?.complete && img.naturalWidth > 0) {
+        setIsLoaded(true);
+      }
+    };
+
+    markIfLoaded();
+    const frame = requestAnimationFrame(markIfLoaded);
+    return () => cancelAnimationFrame(frame);
+  }, [src]);
+
+  const handleLoad = useCallback(
+    (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+      setIsLoaded(true);
+      if (lenis) {
+        lenis.resize();
+      }
+      onLoad?.(e as Parameters<NonNullable<ImageProps["onLoad"]>>[0]);
+    },
+    [lenis, onLoad]
+  );
+
+  const handleError = useCallback(
+    (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+      setIsLoaded(true);
+      onError?.(e as Parameters<NonNullable<ImageProps["onError"]>>[0]);
+    },
+    [onError]
+  );
   const defaultSkeletonBg = variant === "dark" ? "bg-[#181D20]" : "bg-neutral-100";
 
   return (
     <div
       className={cn(
         "relative overflow-hidden",
-        props.fill && "w-full h-full",
+        props.fill && !containerClassName?.includes("absolute") && "w-full h-full",
         containerClassName
       )}
     >
@@ -65,26 +100,18 @@ export default function ImageWithLoader({
 
       {/* Actual Image */}
       <Image
+        ref={imageRef}
         src={src}
         alt={alt || "Image"}
+        decoding="async"
         className={cn(
           "transition-opacity duration-500 ease-out",
           !props.fill && "relative",
           isLoaded ? "opacity-100" : "opacity-0",
           className
         )}
-        onLoad={(e) => {
-          setIsLoaded(true);
-          // Let Lenis know the page size might have changed to maintain layout bounds
-          if (lenis) {
-            lenis.resize();
-          }
-          if (onLoad) onLoad(e);
-        }}
-        onError={(e) => {
-          setIsLoaded(true); // Reveal container/alt text if loading fails
-          if (onError) onError(e);
-        }}
+        onLoad={handleLoad}
+        onError={handleError}
         {...props}
       />
     </div>

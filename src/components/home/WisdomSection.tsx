@@ -4,39 +4,60 @@ import React, { memo, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 
+const VIMEO_SRC =
+  "https://player.vimeo.com/video/1200829690?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1";
+
 function WisdomSection() {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [loadIframe, setLoadIframe] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerRef = useRef<any>(null);
+  const borderRef = useRef<HTMLDivElement>(null);
+  const [spinActive, setSpinActive] = useState(false);
 
   useEffect(() => {
+    const el = borderRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setSpinActive(entry?.isIntersecting ?? false),
+      { threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!loadIframe || !iframeRef.current) return;
+
     let activePlayer: any = null;
-    if (iframeRef.current) {
-      import("@vimeo/player").then(({ default: Player }) => {
-        if (!iframeRef.current) return;
-        const player = new Player(iframeRef.current);
-        playerRef.current = player;
-        activePlayer = player;
-        player.on("ended", () => {
-          setIsPlaying(false);
-          player.unload();
-        });
+    let cancelled = false;
+
+    import("@vimeo/player").then(({ default: Player }) => {
+      if (cancelled || !iframeRef.current) return;
+      const player = new Player(iframeRef.current);
+      playerRef.current = player;
+      activePlayer = player;
+      player.on("ended", () => {
+        setIsPlaying(false);
+        player.unload();
       });
-    }
+      player.play().catch((err: unknown) => {
+        console.error("Playback failed", err);
+      });
+    });
+
     return () => {
+      cancelled = true;
       if (activePlayer) {
         activePlayer.destroy();
       }
     };
-  }, []);
+  }, [loadIframe]);
 
   const handlePlayClick = () => {
+    setLoadIframe(true);
     setIsPlaying(true);
-    if (playerRef.current) {
-      playerRef.current.play().catch((err: any) => {
-        console.error("Playback failed", err);
-      });
-    }
   };
 
   return (
@@ -91,19 +112,19 @@ function WisdomSection() {
             className="relative w-full bg-[#1A1A1C] p-3 md:p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none group/player overflow-hidden"
           >
             {/* Spinning Golden Border */}
-            <div className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
+            <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
               {/* Faint static border behind to keep structure clear */}
               <div className="absolute inset-0 rounded-2xl border border-white/10" />
 
               {/* Spinning gradient */}
               <motion.div
                 className="absolute top-1/2 left-1/2 w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_30%,#E4C973_50%,transparent_70%)]"
-                animate={{ rotate: 360 }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 10,
-                  ease: "linear"
-                }}
+                animate={spinActive ? { rotate: 360 } : { rotate: 0 }}
+                transition={
+                  spinActive
+                    ? { repeat: Infinity, duration: 10, ease: "linear" }
+                    : { duration: 0 }
+                }
               />
 
               {/* Inner card background mask to reveal only the border */}
@@ -112,14 +133,16 @@ function WisdomSection() {
 
             {/* Inner Rounded Video Frame (exactly 16:9 ratio, no aspect ratio distortion from parent padding) */}
             <div className="relative w-full aspect-video overflow-hidden bg-black border border-white/5 z-10 rounded-lg md:rounded-xl">
-              <iframe
-                ref={iframeRef}
-                src="https://player.vimeo.com/video/1200829690?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1"
-                className="w-full h-full border-0"
-                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                title="PSS 2027 Chair Invite"
-              />
+              {loadIframe && (
+                <iframe
+                  ref={iframeRef}
+                  src={VIMEO_SRC}
+                  className="w-full h-full border-0"
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  title="PSS 2027 Chair Invite"
+                />
+              )}
 
               <AnimatePresence>
                 {!isPlaying && (

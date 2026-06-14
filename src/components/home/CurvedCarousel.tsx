@@ -38,6 +38,7 @@ const CurvedCarousel = ({
     const container = containerRef.current;
     let width = container.clientWidth;
     let height = container.clientHeight;
+    const isMobileViewport = width < 768;
 
     // Scene Setup
     const scene = new THREE.Scene();
@@ -47,7 +48,7 @@ const CurvedCarousel = ({
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
-      antialias: true,
+      antialias: !isMobileViewport,
       powerPreference: "high-performance"
     });
     renderer.setSize(width, height);
@@ -71,7 +72,8 @@ const CurvedCarousel = ({
 
     const loader = new THREE.TextureLoader();
     const planes: THREE.Mesh[] = [];
-    const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, 32, 32);
+    const segments = isMobileViewport ? 8 : 32;
+    const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, segments, segments);
 
     // CONCAVE VERTEX SHADER - Edges come forward
     const vertexShader = `
@@ -164,6 +166,7 @@ const CurvedCarousel = ({
     let lastX = 0;
     let requestRef: number | null = null;
     let isIntersecting = true;
+    let isPageVisible = !document.hidden;
 
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
@@ -197,7 +200,7 @@ const CurvedCarousel = ({
     container.style.cursor = "grab";
 
     const animate = () => {
-      if (!isIntersecting) {
+      if (!isIntersecting || !isPageVisible) {
         requestRef = null;
         return;
       }
@@ -233,16 +236,31 @@ const CurvedCarousel = ({
         const currentlyIntersecting = entry ? entry.isIntersecting : true;
         if (currentlyIntersecting && !isIntersecting) {
           isIntersecting = true;
-          if (requestRef === null) {
+          if (requestRef === null && isPageVisible) {
             requestRef = requestAnimationFrame(animate);
           }
-        } else {
-          isIntersecting = currentlyIntersecting;
+        } else if (!currentlyIntersecting) {
+          isIntersecting = false;
+          if (requestRef !== null) {
+            cancelAnimationFrame(requestRef);
+            requestRef = null;
+          }
         }
       },
       { threshold: 0 }
     );
     observer.observe(container);
+
+    const onVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible && isIntersecting && requestRef === null) {
+        requestRef = requestAnimationFrame(animate);
+      } else if (!isPageVisible && requestRef !== null) {
+        cancelAnimationFrame(requestRef);
+        requestRef = null;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     requestRef = requestAnimationFrame(animate);
 
@@ -275,6 +293,7 @@ const CurvedCarousel = ({
         cancelAnimationFrame(requestRef);
       }
       observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", handleResize);
       container.removeEventListener("pointerdown", onPointerDown);
       container.removeEventListener("pointermove", onPointerMove);

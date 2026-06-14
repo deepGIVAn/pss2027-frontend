@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Button from "../common/Button";
-import CurvedCarousel from "./CurvedCarousel";
+
+const CurvedCarousel = dynamic(() => import("./CurvedCarousel"), { ssr: false });
 
 const HeroSection = () => {
   return (

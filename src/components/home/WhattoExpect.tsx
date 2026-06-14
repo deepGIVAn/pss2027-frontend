@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { Anton } from "next/font/google";
 import { motion } from "framer-motion";
+import LazyMount from "@/src/lib/LazyMount";
 
 const anton = Anton({
   weight: "400",
   subsets: ["latin"],
+  display: "swap",
 });
 
 function ImageCard({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
@@ -23,13 +25,15 @@ function ImageCard({ src, alt, className = "" }: { src: string; alt: string; cla
         transition={{ duration: 0.4, ease: "easeOut" }}
         className="relative w-full h-full"
       >
-        <ImageWithLoader
-          src={src}
-          alt={alt}
-          fill
-          sizes="(max-width: 768px) 50vw, 20vw"
-          className="object-cover"
-        />
+        <LazyMount className="relative w-full h-full">
+          <ImageWithLoader
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 768px) 50vw, 20vw"
+            className="object-cover"
+          />
+        </LazyMount>
       </motion.div>
     </motion.div>
   );
@@ -37,20 +41,24 @@ function ImageCard({ src, alt, className = "" }: { src: string; alt: string; cla
 
 function VideoCard({ src, className = "" }: { src: string; className?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const isVimeo = src.includes("vimeo.com");
 
   useEffect(() => {
+    if (isVimeo) return;
     const video = videoRef.current;
     if (!video) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          setShouldLoad(true);
           video.play().catch(() => {});
         } else {
           video.pause();
         }
       },
-      { threshold: 0 }
+      { threshold: 0, rootMargin: "200px" }
     );
 
     observer.observe(video);
@@ -58,7 +66,7 @@ function VideoCard({ src, className = "" }: { src: string; className?: string })
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [isVimeo]);
 
   return (
     <motion.div
@@ -72,16 +80,27 @@ function VideoCard({ src, className = "" }: { src: string; className?: string })
         transition={{ duration: 0.4, ease: "easeOut" }}
         className="relative w-full h-full"
       >
-        <video
-          ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        >
-          <source src={src} type="video/mp4" />
-        </video>
+        {isVimeo ? (
+          <iframe
+            src={src}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full w-auto h-auto aspect-video pointer-events-none"
+            style={{ border: 0 }}
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            title="where-india-speaking-industry-converges"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover"
+            muted
+            loop
+            playsInline
+            preload="none"
+          >
+            {shouldLoad && <source src={src} type="video/mp4" />}
+          </video>
+        )}
       </motion.div>
     </motion.div>
   );
@@ -143,7 +162,7 @@ export default function WhattoExpect() {
 
           {/* Card 1: Video (col-start-1 col-end-4 row-start-1 row-end-3) */}
           <div className="col-span-2 md:col-start-1 md:col-end-4 md:row-start-1 md:row-end-3 h-[220px] md:h-auto">
-            <VideoCard src="/videos/where-india-speaking-industry-converges.mp4" />
+            <VideoCard src="https://player.vimeo.com/video/1201117459?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1" />
           </div>
 
           {/* Card 2: Stat "100+ Talks" (col-start-4 col-end-5 row-start-1 row-end-2) */}

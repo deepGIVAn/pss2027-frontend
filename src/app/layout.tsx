@@ -7,11 +7,13 @@ import PWAInstallPrompt from "../components/common/PWAInstallPrompt";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const unbounded = Unbounded({
   variable: "--font-unbounded",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -43,6 +45,11 @@ export default function RootLayout({
       className={`${inter.variable} ${unbounded.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="dns-prefetch" href="https://player.vimeo.com" />
+        <link rel="dns-prefetch" href="https://i.vimeocdn.com" />
+        <link rel="dns-prefetch" href="https://f.vimeocdn.com" />
+      </head>
       <body className="min-h-screen">
         {children}
         <PWARegister />

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import ImageWithLoader from "../common/ImageWithLoader";
 import Button from "../common/Button";
 
@@ -111,14 +112,14 @@ const speakers: Speaker[] = [
 
 function SpeakerCard({ speaker }: { speaker: Speaker }) {
   return (
-    <div className="group flex w-full flex-col relative overflow-hidden rounded-[15px] aspect-[4/5] bg-[#111] border border-neutral-800 shadow-lg">
-      {/* Speaker Image */}
-      <ImageWithLoader
+    <div className="group relative overflow-hidden rounded-[15px] aspect-[4/5] bg-[#111] border border-neutral-800 shadow-lg">
+      {/* Speaker Image — served directly (unoptimized) to avoid Next image loader issues on 1.jpg */}
+      <Image
         src={speaker.image}
         alt={speaker.company}
         fill
+        unoptimized
         sizes="(max-width: 768px) 50vw, 300px"
-        variant="dark"
         className="object-cover transition-transform duration-500 scale-[1.01] group-hover:scale-[1.05]"
       />
 

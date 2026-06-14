@@ -4,62 +4,108 @@ import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { Autoplay } from "swiper/modules";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Button from "../common/Button";
+import { useSwiperAutoplayInView } from "@/src/lib/useSwiperAutoplayInView";
 
 import "swiper/css";
 
-export default function JourneySoFar() {
-  const slides = useMemo(
-    () => [
-      "/images/journey2.avif",
-      "/images/journey1.avif",
-      "/images/journey3.avif",
-      "/images/journey4.avif",
-      "/images/journey5.avif",
-      "/images/journey6.avif",
-      "/images/journey7.avif",
-    ],
-    []
-  );
+const SLIDES = [
+  "/images/journey2.avif",
+  "/images/journey1.avif",
+  "/images/journey3.avif",
+  "/images/journey4.avif",
+  "/images/journey5.avif",
+  "/images/journey6.avif",
+  "/images/journey7.avif",
+] as const;
 
-  const swiperRef = useRef<SwiperType | null>(null);
+function getAdjacentIndices(current: number, length: number) {
+  return new Set([
+    current,
+    (current + 1) % length,
+    (current - 1 + length) % length,
+  ]);
+}
+
+export default function JourneySoFar() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [active, setActive] = useState(0);
   const [activeTab, setActiveTab] = useState<"venue" | "stay">("venue");
+  const [heroReady, setHeroReady] = useState(false);
+  const [slidesToLoad, setSlidesToLoad] = useState(() =>
+    getAdjacentIndices(0, SLIDES.length)
+  );
+
+  useSwiperAutoplayInView(sectionRef, swiper);
+
+  const slides = useMemo(() => [...SLIDES], []);
+
+  const markSlidesForLoad = useCallback((index: number) => {
+    setSlidesToLoad((prev) => {
+      const next = getAdjacentIndices(index, SLIDES.length);
+      if (next.size === prev.size && [...next].every((i) => prev.has(i))) {
+        return prev;
+      }
+      return next;
+    });
+  }, []);
 
   return (
-    <section className="w-full bg-[#181D20] md:bg-white">
+    <section ref={sectionRef} className="w-full bg-[#181D20] md:bg-white">
       <div className="relative w-full flex flex-col md:block">
         {/* Swiper Slider Wrapper */}
-        <div className="relative w-full h-[50vh] md:h-screen">
+        <div className="relative w-full h-[50vh] md:h-screen bg-neutral-200">
           <Swiper
             modules={[Autoplay]}
-            autoplay={{
-              delay: 2000,
-              disableOnInteraction: false,
-            }}
+            autoplay={
+              heroReady
+                ? {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                  }
+                : false
+            }
             slidesPerView={1}
             loop
             centeredSlides
             onSwiper={(s) => {
-              swiperRef.current = s;
-              setActive(s.realIndex ?? 0);
+              setSwiper(s);
+              const idx = s.realIndex ?? 0;
+              setActive(idx);
+              markSlidesForLoad(idx);
             }}
-            onSlideChange={(s) => setActive(s.realIndex ?? 0)}
+            onSlideChange={(s) => {
+              const idx = s.realIndex ?? 0;
+              setActive(idx);
+              markSlidesForLoad(idx);
+            }}
             className="w-full h-full"
           >
-            {slides.map((src) => (
+            {slides.map((src, idx) => (
               <SwiperSlide key={src}>
-                <div className="relative w-full h-full bg-black/5">
-                  <ImageWithLoader
-                    src={src}
-                    alt="Journey so far"
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                    priority={src === "/images/journey2.avif"}
-                    useSkeleton={src !== "/images/journey2.avif"}
-                  />
+                <div className="relative w-full h-full bg-neutral-200">
+                  {slidesToLoad.has(idx) ? (
+                    <ImageWithLoader
+                      src={src}
+                      alt="Holiday Inn venue"
+                      fill
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, (max-width: 1440px) 75vw, 1200px"
+                      className="object-cover"
+                      priority={idx === 0}
+                      fetchPriority={idx === 0 ? "high" : "auto"}
+                      useSkeleton={false}
+                      onLoad={
+                        idx === 0
+                          ? () => {
+                              setHeroReady(true);
+                            }
+                          : undefined
+                      }
+                    />
+                  ) : null}
                 </div>
               </SwiperSlide>
             ))}
@@ -76,9 +122,10 @@ export default function JourneySoFar() {
                     type="button"
                     aria-label={`Go to slide ${idx + 1}`}
                     aria-current={isActive}
-                    onClick={() => swiperRef.current?.slideToLoop(idx)}
-                    className={`h-2 w-2 rounded-full transition-colors ${isActive ? "bg-white" : "bg-white/35 hover:bg-white/55"
-                      }`}
+                    onClick={() => swiper?.slideToLoop(idx)}
+                    className={`h-2 w-2 rounded-full transition-colors ${
+                      isActive ? "bg-white" : "bg-white/35 hover:bg-white/55"
+                    }`}
                   />
                 );
               })}
@@ -92,20 +139,22 @@ export default function JourneySoFar() {
             <button
               type="button"
               onClick={() => setActiveTab("venue")}
-              className={`flex-1 py-2.5 text-[16px] transition-all rounded-full text-center uppercase ${activeTab === "venue"
+              className={`flex-1 py-2.5 text-[16px] transition-all rounded-full text-center uppercase ${
+                activeTab === "venue"
                   ? "bg-blue-primary text-white font-medium shadow-sm"
                   : "text-black"
-                }`}
+              }`}
             >
               Venue
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("stay")}
-              className={`flex-1 py-2.5 text-[16px] transition-all rounded-full text-center uppercase ${activeTab === "stay"
+              className={`flex-1 py-2.5 text-[16px] transition-all rounded-full text-center uppercase ${
+                activeTab === "stay"
                   ? "bg-blue-primary text-white font-medium shadow-sm"
                   : "text-black"
-                }`}
+              }`}
             >
               Stay
             </button>
@@ -117,20 +166,20 @@ export default function JourneySoFar() {
                 Holiday Inn New Delhi
               </h2>
               <p className="text-black/90 text-[15px] leading-[1.6] mb-6">
-                PSS 2027 is being hosted at Holiday Inn, a premium IHG five-star property, featuring a 5,000 sq. ft. conference hall and a 2,500 sq. ft. pre-function area designed for meaningful conversations before and after every session. Conveniently located with easy access from both the airport and railway station.
+                PSS 2027 is being hosted at Holiday Inn, a premium IHG five-star
+                property, featuring a 5,000 sq. ft. conference hall and a 2,500
+                sq. ft. pre-function area designed for meaningful conversations
+                before and after every session. Conveniently located with easy
+                access from both the airport and railway station.
               </p>
             </>
           ) : (
-            <>
-              {/* <h2 className="text-[32px] font-regular text-black leading-tight mb-4">
-                  Holiday Inn New Delhi
-                </h2> */}
-              <p className="text-black/90 text-[15px] leading-[1.6] mb-6">
-                Rooms are available at the venue at exclusive delegate rates, so you are never far from the action, the people, or the next conversation.
-              </p>
-            </>
-          )
-          }
+            <p className="text-black/90 text-[15px] leading-[1.6] mb-6">
+              Rooms are available at the venue at exclusive delegate rates, so
+              you are never far from the action, the people, or the next
+              conversation.
+            </p>
+          )}
 
           <div className="space-y-4">
             <div className="border-t border-dotted border-[#D1D1D1] w-full" />
@@ -139,9 +188,7 @@ export default function JourneySoFar() {
               <p className="text-[18px] font-regular text-black">
                 Mayur Vihar Delhi, an IHG Hotel
               </p>
-              <p className="text-[14px] text-[#757575]">
-                110091, New Delhi
-              </p>
+              <p className="text-[14px] text-[#757575]">110091, New Delhi</p>
             </div>
 
             <div className="border-t border-dotted border-[#D1D1D1] w-full" />
