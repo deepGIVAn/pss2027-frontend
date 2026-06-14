@@ -8,29 +8,7 @@ import Link from "next/link";
 import WebLayout from "../components/common/WebLayout";
 import { Path } from "../lib/path";
 
-// SVG Logos for browsers for premium visual styling
-const SafariLogo = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="#1C9CEA"/>
-    <path d="M12 20.5C16.6944 20.5 20.5 16.6944 20.5 12C20.5 7.30558 16.6944 3.5 12 3.5C7.30558 3.5 3.5 7.30558 3.5 12C3.5 16.6944 7.30558 20.5 12 20.5Z" fill="white"/>
-    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM15.5 8.5L13.5 13.5L8.5 15.5L10.5 10.5L15.5 8.5Z" fill="url(#safari-grad)"/>
-    <defs>
-      <linearGradient id="safari-grad" x1="8.5" y1="8.5" x2="15.5" y2="15.5" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#FF4B4B"/>
-        <stop offset="1" stopColor="#007CBA"/>
-      </linearGradient>
-    </defs>
-  </svg>
-);
 
-const ChromeLogo = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path fillRule="evenodd" clipRule="evenodd" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5 9.51472 14.4853 7.5 12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5Z" fill="#1A73E8"/>
-    <path d="M12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 12.39 7.55 12.77 7.64 13.13L3.15 10.54C3.89 5.72 8.51 2 12 2C13.93 2 15.71 2.57 17.22 3.55L14.24 8.7C13.59 7.96 12.85 7.5 12 7.5Z" fill="#EA4335"/>
-    <path d="M16.5 12C16.5 14.4853 14.4853 16.5 12 16.5C11.53 16.5 11.08 16.43 10.65 16.29L7.54 21.68C8.88 21.89 10.42 22 12 22C17.52 22 22 17.52 22 12C22 9.68 21.21 7.54 19.89 5.83L15.35 13.7C16.08 13.3 16.5 12.7 16.5 12Z" fill="#FBBC05"/>
-    <path d="M7.5 12C7.5 9.51472 9.51472 7.5 12 7.5C12.36 7.5 12.71 7.54 13.05 7.62L8.52 15.47C8.16 15.26 7.85 14.99 7.6 14.65L3.13 14.54C2.41 13.78 2 12.93 2 12C2 6.48 6.48 2 12 2L15.35 7.8C13.25 9.8 9.5 10.8 7.5 12Z" fill="#34A853"/>
-  </svg>
-);
 
 export default function DownloadPage() {
   const [activeTab, setActiveTab] = useState<"safari" | "chrome">("safari");
@@ -44,10 +22,10 @@ export default function DownloadPage() {
     }
   }, []);
 
-  // Reset active step when changing tabs
-  useEffect(() => {
+  const handleTabChange = (tab: "safari" | "chrome") => {
+    setActiveTab(tab);
     setActiveStep(0);
-  }, [activeTab]);
+  };
 
   const safariSteps = [
     {
@@ -110,6 +88,7 @@ export default function DownloadPage() {
   ];
 
   const currentSteps = activeTab === "safari" ? safariSteps : chromeSteps;
+  const currentStep = currentSteps[activeStep] || currentSteps[0] || { title: "", desc: "", image: "", highlight: "" };
 
   const handleStepClick = (index: number) => {
     setActiveStep(index);
@@ -149,26 +128,24 @@ export default function DownloadPage() {
           <div className="flex justify-center mb-10 w-full">
             <div className="bg-black/5 p-1.5 rounded-2xl flex items-center relative gap-1 border border-black/5 shadow-inner">
               <button
-                onClick={() => setActiveTab("safari")}
-                className={`flex items-center gap-3.5 px-6 py-3 rounded-xl text-sm font-semibold transition-all relative z-10 ${
+                onClick={() => handleTabChange("safari")}
+                className={`px-8 py-3 rounded-xl text-sm transition-all relative z-10 ${
                   activeTab === "safari"
                     ? "text-[#007CBA] bg-white shadow-md font-bold"
                     : "text-black/60 hover:text-black hover:bg-black/5 font-semibold"
                 }`}
               >
-                <SafariLogo />
                 <span>Safari Browser</span>
               </button>
 
               <button
-                onClick={() => setActiveTab("chrome")}
-                className={`flex items-center gap-3.5 px-6 py-3 rounded-xl text-sm font-semibold transition-all relative z-10 ${
+                onClick={() => handleTabChange("chrome")}
+                className={`px-8 py-3 rounded-xl text-sm transition-all relative z-10 ${
                   activeTab === "chrome"
                     ? "text-[#007CBA] bg-white shadow-md font-bold"
                     : "text-black/60 hover:text-black hover:bg-black/5 font-semibold"
                 }`}
               >
-                <ChromeLogo />
                 <span>Chrome Browser</span>
               </button>
             </div>
@@ -277,7 +254,7 @@ export default function DownloadPage() {
                   
                   {/* Step Image Canvas */}
                   <div className="absolute inset-0 w-full h-full flex flex-col">
-                    {currentSteps[activeStep].image === "custom-success" ? (
+                    {currentStep.image === "custom-success" ? (
                       /* Simulated Success Home Screen */
                       <div className="relative w-full h-full bg-slate-900 overflow-hidden flex flex-col justify-between p-5 pb-8 select-none">
                         {/* Simulated status bar */}
@@ -347,8 +324,8 @@ export default function DownloadPage() {
                       /* Standard Device Screenshot */
                       <div className="relative w-full h-full">
                         <Image
-                          src={currentSteps[activeStep].image}
-                          alt={currentSteps[activeStep].title}
+                          src={currentStep.image}
+                          alt={currentStep.title}
                           fill
                           className="object-cover object-top"
                           sizes="290px"
