@@ -70,6 +70,9 @@ export default function JourneySoFar() {
             slidesPerView={1}
             loop
             centeredSlides
+            touchStartPreventDefault={false}
+            touchAngle={30}
+            threshold={15}
             onSwiper={(s) => {
               setSwiper(s);
               const idx = s.realIndex ?? 0;

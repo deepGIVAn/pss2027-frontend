@@ -2,22 +2,9 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import * as THREE from "three";
-import { carouselTextureUrl } from "@/src/lib/carouselImageUrl";
+import { carouselTextureUrl, CAROUSEL_IMAGES } from "@/src/lib/carouselImageUrl";
 
-const IMAGES = [
-  "/images/carousel/1.webp",
-  "/images/carousel/2.webp",
-  "/images/carousel/3.webp",
-  "/images/carousel/4.webp",
-  "/images/carousel/5.webp",
-  "/images/carousel/6.avif",
-  "/images/carousel/8.webp",
-  "/images/carousel/11.avif",
-  "/images/carousel/13.avif",
-  "/images/carousel/9.avif",
-  "/images/carousel/14.avif",
-  "/images/carousel/15.avif",
-];
+const IMAGES = CAROUSEL_IMAGES;
 
 interface CurvedCarouselProps {
   baseSpeed?: number;
@@ -359,7 +346,7 @@ const CurvedCarousel = ({
       />
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center z-20">
-          <div className="w-10 h-10 border-[3px] border-white/20 border-t-white rounded-full animate-spin"></div>
+          <div className="w-10 h-10 border-[3px] border-black/10 border-t-[#007CBA] rounded-full animate-spin"></div>
         </div>
       )}
     </div>

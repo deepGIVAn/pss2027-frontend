@@ -13,14 +13,32 @@ function shouldPlayCurtain() {
   return !hasSeen || isPreview;
 }
 
+const preventDefault = (e: Event) => {
+  if (e.cancelable) e.preventDefault();
+};
+
 function lockScroll() {
-  document.documentElement.style.overflow = "hidden";
-  document.body.style.overflow = "hidden";
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    window.addEventListener("touchmove", preventDefault, { passive: false });
+  } else {
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  }
 }
 
 function unlockScroll() {
-  document.documentElement.style.overflow = "";
-  document.body.style.overflow = "";
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    window.removeEventListener("touchmove", preventDefault);
+  } else {
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  }
 }
 
 type CurtainLoaderProps = {

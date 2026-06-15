@@ -158,6 +158,9 @@ export default function ExpectWhat() {
             centeredSlides={true}
             slidesPerView={"auto"}
             loop={true}
+            touchStartPreventDefault={false}
+            touchAngle={30}
+            threshold={15}
             coverflowEffect={{
               rotate: 20,
               stretch: -60,

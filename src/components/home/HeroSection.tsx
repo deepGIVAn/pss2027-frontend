@@ -1,12 +1,39 @@
+import { carouselTextureUrl, CAROUSEL_IMAGES } from "@/src/lib/carouselImageUrl";
 import HeroCarouselGate from "./HeroCarouselGate";
 import HeroCta from "./HeroCta";
 
 const HeroSection = () => {
+  // Preload first 2 images for mobile (w=640) and first 4 images for desktop (w=828)
+  const mobilePreloads = CAROUSEL_IMAGES.slice(0, 2).map((img) => carouselTextureUrl(img, true));
+  const desktopPreloads = CAROUSEL_IMAGES.slice(0, 4).map((img) => carouselTextureUrl(img, false));
+
   return (
     <section
       id="hero"
       className="relative z-[5] flex min-h-0 w-full flex-col items-center bg-white mt-10 md:mt-none pt-32"
     >
+      {/* Responsive preloads auto-hoisted to the head by React 19 */}
+      {mobilePreloads.map((url, idx) => (
+        <link
+          key={`mobile-preload-${idx}`}
+          rel="preload"
+          as="image"
+          href={url}
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+      ))}
+      {desktopPreloads.map((url, idx) => (
+        <link
+          key={`desktop-preload-${idx}`}
+          rel="preload"
+          as="image"
+          href={url}
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+      ))}
+
       <div className="relative z-20 max-w-5xl w-full flex flex-col items-center text-center px-4 bg-white">
         <h1 className="text-[34px] md:text-[64px] leading-[1.05] font-semibold text-black mb-6 tracking-[-0.03em] uppercase animate-hero-rise animation-delay-200">
           PROFESSIONAL SPEAKERS <br />

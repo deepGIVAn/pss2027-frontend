@@ -32,15 +32,7 @@ export default function HomeLayout({
 
     const updateShowBar = () => {
       rafId = null;
-      const sections = document.querySelectorAll("section");
-      const targetSection = sections[2];
-      let next = false;
-
-      if (targetSection) {
-        next = targetSection.getBoundingClientRect().top <= window.innerHeight;
-      } else {
-        next = window.scrollY > 700;
-      }
+      const next = window.scrollY > 600;
 
       if (next !== showBarRef.current) {
         showBarRef.current = next;
