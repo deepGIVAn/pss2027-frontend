@@ -106,14 +106,10 @@ function WisdomSection() {
           <div className="relative w-full bg-[#1A1A1C] p-3 md:p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none group/player overflow-hidden">
             <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
               <div className="absolute inset-0 rounded-2xl border border-white/10" />
-              <motion.div
-                className="absolute top-1/2 left-1/2 w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_30%,#E4C973_50%,transparent_70%)]"
-                animate={spinActive ? { rotate: 360 } : { rotate: 0 }}
-                transition={
-                  spinActive
-                    ? { repeat: Infinity, duration: 10, ease: "linear" }
-                    : { duration: 0 }
-                }
+              <div
+                className={`absolute top-1/2 left-1/2 w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_30%,#E4C973_50%,transparent_70%)] will-change-transform ${
+                  spinActive ? "animate-spin-border-slow" : ""
+                }`}
               />
               <div className="absolute inset-[1px] bg-[#1A1A1C] rounded-[15px]" />
             </div>

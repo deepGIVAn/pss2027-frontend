@@ -65,12 +65,34 @@
   animation-delay: 0.4s;
 }
 
+@keyframes sweep {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.animate-text-sweep {
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: sweep 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+
 .animate-spin-border-slow {
   animation: spin-border-slow 10s linear infinite;
+  will-change: transform;
 }
 
 .animate-spin-border-medium {
   animation: spin-border-slow 12s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

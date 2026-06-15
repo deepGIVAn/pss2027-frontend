@@ -38,7 +38,8 @@ const CurvedCarousel = ({
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: !isMobileViewport,
-      powerPreference: "high-performance"
+      powerPreference: "high-performance",
+      precision: "mediump"
     });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileViewport ? 1.5 : 2));

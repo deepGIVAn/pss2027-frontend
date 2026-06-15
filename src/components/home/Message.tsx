@@ -97,14 +97,10 @@ function Message() {
             <div className="relative w-full bg-[#12131A] p-2 md:p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] select-none group/player overflow-hidden border border-white/5">
               <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
                 <div className="absolute inset-0 rounded-2xl border border-white/5" />
-                <motion.div
-                  className="absolute top-1/2 left-1/2 w-[160%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_40%,#E4C973_50%,transparent_60%)]"
-                  animate={spinActive ? { rotate: 360 } : { rotate: 0 }}
-                  transition={
-                    spinActive
-                      ? { repeat: Infinity, duration: 12, ease: "linear" }
-                      : { duration: 0 }
-                  }
+                <div
+                  className={`absolute top-1/2 left-1/2 w-[160%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_40%,#E4C973_50%,transparent_60%)] will-change-transform ${
+                    spinActive ? "animate-spin-border-medium" : ""
+                  }`}
                 />
                 <div className="absolute inset-[1px] bg-[#12131A] rounded-[15px]" />
               </div>

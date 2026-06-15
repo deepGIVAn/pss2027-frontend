@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image, { ImageProps } from "next/image";
 import { cn } from "@/src/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface ImageWithLoaderProps extends Omit<ImageProps, "onLoad" | "onError"> {
   containerClassName?: string;
@@ -30,25 +29,19 @@ export default function ImageWithLoader({
   const [mounted, setMounted] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
 
+  // Set mounted state once on client-side mount
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  // Reset isLoaded and check cache synchronously when src changes
   useEffect(() => {
     setIsLoaded(false);
-  }, [src]);
 
-  useLayoutEffect(() => {
-    const markIfLoaded = () => {
-      const img = imageRef.current;
-      if (img?.complete && img.naturalWidth > 0) {
-        setIsLoaded(true);
-      }
-    };
-
-    markIfLoaded();
-    const frame = requestAnimationFrame(markIfLoaded);
-    return () => cancelAnimationFrame(frame);
+    const img = imageRef.current;
+    if (img?.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    }
   }, [src]);
 
   const handleLoad = useCallback(
@@ -77,26 +70,17 @@ export default function ImageWithLoader({
         containerClassName
       )}
     >
-      <AnimatePresence>
-        {mounted && !isLoaded && useSkeleton && (
-          <motion.div
-            key="skeleton"
-            initial={{ opacity: 0.6 }}
-            animate={{ opacity: [0.6, 0.9, 0.6] }}
-            exit={{ opacity: 0, transition: { duration: 0.5 } }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className={cn(
-              "absolute inset-0 w-full h-full",
-              defaultSkeletonBg,
-              skeletonClassName
-            )}
-          />
-        )}
-      </AnimatePresence>
+      {/* Hardware-accelerated CSS transition skeleton placeholder (No Framer Motion overhead) */}
+      {mounted && useSkeleton && (
+        <div
+          className={cn(
+            "absolute inset-0 w-full h-full transition-opacity duration-500 ease-out pointer-events-none",
+            isLoaded ? "opacity-0" : "opacity-100 animate-pulse",
+            defaultSkeletonBg,
+            skeletonClassName
+          )}
+        />
+      )}
 
       <Image
         ref={imageRef}
