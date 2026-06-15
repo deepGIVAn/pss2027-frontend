@@ -7,6 +7,7 @@ export const Path = {
     accommodation: "/accommodation",
     callForSpeakers: "/call-for-speakers",
     download: "/download",
+    iosGuide: "/ios-guide",
     sponsors: "/sponsors",
     delegates: "/delegates",
     login: "/login",

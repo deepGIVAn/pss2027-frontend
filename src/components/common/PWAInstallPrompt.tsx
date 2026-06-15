@@ -105,105 +105,53 @@ export default function PWAInstallPrompt() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center p-4 pb-6 md:hidden">
-          {/* Backdrop Overlay with light blur */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/20 backdrop-blur-xs -z-10"
-            onClick={handleDismiss}
-          />
-
-          {/* Premium Bottom Sheet */}
-          <motion.div
-            initial={{ y: "100%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0 }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="w-full max-w-md bg-white text-black rounded-3xl p-6 shadow-[0_20px_50px_rgba(0,124,186,0.18)] border border-black/8 backdrop-blur-md relative"
-          >
-            {/* Close Button */}
-            <button
-              onClick={handleDismiss}
-              className="absolute top-4 right-4 p-2 rounded-full bg-black/5 hover:bg-black/10 text-black/70 transition-colors"
-              aria-label="Close"
-            >
-              <IconX size={18} />
-            </button>
-
-            {/* Header: Icon & Title */}
-            <div className="flex items-center gap-4 mb-4">
-              <div className="p-3 rounded-2xl bg-gradient-to-tr from-[#007CBA] to-[#0A2947] shadow-lg shadow-[#007CBA]/20">
-                <IconDeviceMobile size={28} className="text-white animate-pulse" />
-              </div>
-              <div>
-                <h3 className="font-unbounded text-base font-semibold tracking-tight text-black">
-                  Install PSS 2027 App
-                </h3>
-                <p className="text-xs text-black/60 font-sans">Professional Speakers Summit</p>
-              </div>
+        <motion.div
+          initial={{ y: -50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -50, opacity: 0 }}
+          transition={{ type: "spring", damping: 25, stiffness: 200 }}
+          className="fixed top-[92px] inset-x-3 z-[58] md:hidden"
+        >
+          <div className="w-full bg-white/95 dark:bg-black/95 border border-black/8 dark:border-white/10 rounded-full px-4 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-xl flex items-center justify-between gap-2.5">
+            {/* Logo/Icon and Text */}
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="flex h-1.5 w-1.5 rounded-full bg-[#007CBA] animate-pulse shrink-0" />
+              <p className="text-[11px] font-semibold text-black dark:text-white truncate font-sans tracking-wide">
+                Download the PSS 2027 APP
+              </p>
             </div>
 
-            {/* Description */}
-            <p className="text-sm text-black/80 leading-relaxed mb-6 font-sans">
-              Add PSS 2027 to your home screen for instant access, smooth performance, and offline compatibility.
-            </p>
-
-            {/* Conditional Platform Actions */}
-            {isIOS ? (
-              /* iOS Steps Guide */
-              <div className="space-y-4">
-                <div className="space-y-4 bg-black/5 rounded-2xl p-4 border border-black/5">
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
-                      1
-                    </div>
-                    <p className="text-xs text-black/80 leading-5 font-sans">
-                      Tap the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconShare size={14} className="text-[#007CBA] mr-0.5" /> Share</span> button in Safari OR the <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconDots size={14} className="text-[#007CBA] mr-0.5" /> 3-dots</span> menu in Chrome/Firefox.
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007CBA]/20 text-[#007CBA] font-bold text-xs font-unbounded">
-                      2
-                    </div>
-                    <p className="text-xs text-black/80 leading-5 font-sans">
-                      Scroll down and select <span className="inline-flex items-center align-middle mx-1 p-1 bg-black/5 rounded font-sans font-semibold"><IconPlus size={14} className="text-[#007CBA] mr-0.5" /> Add to Home Screen</span>.
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="pt-2">
-                  <Link
-                    href={Path.download}
-                    onClick={handleDismiss}
-                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#007CBA] to-[#0A2947] hover:brightness-110 shadow-md shadow-[#007CBA]/20 text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-white font-sans text-center cursor-pointer"
-                  >
-                    Need help? View Visual Installation Guide →
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              /* Android/Chrome Action Button */
-              <div className="flex gap-3">
-                <button
+            {/* CTA Action & Close Button */}
+            <div className="flex items-center gap-2 shrink-0">
+              {isIOS ? (
+                <Link
+                  href={Path.iosGuide}
                   onClick={handleDismiss}
-                  className="flex-1 py-3 px-4 rounded-xl border border-black/15 text-xs font-semibold hover:bg-black/5 transition-all text-black/70 font-sans"
+                  className="text-[10px] font-bold text-white bg-gradient-to-r from-[#007CBA] to-[#0A2947] px-3 py-1 rounded-full hover:brightness-110 transition-all font-sans cursor-pointer whitespace-nowrap"
                 >
-                  Not Now
-                </button>
+                  Download Now
+                </Link>
+              ) : (
                 <button
                   onClick={handleInstallAndroid}
                   disabled={!deferredPrompt}
-                  className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#007CBA] to-[#0A2947] hover:brightness-110 shadow-md shadow-[#007CBA]/20 text-xs font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-50 text-white font-sans"
+                  className="text-[10px] font-bold text-white bg-gradient-to-r from-[#007CBA] to-[#0A2947] px-3 py-1 rounded-full hover:brightness-110 transition-all font-sans disabled:opacity-50 whitespace-nowrap cursor-pointer"
                 >
-                  <IconDownload size={16} />
-                  Install Now
+                  Download Now
                 </button>
-              </div>
-            )}
-          </motion.div>
-        </div>
+              )}
+
+              {/* Dismiss Cross */}
+              <button
+                onClick={handleDismiss}
+                className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-black/60 dark:text-white/60 transition-colors"
+                aria-label="Dismiss"
+              >
+                <IconX size={13} />
+              </button>
+            </div>
+          </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

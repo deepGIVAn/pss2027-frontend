@@ -13,7 +13,7 @@ import { Path } from "../lib/path";
 export default function DownloadPage() {
   const [activeTab, setActiveTab] = useState<"safari" | "chrome">("safari");
   const [activeStep, setActiveStep] = useState(0);
-  const [currentUrl, setCurrentUrl] = useState("https://pss2027.com/download");
+  const [currentUrl, setCurrentUrl] = useState("https://pss2027.com/ios-guide");
   const stepsContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

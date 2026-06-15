@@ -16,7 +16,7 @@ export default function ComingSoonPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            className="text-[36px] md:text-[60px] leading-[1.1] font-semibold text-black tracking-[-0.03em] uppercase mb-6"
+            className="text-[36px] md:text-[60px] leading-[1.1] font-semibold text-black tracking-[-0.03em] uppercase mb-6 font-unbounded"
           >
             Coming <span className="text-[var(--blue-primary)]">Soon</span>
           </motion.h1>
@@ -26,7 +26,7 @@ export default function ComingSoonPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-black/70 text-base md:text-lg max-w-xl mb-12 font-normal leading-relaxed"
+            className="text-black/70 text-base md:text-lg max-w-xl mb-12 font-normal leading-relaxed font-sans"
           >
             We are currently designing and preparing this section for the Professional Speakers Summit 2027.
           </motion.p>

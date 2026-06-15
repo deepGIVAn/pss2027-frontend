@@ -1,6 +1,5 @@
-import DownloadPage from "@/src/pages/DownloadPage";
+import ComingSoonPage from "@/src/pages/ComingSoonPage";
 
 export default function page() {
-  return <DownloadPage />
+  return <ComingSoonPage />
 }
-
