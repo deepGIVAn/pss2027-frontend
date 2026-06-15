@@ -18,12 +18,6 @@ const pulses: PulseData[] = [
     text: "Open with why before what. People buy into the reason long before the detail.",
     atWork: "Begin every project kickoff, proposal or status update by stating the business reason first (“We’re doing this so that…”) before any tasks, scope or timelines.",
   },
-  {
-    id: 2,
-    name: "Chris Anderson (TED)",
-    text: "Give a talk one core idea, not five. Build that single idea in the listener’s mind.",
-    atWork: "Before any meeting or deck, write the single sentence you want people to repeat afterwards, then cut anything that doesn’t serve it.",
-  },
 ];
 
 const disclaimerText = "Disclaimer: PSAI Pulses are paraphrased principles inspired by each speaker, not verbatim quotes. Names credit the idea, not exact words.";
@@ -44,8 +38,8 @@ export default function Testimonial() {
           </h2>
         </div> 
 
-        {/* Cards Grid Container */}
-        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+        {/* Centered Single Card Container */}
+        <div className="w-full max-w-3xl mx-auto">
           {pulses.map((item) => (
             <div key={item.id} className="relative flex flex-col pt-6 px-4 pb-8 min-h-[360px]">
               
