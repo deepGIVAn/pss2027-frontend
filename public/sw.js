@@ -35,6 +35,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/videos/") ||
     request.destination === "document" ||
+    request.mode === "navigate" || // Workaround for Safari navigation request fetch bugs on iOS 11.3 - 12.x
     url.pathname.match(/\.(mp4|webm|mov|avif|webp|jpg|jpeg|png|gif|svg)$/) ||
     url.pathname.includes("webpack") ||
     url.pathname.includes("hot-update")

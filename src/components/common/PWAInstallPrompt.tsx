@@ -23,9 +23,9 @@ export default function PWAInstallPrompt() {
 
     if (isStandalone) return;
 
-    // 2. Check dismissal in sessionStorage
-    const isDismissed = sessionStorage.getItem("pwa-prompt-dismissed");
-    if (isDismissed === "true") return;
+    // 2. Check dismissal in sessionStorage (disabled to keep banner always coming in)
+    // const isDismissed = sessionStorage.getItem("pwa-prompt-dismissed");
+    // if (isDismissed === "true") return;
 
     // 3. Detect iOS
     const ua = navigator.userAgent.toLowerCase();
@@ -45,7 +45,7 @@ export default function PWAInstallPrompt() {
     // Track when the app is successfully installed to hide prompts
     const handleAppInstalled = () => {
       setIsVisible(false);
-      sessionStorage.setItem("pwa-prompt-dismissed", "true");
+      // sessionStorage.setItem("pwa-prompt-dismissed", "true");
     };
     window.addEventListener("appinstalled", handleAppInstalled);
 
@@ -83,7 +83,7 @@ export default function PWAInstallPrompt() {
 
   const handleDismiss = () => {
     setIsVisible(false);
-    sessionStorage.setItem("pwa-prompt-dismissed", "true");
+    // sessionStorage.setItem("pwa-prompt-dismissed", "true");
   };
 
   const handleInstallAndroid = async () => {
@@ -95,7 +95,7 @@ export default function PWAInstallPrompt() {
     if (outcome === "accepted") {
       console.log("User accepted the install prompt");
       setIsVisible(false);
-      sessionStorage.setItem("pwa-prompt-dismissed", "true");
+      // sessionStorage.setItem("pwa-prompt-dismissed", "true");
     }
     setDeferredPrompt(null);
   };
