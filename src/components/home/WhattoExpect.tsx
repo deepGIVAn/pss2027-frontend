@@ -41,18 +41,35 @@ function ImageCard({ src, alt, className = "" }: { src: string; alt: string; cla
 
 function VideoCard({ src, className = "" }: { src: string; className?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const isVimeo = src.includes("vimeo.com");
 
   useEffect(() => {
-    if (isVimeo) return;
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShouldLoad(true);
+        }
+      },
+      { threshold: 0, rootMargin: "200px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (isVimeo || !shouldLoad) return;
     const video = videoRef.current;
     if (!video) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShouldLoad(true);
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -66,10 +83,11 @@ function VideoCard({ src, className = "" }: { src: string; className?: string })
     return () => {
       observer.disconnect();
     };
-  }, [isVimeo]);
+  }, [isVimeo, shouldLoad]);
 
   return (
     <motion.div
+      ref={containerRef}
       whileHover="hover"
       className={`relative w-full h-full overflow-hidden cursor-pointer shadow-sm rounded-none ${className}`}
     >
@@ -81,14 +99,19 @@ function VideoCard({ src, className = "" }: { src: string; className?: string })
         className="relative w-full h-full"
       >
         {isVimeo ? (
-          <iframe
-            src={src}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full w-auto h-auto aspect-video pointer-events-none"
-            style={{ border: 0 }}
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            title="where-india-speaking-industry-converges"
-          />
+          shouldLoad ? (
+            <iframe
+              src={src}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 min-w-full min-h-full w-auto h-auto aspect-video pointer-events-none"
+              style={{ border: 0 }}
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="where-india-speaking-industry-converges"
+              loading="lazy"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-neutral-900" aria-hidden />
+          )
         ) : (
           <video
             ref={videoRef}

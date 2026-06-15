@@ -1,12 +1,10 @@
 "use client";
 
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { LenisContext } from "./LenisContext";
-import SweepNavLink from "./SweepNavLink";
 import { motion, AnimatePresence } from "framer-motion";
-
+import SweepNavLink from "./SweepNavLink";
+import Link from "next/link";
 import { Path } from "@/src/lib/path";
 
 const SCROLL_THRESHOLD_PX = 5;
@@ -32,15 +30,13 @@ export default function Header() {
   const scrolledRef = useRef(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
-  const lenis = useContext(LenisContext);
 
   useEffect(() => {
     let rafId: number | null = null;
 
     const updateScrolled = () => {
       rafId = null;
-      const y = lenis ? lenis.scroll : window.scrollY;
-      const next = y >= SCROLL_THRESHOLD_PX;
+      const next = window.scrollY >= SCROLL_THRESHOLD_PX;
       if (next !== scrolledRef.current) {
         scrolledRef.current = next;
         setScrolled(next);
@@ -54,21 +50,12 @@ export default function Header() {
     };
 
     updateScrolled();
-
-    if (lenis) {
-      const unsub = lenis.on("scroll", scheduleUpdate);
-      return () => {
-        unsub();
-        if (rafId !== null) cancelAnimationFrame(rafId);
-      };
-    }
-
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [lenis]);
+  }, []);
 
   return (
     <>
@@ -89,9 +76,9 @@ export default function Header() {
               <Image
                 src="/images/logo.png"
                 alt="PSS 2027"
-                width={1483}
-                height={813}
-                unoptimized={true}
+                width={160}
+                height={88}
+                sizes="(max-width: 768px) 120px, 160px"
                 priority
                 className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-all duration-300"
               />
@@ -118,7 +105,6 @@ export default function Header() {
                 )
               )}
 
-              {/* RESOURCES dropdown */}
               <div className="group relative py-2 shrink-0">
                 <button className="flex items-center gap-1 text-[11px] xl:text-[13px] font-medium tracking-wide text-black/80 transition-colors hover:text-black focus:outline-none cursor-pointer">
                   RESOURCES
@@ -132,7 +118,7 @@ export default function Header() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                
+
                 <div className="pointer-events-none absolute left-1/2 top-full z-50 w-48 -translate-x-1/2 translate-y-2 rounded-xl border border-black/8 bg-white p-1.5 opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
                   {dropdownItems.map((subItem) => (
                     <Link
@@ -229,7 +215,6 @@ export default function Header() {
                 </motion.div>
               ))}
 
-              {/* Mobile RESOURCES Accordion */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}

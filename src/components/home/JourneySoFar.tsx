@@ -91,7 +91,6 @@ export default function JourneySoFar() {
                       src={src}
                       alt="Holiday Inn venue"
                       fill
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, (max-width: 1440px) 75vw, 1200px"
                       className="object-cover"
                       priority={idx === 0}

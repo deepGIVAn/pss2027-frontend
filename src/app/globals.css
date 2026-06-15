@@ -1,5 +1,71 @@
 @import "tailwindcss";
 
+@keyframes hero-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes spin-border-slow {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-hero-marquee {
+  animation: hero-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-fade-in {
+  animation: hero-fade-in 0.7s ease-out both;
+}
+
+.animation-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-300 {
+  animation-delay: 0.3s;
+}
+
+.animate-spin-border-slow {
+  animation: spin-border-slow 10s linear infinite;
+}
+
+.animate-spin-border-medium {
+  animation: spin-border-slow 12s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-marquee,
+  .animate-hero-fade-in,
+  .animate-spin-border-slow,
+  .animate-spin-border-medium {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #000000;

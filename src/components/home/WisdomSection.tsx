@@ -65,7 +65,6 @@ function WisdomSection() {
       className="relative z-[8] w-full overflow-visible bg-black-primary pb-20 pt-10"
       aria-label="Official Video Preview"
     >
-      {/* Umbrella Curve Top */}
       <div className="absolute top-0 left-1/2 w-[155%] md:w-[135%] -translate-x-1/2 -translate-y-[98%] md:-translate-y-[99%] pointer-events-none overflow-hidden leading-[0]">
         <svg
           viewBox="0 0 1440 120"
@@ -76,11 +75,9 @@ function WisdomSection() {
         </svg>
       </div>
 
-      {/* Cinematic Golden Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.1)_0%,rgba(0,0,0,0)_70%)] blur-[100px] pointer-events-none z-0" />
 
       <div className="container relative z-10 mx-auto flex flex-col items-center px-4">
-        {/* Chairperson Heading */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -97,7 +94,6 @@ function WisdomSection() {
           </h2>
         </motion.div>
 
-        {/* Cinematic Video Player Container */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -105,18 +101,11 @@ function WisdomSection() {
           viewport={{ once: true }}
           className="w-full max-w-5xl mx-auto relative"
         >
-          {/* Outer glowing border */}
           <div className="absolute -inset-0.5 bg-gradient-to-r from-transparent via-[#E3C770]/20 to-transparent rounded-3xl blur-xl opacity-30 transition-opacity duration-500 pointer-events-none" />
 
-          <div
-            className="relative w-full bg-[#1A1A1C] p-3 md:p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none group/player overflow-hidden"
-          >
-            {/* Spinning Golden Border */}
+          <div className="relative w-full bg-[#1A1A1C] p-3 md:p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none group/player overflow-hidden">
             <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
-              {/* Faint static border behind to keep structure clear */}
               <div className="absolute inset-0 rounded-2xl border border-white/10" />
-
-              {/* Spinning gradient */}
               <motion.div
                 className="absolute top-1/2 left-1/2 w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_30%,#E4C973_50%,transparent_70%)]"
                 animate={spinActive ? { rotate: 360 } : { rotate: 0 }}
@@ -126,12 +115,9 @@ function WisdomSection() {
                     : { duration: 0 }
                 }
               />
-
-              {/* Inner card background mask to reveal only the border */}
               <div className="absolute inset-[1px] bg-[#1A1A1C] rounded-[15px]" />
             </div>
 
-            {/* Inner Rounded Video Frame (exactly 16:9 ratio, no aspect ratio distortion from parent padding) */}
             <div className="relative w-full aspect-video overflow-hidden bg-black border border-white/5 z-10 rounded-lg md:rounded-xl">
               {loadIframe && (
                 <iframe
@@ -152,22 +138,20 @@ function WisdomSection() {
                     transition={{ duration: 0.4 }}
                     className="absolute inset-0 z-20"
                   >
-                    {/* Poster Image */}
                     <Image
                       src="/images/wisdom-2.png"
                       alt="PSS 2027 Chair Invite Poster"
                       fill
+                      sizes="(max-width: 768px) 100vw, 896px"
                       className="object-cover select-none pointer-events-none"
                     />
 
-                    {/* Custom Circular Central Play Button Overlay */}
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-auto">
-                      {/* Click interceptor to play */}
-                      <div 
+                      <div
                         onClick={handlePlayClick}
-                        className="absolute inset-0 cursor-pointer" 
+                        className="absolute inset-0 cursor-pointer"
                       />
-                      
+
                       <motion.button
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -176,12 +160,11 @@ function WisdomSection() {
                         onClick={handlePlayClick}
                         className="relative z-30 w-[85%] max-w-[340px] md:w-auto px-4 py-3 md:px-8 md:py-4 rounded-full flex items-center justify-center gap-3 bg-black/75 border border-white/15 backdrop-blur-md text-white hover:bg-black hover:scale-105 transition-all duration-300 shadow-[0_15px_40px_rgba(0,0,0,0.9)] cursor-pointer group/playbtn"
                       >
-                        {/* Play icon */}
                         <svg className="w-4 h-4 fill-current text-white transition-transform group-hover/playbtn:scale-110 flex-shrink-0" viewBox="0 0 24 24">
                           <path d="M8 5v14l11-7z" />
                         </svg>
                         <span className="text-sm md:text-base font-semibold tracking-wide select-none whitespace-nowrap xs:whitespace-normal">
-                          Discover What’s Coming in 2027
+                          Discover What&apos;s Coming in 2027
                         </span>
                       </motion.button>
                     </div>

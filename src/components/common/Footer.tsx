@@ -33,10 +33,10 @@ export default function Footer() {
                 <Image
                   src="/images/white-logo.png"
                   alt="PSS 2027"
-                  width={1410}
-                  height={710}
+                  width={280}
+                  height={140}
+                  sizes="160px"
                   className="h-14 w-auto object-contain"
-                  unoptimized={true}
                 />
               </div>
               <p className="mt-5 text-xs leading-6 tracking-wide text-white/70">

@@ -36,6 +36,7 @@ const CurvedCarousel = ({
     if (!containerRef.current) return;
 
     const container = containerRef.current;
+    let cancelled = false;
     let width = container.clientWidth;
     let height = container.clientHeight;
     const isMobileViewport = width < 768;
@@ -52,7 +53,7 @@ const CurvedCarousel = ({
       powerPreference: "high-performance"
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileViewport ? 1.5 : 2));
     container.appendChild(renderer.domElement);
 
     // Card Dimensions (Matching the portrait style in your 2nd image)
@@ -128,35 +129,66 @@ const CurvedCarousel = ({
     let planeSpace = (planeWidth * currentScale) - 0.01;
     let totalWidth = slideAmount * planeSpace;
 
-    IMAGES.forEach((img, i) => {
+    const INITIAL_TEXTURE_COUNT = isMobileViewport ? 3 : 4;
+
+    const createPlane = (texture: THREE.Texture, i: number) => {
+      const material = new THREE.ShaderMaterial({
+        uniforms: {
+          uTex: { value: texture },
+          uCurve: { value: currentCurve },
+          uCornerRadius: { value: cornerRadius },
+        },
+        vertexShader,
+        fragmentShader,
+        transparent: true,
+        side: THREE.DoubleSide,
+      });
+
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.scale.set(currentScale, currentScale, 1);
+      mesh.position.x = (i - slideAmount / 2) * planeSpace;
+      mesh.position.z = i * 0.001;
+      scene.add(mesh);
+      planes.push(mesh);
+    };
+
+    let loadedCount = 0;
+    const markLoaded = () => {
+      loadedCount += 1;
+      if (loadedCount >= INITIAL_TEXTURE_COUNT) {
+        setIsLoaded(true);
+      }
+    };
+
+    const loadTexture = (img: string, i: number) => {
       loader.load(img, (texture) => {
+        if (cancelled) {
+          texture.dispose();
+          return;
+        }
         texture.minFilter = THREE.LinearFilter;
         texture.magFilter = THREE.LinearFilter;
         texture.generateMipmaps = false;
-
-        const material = new THREE.ShaderMaterial({
-          uniforms: {
-            uTex: { value: texture },
-            uCurve: { value: currentCurve },
-            uCornerRadius: { value: cornerRadius }
-          },
-          vertexShader,
-          fragmentShader,
-          transparent: true,
-          side: THREE.DoubleSide
-        });
-
-        const mesh = new THREE.Mesh(geometry, material);
-        mesh.scale.set(currentScale, currentScale, 1);
-        mesh.position.x = (i - slideAmount / 2) * planeSpace;
-        // Tiny Z-offset to prevent z-fighting when cards overlap
-        mesh.position.z = i * 0.001;
-        scene.add(mesh);
-        planes.push(mesh);
-
-        if (planes.length === slideAmount) setIsLoaded(true);
+        createPlane(texture, i);
+        markLoaded();
       });
+    };
+
+    IMAGES.slice(0, INITIAL_TEXTURE_COUNT).forEach((img, i) => {
+      loadTexture(img, i);
     });
+
+    const loadRemaining = () => {
+      IMAGES.slice(INITIAL_TEXTURE_COUNT).forEach((img, i) => {
+        loadTexture(img, i + INITIAL_TEXTURE_COUNT);
+      });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(loadRemaining, { timeout: 2500 });
+    } else {
+      window.setTimeout(loadRemaining, 1200);
+    }
 
     let scrollX = 0;
     let velocity = 0;
@@ -289,6 +321,7 @@ const CurvedCarousel = ({
     window.addEventListener("resize", handleResize);
 
     return () => {
+      cancelled = true;
       if (requestRef !== null) {
         cancelAnimationFrame(requestRef);
       }
@@ -299,10 +332,9 @@ const CurvedCarousel = ({
       container.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
 
-
       renderer.dispose();
       geometry.dispose();
-      planes.forEach(p => {
+      planes.forEach((p) => {
         const mat = p.material as THREE.ShaderMaterial;
         mat.dispose();
         mat.uniforms.uTex.value.dispose();

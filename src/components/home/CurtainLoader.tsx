@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { LenisContext } from "../common/LenisContext";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_CURTAIN = [0.65, 0, 0.35, 1] as const;
@@ -33,7 +32,6 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
   const [isExiting, setIsExiting] = useState(false);
   const [contentRevealed, setContentRevealed] = useState(false);
   const logoDoneRef = useRef(false);
-  const lenis = useContext(LenisContext);
 
   useLayoutEffect(() => {
     if (!shouldPlayCurtain()) {
@@ -47,12 +45,10 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
   useEffect(() => {
     if (isVisible) {
       lockScroll();
-      lenis?.stop();
       return;
     }
     unlockScroll();
-    lenis?.start();
-  }, [isVisible, lenis]);
+  }, [isVisible]);
 
   const handleLogoComplete = () => {
     if (logoDoneRef.current) return;
@@ -96,10 +92,10 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
             <Image
               src="/images/logo.png"
               alt="PSS 2027 Logo"
-              width={1483}
-              height={813}
+              width={288}
+              height={158}
               priority
-              unoptimized
+              sizes="(max-width: 768px) 192px, 288px"
               className="h-auto w-48 sm:w-60 md:w-72 object-contain"
             />
           </motion.div>

@@ -1,11 +1,9 @@
 "use client";
 
 import React from "react";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Button from "../common/Button";
-
-const CurvedCarousel = dynamic(() => import("./CurvedCarousel"), { ssr: false });
+import HeroCarouselGate from "./HeroCarouselGate";
 
 const HeroSection = () => {
   return (
@@ -13,22 +11,7 @@ const HeroSection = () => {
       id="hero"
       className="relative z-[5] flex min-h-0 w-full flex-col items-center bg-white mt-10 md:mt-none pt-32"
     >
-      <div className="max-w-5xl w-full flex flex-col items-center text-center z-10 px-4">
-        {/* Date & Location
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="flex items-center gap-4 subtitle-1 mb-6"
-        >
-          <span>9 - 10 JANUARY 2027</span>
-          <span className="text-[10px] opacity-40">•</span>
-          <span>NEW DELHI</span>
-        </motion.div> */}
-
-        {/* Date Subheading */}
-
-        {/* Main Heading */}
+      <div className="relative z-20 max-w-5xl w-full flex flex-col items-center text-center px-4 bg-white">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,7 +31,6 @@ const HeroSection = () => {
           9th & 10th January 2027
         </motion.p>
 
-        {/* Tagline Subheading */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,7 +40,6 @@ const HeroSection = () => {
           Where Speakers Get Seen and Corporates Find Voices That Deliver
         </motion.p>
 
-        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -72,19 +53,11 @@ const HeroSection = () => {
           >
             Secure Your Seat at PSS 2027
           </Button>
-          {/* <Button
-            size="lg"
-            variant="primary"
-            className="uppercase text-[13px] bg-[#1F2937] text-white hover:bg-black transition-all"
-          >
-            Bring Your Team as Corporate Delegates
-          </Button> */}
         </motion.div>
       </div>
 
-      {/* Curved carousel: dark backing so WebGL transparency matches Wisdom section */}
-      <div className="relative z-[6] mt-[-40px] md:mt-[-100px] mb-[-15px] md:mb-0 w-full 2xl:mt-[-65px]">
-        <CurvedCarousel />
+      <div className="relative z-[6] mt-8 md:mt-[-100px] mb-[-15px] md:mb-0 w-full 2xl:mt-[-65px]">
+        <HeroCarouselGate />
       </div>
     </section>
   );

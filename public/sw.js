@@ -1,9 +1,9 @@
-const CACHE_NAME = "pss-2027-cache-v4";
-const ASSETS_TO_CACHE = ["/favicon.ico"];
+const CACHE_NAME = "pss-2027-cache-v6";
+const STATIC_ASSETS = ["/favicon.ico"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
   );
   self.skipWaiting();
 });
@@ -30,16 +30,32 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept Next.js dev/prod chunks — avoids stale module errors.
   if (
     url.pathname.startsWith("/_next/") ||
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/videos/") ||
     request.destination === "document" ||
-    request.mode === "navigate" || // Workaround for Safari navigation request fetch bugs on iOS 11.3 - 12.x
-    url.pathname.match(/\.(mp4|webm|mov|avif|webp|jpg|jpeg|png|gif|svg)$/) ||
+    request.mode === "navigate" ||
     url.pathname.includes("webpack") ||
     url.pathname.includes("hot-update")
   ) {
+    return;
+  }
+
+  if (url.pathname.startsWith("/images/")) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+
+        const response = await fetch(request);
+        if (response.ok) {
+          cache.put(request, response.clone());
+        }
+        return response;
+      })
+    );
     return;
   }
 

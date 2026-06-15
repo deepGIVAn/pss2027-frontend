@@ -31,9 +31,10 @@ export default function FloatingActionBar({
               <Image
                 src="/images/tickets.webp"
                 alt="Tickets"
-                unoptimized
-                width={100}
-                height={100}
+                width={64}
+                height={64}
+                sizes="64px"
+                loading="lazy"
                 className="object-cover transition-transform duration-300 group-hover:scale-105 h-8 w-auto"
               />
               <div className="flex flex-col text-left justify-center min-w-0">
@@ -51,9 +52,10 @@ export default function FloatingActionBar({
               <Image
                 src="/images/delegates.webp"
                 alt="Delegates"
-                unoptimized
-                width={100}
-                height={100}
+                width={64}
+                height={64}
+                sizes="64px"
+                loading="lazy"
                 className="object-cover transition-transform duration-300 group-hover:scale-105 h-8 w-auto"
               />
               <div className="flex flex-col text-left justify-center min-w-0">

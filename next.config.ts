@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
       "framer-motion",
       "@tabler/icons-react",
       "swiper",
-      "gsap",
       "three",
       "@vimeo/player",
     ],
@@ -28,6 +27,19 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
   },
   output: "standalone",
 };

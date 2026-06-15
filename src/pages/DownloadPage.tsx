@@ -288,7 +288,6 @@ export default function DownloadPage() {
                                 width={40}
                                 height={22}
                                 className="w-full h-auto object-contain"
-                                unoptimized
                               />
                               {/* Glow Success Badge */}
                               <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5">
@@ -329,7 +328,6 @@ export default function DownloadPage() {
                           className="object-cover object-top"
                           sizes="290px"
                           priority
-                          unoptimized
                         />
                       </div>
                     )}
@@ -416,7 +414,6 @@ export default function DownloadPage() {
                                     width={32}
                                     height={18}
                                     className="w-full h-auto object-contain"
-                                    unoptimized
                                   />
                                   <span className="absolute -top-1 -right-1 flex h-4 w-4">
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -454,7 +451,6 @@ export default function DownloadPage() {
                               className="object-cover object-top"
                               sizes="240px"
                               priority
-                              unoptimized
                             />
                           </div>
                         )}

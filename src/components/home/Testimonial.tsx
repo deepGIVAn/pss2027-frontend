@@ -77,8 +77,9 @@ export default function Testimonial() {
                     src="/images/logo2.png"
                     alt=""
                     fill
+                    sizes="120px"
+                    loading="lazy"
                     className="object-contain"
-                    unoptimized
                     useSkeleton={false}
                   />
                 </div>

@@ -65,7 +65,6 @@ function Message() {
       className="relative z-[9] w-full overflow-visible bg-black-primary pb-24 pt-10"
       aria-label="Summit Video Message"
     >
-      {/* Umbrella Curve Top referencing WisdomSection */}
       <div className="absolute top-0 left-1/2 w-[140%] -translate-x-1/2 -translate-y-[70%] md:-translate-y-[99%] pointer-events-none overflow-hidden leading-[0] z-0">
         <svg
           viewBox="0 0 1440 120"
@@ -76,13 +75,10 @@ function Message() {
         </svg>
       </div>
 
-      {/* Cinematic Golden Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[85%] bg-[radial-gradient(circle,rgba(227,199,112,0.06)_0%,rgba(0,0,0,0)_70%)] blur-[120px] pointer-events-none z-0" />
 
       <div className="container relative z-10 mx-auto px-6 max-w-5xl">
         <div className="flex flex-col items-center gap-12 md:gap-16">
-          
-          {/* Top Portion: Overlapping Centered Video Player (sit half in black, half in white) */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -90,20 +86,15 @@ function Message() {
             viewport={{ once: true }}
             className="w-full relative z-20 -mt-[28.125%]"
           >
-            {/* Heading in the white part above the video */}
             <div className="absolute bottom-full left-0 right-0 text-center mb-8 md:mb-14 pointer-events-none">
               <h2 className="heading-1 uppercase text-[#0A0B11]">
                 MESSAGE FROM PRESIDENT PSAI
               </h2>
             </div>
 
-            {/* Outer Glowing Golden Aura */}
             <div className="absolute -inset-1 bg-gradient-to-r from-transparent via-[#E3C770]/15 to-transparent rounded-3xl blur-2xl opacity-40 pointer-events-none" />
 
-            <div
-              className="relative w-full bg-[#12131A] p-2 md:p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] select-none group/player overflow-hidden border border-white/5"
-            >
-              {/* Spinning Golden Border Animation */}
+            <div className="relative w-full bg-[#12131A] p-2 md:p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] select-none group/player overflow-hidden border border-white/5">
               <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
                 <div className="absolute inset-0 rounded-2xl border border-white/5" />
                 <motion.div
@@ -118,7 +109,6 @@ function Message() {
                 <div className="absolute inset-[1px] bg-[#12131A] rounded-[15px]" />
               </div>
 
-              {/* Inner Video Container (exactly 16:9 ratio, no aspect ratio distortion from parent padding) */}
               <div className="relative w-full aspect-video overflow-hidden bg-black rounded-lg border border-white/5 z-10">
                 {loadIframe && (
                   <iframe
@@ -139,7 +129,6 @@ function Message() {
                       transition={{ duration: 0.4 }}
                       className="absolute inset-0 z-20"
                     >
-                      {/* Poster Image */}
                       <Image
                         src="/images/president.avif"
                         alt="Thumbnail"
@@ -147,14 +136,12 @@ function Message() {
                         className="object-cover select-none pointer-events-none"
                       />
 
-                      {/* Custom Circular Central Play Button Overlay */}
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-auto">
-                        {/* Click interceptor to play */}
-                        <div 
+                        <div
                           onClick={handlePlayClick}
-                          className="absolute inset-0 cursor-pointer" 
+                          className="absolute inset-0 cursor-pointer"
                         />
-                        
+
                         <motion.button
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}

@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useContext, useEffect, useLayoutEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import Image, { ImageProps } from "next/image";
 import { cn } from "@/src/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { LenisContext } from "./LenisContext";
 
 interface ImageWithLoaderProps extends Omit<ImageProps, "onLoad" | "onError"> {
   containerClassName?: string;
@@ -28,8 +27,12 @@ export default function ImageWithLoader({
   ...props
 }: ImageWithLoaderProps) {
   const [isLoaded, setIsLoaded] = useState(false);
-  const lenis = useContext(LenisContext);
+  const [mounted, setMounted] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setIsLoaded(false);
@@ -51,12 +54,9 @@ export default function ImageWithLoader({
   const handleLoad = useCallback(
     (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
       setIsLoaded(true);
-      if (lenis) {
-        lenis.resize();
-      }
       onLoad?.(e as Parameters<NonNullable<ImageProps["onLoad"]>>[0]);
     },
-    [lenis, onLoad]
+    [onLoad]
   );
 
   const handleError = useCallback(
@@ -66,6 +66,7 @@ export default function ImageWithLoader({
     },
     [onError]
   );
+
   const defaultSkeletonBg = variant === "dark" ? "bg-[#181D20]" : "bg-neutral-100";
 
   return (
@@ -76,9 +77,8 @@ export default function ImageWithLoader({
         containerClassName
       )}
     >
-      {/* Premium Pulsing Shimmer Placeholder */}
       <AnimatePresence>
-        {!isLoaded && useSkeleton && (
+        {mounted && !isLoaded && useSkeleton && (
           <motion.div
             key="skeleton"
             initial={{ opacity: 0.6 }}
@@ -98,7 +98,6 @@ export default function ImageWithLoader({
         )}
       </AnimatePresence>
 
-      {/* Actual Image */}
       <Image
         ref={imageRef}
         src={src}

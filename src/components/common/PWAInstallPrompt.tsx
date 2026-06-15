@@ -53,9 +53,12 @@ export default function PWAInstallPrompt() {
     let timer: NodeJS.Timeout;
     
     const triggerVisible = () => {
-      timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 4000);
+      const schedule = () => setIsVisible(true);
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(schedule, { timeout: 8000 });
+      } else {
+        timer = setTimeout(schedule, 6000);
+      }
     };
 
     const handleScroll = () => {
