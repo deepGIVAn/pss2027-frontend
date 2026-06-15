@@ -64,9 +64,7 @@ export default function RootLayout({
           alignItems: "center",
           justifyContent: "center",
           zIndex: 99999,
-          transition: "opacity 0.4s ease, visibility 0.4s ease",
-          opacity: 1,
-          visibility: "visible",
+          animation: "global-fadeout 0.4s ease 2.5s forwards",
         }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
             {/* Spinning loader */}
@@ -95,22 +93,23 @@ export default function RootLayout({
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
           }
-        `}} />
-        <script dangerouslySetInnerHTML={{ __html: `
-          (function() {
-            setTimeout(function() {
-              var loader = document.getElementById('global-loader');
-              if (loader) {
-                loader.style.opacity = '0';
-                loader.style.visibility = 'hidden';
-                setTimeout(function() {
-                  if (loader.parentNode) {
-                    loader.parentNode.removeChild(loader);
-                  }
-                }, 400);
-              }
-            }, 2500);
-          })();
+          @keyframes global-fadeout {
+            0% {
+              opacity: 1;
+              visibility: visible;
+              pointer-events: auto;
+            }
+            99% {
+              opacity: 0;
+              visibility: visible;
+              pointer-events: auto;
+            }
+            100% {
+              opacity: 0;
+              visibility: hidden;
+              pointer-events: none;
+            }
+          }
         `}} />
 
         {children}
