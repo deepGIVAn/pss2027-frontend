@@ -1,78 +1,36 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React from "react";
 import ImageWithLoader from "../common/ImageWithLoader";
-import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperType } from "swiper";
-import { Autoplay } from "swiper/modules";
 import { motion } from "framer-motion";
-import { useSwiperAutoplayInView } from "@/src/lib/useSwiperAutoplayInView";
 
-// Import Swiper styles
-import "swiper/css";
-
-interface TestimonialData {
+interface PulseData {
   id: number;
-  quote: string;
   name: string;
-  role: string;
-  company: string;
-  image: string;
+  text: string;
+  atWork: string;
 }
 
-const testimonials: TestimonialData[] = [
+const pulses: PulseData[] = [
   {
     id: 1,
-    quote: "",
-    name: "",
-    role: "",
-    company: "",
-    image: "/images/dummy-1.jpg",
+    name: "Simon Sinek",
+    text: "Open with why before what. People buy into the reason long before the detail.",
+    atWork: "Begin every project kickoff, proposal or status update by stating the business reason first (“We’re doing this so that…”) before any tasks, scope or timelines.",
   },
   {
     id: 2,
-    quote: "",
-    name: "",
-    role: "",
-    company: "",
-    image: "/images/dummy-2.jpg",
-  },
-  {
-    id: 3,
-    quote: "",
-    name: "",
-    role: "",
-    company: "",
-    image: "/images/dummy-1.jpg",
-  },
-  {
-    id: 4,
-    quote: "",
-    name: "",
-    role: "",
-    company: "",
-    image: "/images/dummy-2.jpg",
-  },
-  {
-    id: 5,
-    quote: "",
-    name: "",
-    role: "",
-    company: "",
-    image: "/images/dummy-1.jpg",
+    name: "Chris Anderson (TED)",
+    text: "Give a talk one core idea, not five. Build that single idea in the listener’s mind.",
+    atWork: "Before any meeting or deck, write the single sentence you want people to repeat afterwards, then cut anything that doesn’t serve it.",
   },
 ];
 
+const disclaimerText = "Disclaimer: PSAI Pulses are paraphrased principles inspired by each speaker, not verbatim quotes. Names credit the idea, not exact words.";
+
 export default function Testimonial() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [swiper, setSwiper] = useState<SwiperType | null>(null);
-  const [active, setActive] = useState(0);
-
-  useSwiperAutoplayInView(sectionRef, swiper);
-
   return (
     <section
-      ref={sectionRef}
       className="relative w-full pb-28 bg-black-primary overflow-hidden -mt-px"
     >
       {/* Cinematic Golden Ambient Glow */}
@@ -86,150 +44,87 @@ export default function Testimonial() {
           </h2>
         </div> 
 
-        {/* Carousel Container */}
-        <div className="relative w-full max-w-5xl mx-auto px-4">
-          <Swiper
-            modules={[Autoplay]}
-            slidesPerView={1}
-            spaceBetween={8}
-            loop={true}
-            centeredSlides={true}
-            autoplay={{
-              delay: 5000,
-              disableOnInteraction: false,
-            }}
-            breakpoints={{
-              768: {
-                slidesPerView: 1.2,
-                spaceBetween: 6,
-              },
-              1024: {
-                slidesPerView: 1.2,
-                spaceBetween: 8,
-              },
-            }}
-            onSwiper={(s) => {
-              setSwiper(s);
-              setActive(s.realIndex ?? 0);
-            }}
-            onSlideChange={(s) => setActive(s.realIndex ?? 0)}
-            className="!overflow-visible testimonial-swiper"
-          >
-            {testimonials.map((item, idx) => {
-              const isSlideActive = idx === active;
-              return (
-                <SwiperSlide key={item.id} className="transition-opacity duration-100 py-6 px-4 md:px-6 relative flex flex-col">
-                  
-                  {/* Exact Golden Dot Grid Pattern Placement behind the white card */}
-                  <div
-                    className="absolute pointer-events-none text-[#EBD07F]/35 rounded-2xl"
-                    style={{
-                      zIndex: 0,
-                      top: "2.5rem",
-                      left: "2.5rem",
-                      right: "0.25rem",
-                      bottom: "0.25rem",
-                      backgroundImage: "radial-gradient(currentColor 1.5px, transparent 1.5px)",
-                      backgroundSize: "10px 10px",
-                      backgroundPosition: "bottom right",
-                    }}
+        {/* Cards Grid Container */}
+        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+          {pulses.map((item) => (
+            <div key={item.id} className="relative flex flex-col pt-6 px-4 pb-8 min-h-[360px]">
+              
+              {/* Exact Golden Dot Grid Pattern Placement behind the white card */}
+              <div
+                className="absolute pointer-events-none text-[#EBD07F]/30 rounded-2xl"
+                style={{
+                  zIndex: 0,
+                  top: "2.5rem",
+                  left: "2.5rem",
+                  right: "0.25rem",
+                  bottom: "0.25rem",
+                  backgroundImage: "radial-gradient(currentColor 1.5px, transparent 1.5px)",
+                  backgroundSize: "10px 10px",
+                  backgroundPosition: "bottom right",
+                }}
+              />
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.5, delay: item.id * 0.1 }}
+                className="relative overflow-hidden bg-white border border-gray-200 hover:border-[#CEAC44]/35 rounded-2xl p-6 md:p-8 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(206,172,68,0.06)] transition-all duration-300 min-h-[380px] group z-10 flex-1"
+              >
+                {/* Brand watermark background pattern */}
+                <div className="absolute right-0 md:-right-10 bottom-4 w-[120px] h-[120px] md:w-[240px] md:h-[100px] opacity-[0.15] group-hover:opacity-[0.25] transition-opacity duration-300 pointer-events-none select-none z-0">
+                  <ImageWithLoader
+                    src="/images/logo2.png"
+                    alt=""
+                    fill
+                    className="object-contain"
+                    unoptimized
+                    useSkeleton={false}
                   />
+                </div>
 
-                  <motion.div
-                    initial={{ opacity: 0.8, scale: 0.98 }}
-                    animate={{
-                      opacity: isSlideActive ? 1 : 1,
-                      scale: isSlideActive ? 1 : 1,
-                    }}
-                    transition={{ duration: 0.1 }}
-                    className="relative overflow-hidden bg-white border border-gray-300 rounded-xl p-2 md:p-4 flex flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8 shadow-[0_15px_40px_rgba(0,0,0,0.03)] min-h-[220px] group z-10 flex-1"
-                  >
-                    {/* Brand watermark background pattern */}
-                    <div className="absolute right-0 md:-right-10 bottom-4 w-[120px] h-[120px] md:w-[240px] md:h-[100px] opacity-[0.1] group-hover:opacity-[0.5] transition-opacity duration-100 pointer-events-none select-none z-0">
-                      <ImageWithLoader
-                        src="/images/logo2.png"
-                        alt=""
-                        fill
-                        className="object-contain"
-                        unoptimized
-                        useSkeleton={false}
-                      />
+                <div className="absolute w-16 h-16 bg-[#CEAC44] top-0 right-0 translate-x-1/2 -translate-y-1/2 rotate-[45deg]">
+                </div>
+
+                {/* Content */}
+                <div className="flex flex-col flex-1 z-10">
+                  {/* Speaker Author Name (Top Center) */}
+                  <div className="text-center w-full mb-6">
+                    <cite className="not-italic text-sm md:text-base font-bold text-[#CEAC44] uppercase tracking-widest font-unbounded">
+                      {item.name}
+                    </cite>
+                  </div>
+                  
+                  {/* On Stage Section */}
+                  <div className="flex flex-col mb-5">
+                    <div className="text-xs md:text-sm font-bold text-black uppercase tracking-wider font-unbounded mb-2 border-b-2 border-black pb-0.5 w-fit">
+                      On Stage
                     </div>
-
-                    <div className="absolute w-16 h-16 bg-[#CEAC44] top-0 right-0 translate-x-1/2 -translate-y-1/2 rotate-[45deg]">
+                    <blockquote className="text-sm md:text-base font-medium leading-relaxed text-black/95 tracking-tight font-sans">
+                      {item.text}
+                    </blockquote>
+                  </div>
+                  
+                  {/* At Work Section */}
+                  <div className="flex flex-col mb-6">
+                    <div className="text-xs md:text-sm font-bold text-black uppercase tracking-wider font-unbounded mb-2 border-b-2 border-black pb-0.5 w-fit">
+                      At Work
                     </div>
+                    <p className="text-xs md:text-sm text-black/75 leading-relaxed font-medium font-sans">
+                      {item.atWork}
+                    </p>
+                  </div>
 
-                    {/* Left: Speaker Image */}
-                    <div className="relative w-24 h-24 md:w-50 md:h-50 rounded-2xl bg-[#0A0B11] shrink-0 overflow-hidden shadow-sm z-10">
-                      <ImageWithLoader
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 96px, 128px"
-                      />
-                    </div>
-
-                    {/* Middle: Brand accent line */}
-                    {/* On mobile, it's a horizontal line. On desktop, it's a vertical line. */}
-                    <div className="w-12 h-[3px] md:w-[3px] md:h-auto brand-accent-line rounded-full shrink-0 z-10 self-center md:self-stretch" />
-
-                    {/* Right: Content */}
-                    <div className="flex flex-col justify-center flex-1 text-center md:text-left z-10 max-w-xl">
-                      <blockquote className="text-lg md:text-[22px] font-medium leading-relaxed text-black/90 tracking-tight">
-                        {/* “{item.quote}” */}
-                      </blockquote>
-                      
-                      <div className="mt-5">
-                        <cite className="not-italic text-sm font-semibold text-black/90 block">
-                          {item.name}
-                        </cite>
-                        <span className="text-xs text-[#757575] mt-0.5 block">
-                          {item.role}
-                        </span>
-                      </div>
-                    </div>
-                  </motion.div>
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
-
-          {/* Dots Pagination */}
-          <div className="flex justify-center items-center gap-2.5 mt-10">
-            {testimonials.map((_, idx) => {
-              const isActive = idx === active;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`Go to testimonial slide ${idx + 1}`}
-                  aria-current={isActive}
-                  onClick={() => swiper?.slideToLoop(idx)}
-                  className={`h-2 rounded-full transition-all duration-100 ${
-                    isActive ? "w-6 bg-[#CEAC44]" : "w-2 bg-gray-300 hover:bg-gray-400"
-                  }`}
-                />
-              );
-            })}
-          </div>
+                  {/* Disclaimer block */}
+                  <p className="text-[9px] text-black/40 italic leading-normal font-sans mt-auto pt-4 border-t border-black/5">
+                    {disclaimerText}
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          ))}
         </div>
       </div>
-
-      <style jsx global>{`
-        .testimonial-swiper.swiper {
-          overflow: visible !important;
-        }
-        .testimonial-swiper .swiper-wrapper {
-          display: flex !important;
-          align-items: stretch !important;
-        }
-        .testimonial-swiper .swiper-slide {
-          height: auto !important;
-          display: flex !important;
-          flex-direction: column !important;
-        }
-      `}</style>
     </section>
   );
 }
