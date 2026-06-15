@@ -20,6 +20,15 @@
   }
 }
 
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes spin-border-slow {
   to {
     transform: translate(-50%, -50%) rotate(360deg);
@@ -35,6 +44,11 @@
   animation: hero-fade-in 0.7s ease-out both;
 }
 
+.animate-hero-rise {
+  opacity: 1;
+  animation: hero-rise 0.8s ease-out both;
+}
+
 .animation-delay-100 {
   animation-delay: 0.1s;
 }
@@ -45,6 +59,10 @@
 
 .animation-delay-300 {
   animation-delay: 0.3s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
 }
 
 .animate-spin-border-slow {
@@ -58,6 +76,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-marquee,
   .animate-hero-fade-in,
+  .animate-hero-rise,
   .animate-spin-border-slow,
   .animate-spin-border-medium {
     animation: none;

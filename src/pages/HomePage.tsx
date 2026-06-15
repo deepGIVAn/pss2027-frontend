@@ -1,8 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import HomeLayout from "../components/home/HomeLayout";
-import HeroSection from "../components/home/HeroSection";
 
 const WisdomSection = dynamic(() => import("../components/home/WisdomSection"));
 
@@ -23,8 +21,7 @@ const GetInTouch = dynamic(() => import("../components/home/GetInTouch"));
 
 export default function HomePage() {
   return (
-    <HomeLayout>
-      <HeroSection />
+    <>
       <WisdomSection />
       <ExpectWhat />
       <TwoDaysTransformation />
@@ -36,6 +33,6 @@ export default function HomePage() {
       <JourneySoFar />
       <Tickets />
       <GetInTouch />
-    </HomeLayout>
+    </>
   );
 }

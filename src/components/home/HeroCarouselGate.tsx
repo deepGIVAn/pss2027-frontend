@@ -28,14 +28,18 @@ export default function HeroCarouselGate() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const idleTimeout = isMobile ? 2800 : 1600;
+    const fallbackDelay = isMobile ? 1200 : 300;
+
     const activate = () => setReady(true);
 
     if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(activate, { timeout: 1600 });
+      const id = window.requestIdleCallback(activate, { timeout: idleTimeout });
       return () => window.cancelIdleCallback(id);
     }
 
-    const timer = window.setTimeout(activate, 300);
+    const timer = window.setTimeout(activate, fallbackDelay);
     return () => window.clearTimeout(timer);
   }, []);
 

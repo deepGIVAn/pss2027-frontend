@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import * as THREE from "three";
+import { carouselTextureUrl } from "@/src/lib/carouselImageUrl";
 
 const IMAGES = [
   "/images/carousel/1.webp",
@@ -129,7 +130,7 @@ const CurvedCarousel = ({
     let planeSpace = (planeWidth * currentScale) - 0.01;
     let totalWidth = slideAmount * planeSpace;
 
-    const INITIAL_TEXTURE_COUNT = isMobileViewport ? 3 : 4;
+    const INITIAL_TEXTURE_COUNT = isMobileViewport ? 2 : 4;
 
     const createPlane = (texture: THREE.Texture, i: number) => {
       const material = new THREE.ShaderMaterial({
@@ -161,7 +162,8 @@ const CurvedCarousel = ({
     };
 
     const loadTexture = (img: string, i: number) => {
-      loader.load(img, (texture) => {
+      const src = carouselTextureUrl(img, isMobileViewport);
+      loader.load(src, (texture) => {
         if (cancelled) {
           texture.dispose();
           return;

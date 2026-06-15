@@ -31,9 +31,12 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const [contentRevealed, setContentRevealed] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const logoDoneRef = useRef(false);
 
   useLayoutEffect(() => {
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+
     if (!shouldPlayCurtain()) {
       setContentRevealed(true);
       return;
@@ -63,7 +66,11 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
     setIsExiting(false);
   };
 
-  const hideContent = isVisible && !contentRevealed;
+  const hideContent = isVisible && !contentRevealed && !isMobile;
+
+  const logoDuration = isMobile ? 0.35 : 0.75;
+  const exitDuration = isMobile ? 0.5 : 0.95;
+  const exitDelay = isMobile ? 0.15 : 0.68;
 
   return (
     <div className="relative">
@@ -74,8 +81,8 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
           initial={{ y: "0%" }}
           animate={{ y: isExiting ? "-100%" : "0%" }}
           transition={{
-            duration: isExiting ? 0.95 : 0,
-            delay: isExiting ? 0.68 : 0,
+            duration: isExiting ? exitDuration : 0,
+            delay: isExiting ? exitDelay : 0,
             ease: EASE_CURTAIN,
           }}
           onAnimationComplete={() => {
@@ -86,7 +93,7 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
             className="relative flex flex-col items-center justify-center px-6"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, ease: EASE_OUT }}
+            transition={{ duration: logoDuration, ease: EASE_OUT }}
             onAnimationComplete={handleLogoComplete}
           >
             <Image
