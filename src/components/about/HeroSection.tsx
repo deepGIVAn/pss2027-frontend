@@ -17,7 +17,7 @@ const HeroSection = () => {
           playsInline
           className="absolute inset-0 w-full h-full object-cover select-none"
         >
-          <source src="/videos/where-india-speaking-industry-converges.mp4" type="video/mp4" />
+          <source src="/videos/where-india-speaking-industry-converges.webm" type="video/webm" />
           Your browser does not support the video tag.
         </video>
       </div>

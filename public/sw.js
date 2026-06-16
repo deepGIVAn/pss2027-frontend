@@ -1,4 +1,4 @@
-const CACHE_NAME = "pss-2027-cache-v6";
+const CACHE_NAME = "pss-2027-cache-v7";
 const STATIC_ASSETS = ["/favicon.ico"];
 
 self.addEventListener("install", (event) => {
