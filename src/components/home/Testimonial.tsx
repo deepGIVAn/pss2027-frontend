@@ -13,10 +13,10 @@ interface PulseData {
 
 const pulses: PulseData[] = [
   {
-    id: 1,
-    name: "Simon Sinek",
-    text: "Open with why before what. People buy into the reason long before the detail.",
-    atWork: "Begin every project kickoff, proposal or status update by stating the business reason first (“We’re doing this so that…”) before any tasks, scope or timelines.",
+    id: 3,
+    name: "Carmine Gallo",
+    text: "Respect the 18-minute attention ceiling. Cut ruthlessly so every minute earns its place.",
+    atWork: "Cap recurring updates at 15-18 minutes; if more is needed, send a pre-read and use the meeting only for decisions and questions.",
   },
 ];
 

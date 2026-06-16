@@ -186,7 +186,7 @@ export default function WhattoExpect() {
         <div className="grid grid-cols-2 md:grid-cols-7 md:grid-rows-4 gap-2 md:gap-4 w-full md:aspect-[7/4] bg-white rounded-none">
 
           {/* Card 1: Video (col-start-1 col-end-4 row-start-1 row-end-3) on Desktop, Image on Mobile */}
-          <div className="col-span-2 md:col-start-1 md:col-end-4 md:row-start-1 md:row-end-3 h-[300px] md:h-auto">
+          <div className="col-span-2 md:col-start-1 md:col-end-4 md:row-start-1 md:row-end-3 h-[210px] md:h-auto">
             {isDesktop ? (
               <VideoCard src="https://player.vimeo.com/video/1201117459?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1" />
             ) : (
@@ -255,7 +255,7 @@ export default function WhattoExpect() {
           </div>
 
           {/* Card 11: Image (col-start-1 col-end-3 row-start-4 row-end-5) */}
-          <div className="col-span-2 md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-5 h-[300px] md:h-auto">
+          <div className="col-span-2 md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-5 h-[210px] md:h-auto">
             <ImageCard src="/images/card3.avif" alt="Keynote session panel speakers" />
           </div>
 
