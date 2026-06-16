@@ -13,10 +13,10 @@ interface PulseData {
 
 const pulses: PulseData[] = [
   {
-    id: 3,
-    name: "Carmine Gallo",
-    text: "Respect the 18-minute attention ceiling. Cut ruthlessly so every minute earns its place.",
-    atWork: "Cap recurring updates at 15-18 minutes; if more is needed, send a pre-read and use the meeting only for decisions and questions.",
+    id: 2,
+    name: "Chris Anderson (TED)",
+    text: "Give a talk one core idea, not five. Build that single idea in the listener’s mind.",
+    atWork: "Before any meeting or deck, write the single sentence you want people to repeat afterwards, then cut anything that doesn’t serve it.",
   },
 ];
 
