@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Button from "../common/Button";
+import { submitEnquiry } from "@/src/lib/api";
 
 type Option = { label: string; value: string };
 
@@ -23,17 +24,20 @@ function StyledSelect({
   name,
   placeholder,
   options,
+  value,
+  onChange,
 }: {
   name: string;
   placeholder: string;
   options: Option[];
+  value: string;
+  onChange: (val: string) => void;
 }) {
   const id = useId();
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
 
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<string>("");
 
   const selected = useMemo(
     () => options.find((o) => o.value === value) ?? null,
@@ -109,7 +113,7 @@ function StyledSelect({
                   role="option"
                   aria-selected={isActive}
                   onClick={() => {
-                    setValue(opt.value);
+                    onChange(opt.value);
                     setOpen(false);
                     buttonRef.current?.focus();
                   }}
@@ -131,6 +135,75 @@ function StyledSelect({
 }
 
 export default function GetInTouch() {
+  const [reason, setReason] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setError("");
+    setSuccess("");
+    setLoading(true);
+
+    const formData = new FormData(form);
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const message = formData.get("message") as string;
+
+    // Client-side validations
+    if (!name || !name.trim()) {
+      setError("Please enter your name.");
+      setLoading(false);
+      return;
+    }
+    if (!email || !email.trim()) {
+      setError("Please enter your email address.");
+      setLoading(false);
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setError("Please enter a valid email address.");
+      setLoading(false);
+      return;
+    }
+    if (!reason) {
+      setError("Please select what brings you here.");
+      setLoading(false);
+      return;
+    }
+
+    // Map reason to purpose string
+    const purposeOption = [
+      { label: "Sponsorship", value: "sponsorship" },
+      { label: "Speaking", value: "speaking" },
+      { label: "Tickets", value: "tickets" },
+      { label: "General inquiry", value: "general" }
+    ].find(opt => opt.value === reason);
+    const purpose = purposeOption ? purposeOption.label : "General inquiry";
+
+    try {
+      await submitEnquiry({
+        name: name.trim(),
+        email: email.trim(),
+        type: 'contact',
+        purpose: purpose,
+        message: message ? message.trim() : null
+      });
+
+      setSuccess("Thank you! Your inquiry has been submitted successfully.");
+      setReason("");
+      form.reset();
+    } catch (err) {
+      const errorMsg = err instanceof Error ? err.message : "Failed to submit enquiry. Please try again.";
+      setError(errorMsg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section
       id="inquiry"
@@ -176,7 +249,7 @@ export default function GetInTouch() {
 
           <form
             className="w-full max-w-xl lg:ml-auto bg-[#0A0B11] rounded-[28px] md:rounded-[36px] p-6 sm:p-8 md:p-10 lg:p-12 shadow-[0_20px_50px_rgba(10,41,71,0.15)] border border-[#0A2947]/50"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubmit}
           >
             <div className="space-y-8">
               <div>
@@ -188,6 +261,7 @@ export default function GetInTouch() {
                   placeholder="Full name"
                   autoComplete="name"
                   name="name"
+                  disabled={loading}
                 />
               </div>
 
@@ -201,6 +275,7 @@ export default function GetInTouch() {
                   autoComplete="email"
                   name="email"
                   type="email"
+                  disabled={loading}
                 />
               </div>
 
@@ -211,6 +286,8 @@ export default function GetInTouch() {
                 <StyledSelect
                   name="reason"
                   placeholder="Select an option"
+                  value={reason}
+                  onChange={setReason}
                   options={[
                     { label: "Sponsorship", value: "sponsorship" },
                     { label: "Speaking", value: "speaking" },
@@ -228,8 +305,17 @@ export default function GetInTouch() {
                   className="mt-3 w-full min-h-28 bg-transparent text-white placeholder:text-white/35 outline-none border-b border-white/20 focus:border-[var(--blue-primary)] py-2 transition-colors resize-none"
                   placeholder="Tell us what you're looking for..."
                   name="message"
+                  disabled={loading}
                 />
               </div>
+
+              {/* Status Message Display */}
+              {(error || success) && (
+                <div className="text-sm font-sans animate-hero-fade-in">
+                  {error && <p className="text-rose-400 font-medium">{error}</p>}
+                  {success && <p className="text-emerald-400 font-medium">{success}</p>}
+                </div>
+              )}
 
               <div className="pt-2 flex justify-center lg:justify-start">
                 <Button
@@ -237,8 +323,9 @@ export default function GetInTouch() {
                   variant="primary"
                   size="md"
                   className="px-8 text-[13px] tracking-wide"
+                  disabled={loading}
                 >
-                  Send Message
+                  {loading ? "Sending..." : "Send Message"}
                 </Button>
               </div>
             </div>

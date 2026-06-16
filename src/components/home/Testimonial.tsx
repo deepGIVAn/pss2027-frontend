@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { motion } from "framer-motion";
+import { fetchRandomPulse } from "@/src/lib/api";
 
 interface PulseData {
   id: number;
@@ -23,6 +24,29 @@ const pulses: PulseData[] = [
 const disclaimerText = "Disclaimer: PSAI Pulses are paraphrased principles inspired by each speaker, not verbatim quotes. Names credit the idea, not exact words.";
 
 export default function Testimonial() {
+  const [pulse, setPulse] = useState<PulseData>(pulses[0]);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchRandomPulse()
+      .then((data) => {
+        if (isMounted) {
+          setPulse({
+            id: data.id,
+            name: data.name,
+            text: data.text,
+            atWork: data.at_work,
+          });
+        }
+      })
+      .catch((err) => {
+        console.warn("Failed to load pulse from API, using default static pulse:", err);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <section
       className="relative w-full pb-28 bg-black-primary overflow-hidden -mt-px"
@@ -40,7 +64,7 @@ export default function Testimonial() {
 
         {/* Centered Single Card Container */}
         <div className="w-full max-w-3xl mx-auto">
-          {pulses.map((item) => (
+          {[pulse].map((item) => (
             <div key={item.id} className="relative flex flex-col pt-6 px-4 pb-8 min-h-[360px]">
               
               {/* Exact Golden Dot Grid Pattern Placement behind the white card */}
@@ -62,7 +86,7 @@ export default function Testimonial() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: item.id * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
                 className="relative overflow-hidden bg-white border border-gray-200 hover:border-[#CEAC44]/35 rounded-2xl p-6 md:p-8 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(206,172,68,0.06)] transition-all duration-300 min-h-[380px] group z-10 flex-1"
               >
                 {/* Brand watermark background pattern */}

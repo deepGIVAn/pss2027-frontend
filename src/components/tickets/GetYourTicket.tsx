@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 
 interface TicketProps {
     title: string;
@@ -141,7 +140,7 @@ export default function GetYourTicket() {
                     Get Your Ticket
                 </h2>
                 <p className="text-black text-lg md:text-[21px] max-w-4xl mb-10 font-normal animate-hero-rise animation-delay-300">
-                    Select the ticket that's right for you and join us for an unforgettable experience.
+                    Select the ticket that&apos;s right for you and join us for an unforgettable experience.
                 </p>
 
                 {/* Decent/accent brand line with a dot */}
