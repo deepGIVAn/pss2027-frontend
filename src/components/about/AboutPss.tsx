@@ -49,10 +49,13 @@ const AboutPss = () => {
             className="w-full max-w-3xl flex-1 flex flex-col gap-6 subtitle-2 text-center md:text-left"
           >
             <p>
-              <strong>Professional Speakers Summit</strong> (PSS) is the annual flagship event of the Professional Speakers Association of India (PSAI). Now in its 9th edition, PSS 2027 is the only summit in India that brings professional speakers — subject matter experts in their fields — and the corporate world together under one roof.
+              <strong>Professional Speakers Summit</strong> (PSS) is the annual flagship event of the Professional Speakers Association of India (PSAI). Now in its 9th edition, PSS 2027 is the only summit in India that brings professional speakers and the corporate world together under one roof.
             </p>
             <p>
-              PSS 2027 takes place on 9–10 January 2027 in New Delhi, under the theme &ldquo;Amplify to Flourish.&rdquo; The summit is guided by a simple curation philosophy &mdash; &ldquo;Where speakers get seen and corporates find the voices that deliver&rdquo; &mdash; shaped to serve both the professional speaking community and the corporate world.
+              PSS 2027 is taking place on 9–10 January 2027 in New Delhi, under the theme &ldquo;Amplify to Flourish.&rdquo; The summit is guided by a simple philosophy to serve both the professional speaking community and the corporate world.
+            </p>
+            <p className="italic text-black text-base md:text-lg font-medium mt-2">
+              &ldquo;Where speakers get seen and corporates find the voices that deliver&rdquo;
             </p>
           </motion.div>
         </div>
