@@ -19,7 +19,7 @@ function AboutGsf() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="w-full md:w-[35%] flex flex-col justify-center items-center md:items-start text-center md:text-left"
+            className="w-full md:w-[52%] flex flex-col justify-center items-center md:items-start text-center md:text-left"
           >
             <h2 className="heading-1 uppercase">
               GLOBAL SPEAKERS <br />
@@ -29,9 +29,25 @@ function AboutGsf() {
             {/* Accent gold line */}
             <div className="w-20 h-[3px] bg-[#E3C770] my-6 md:my-8 rounded-full mx-auto md:mx-0" />
             
-            <p className="subtitle-2 max-w-xl">
-              PSAI is a proud member of the Global Speakers Federation (GSF), a collaborative body of 17 member associations representing more than 20 countries, along with several emerging affiliates. This membership gives PSAI a truly international stature, reach and access to global developmental resources.
-            </p>
+            <div className="flex flex-col gap-4 subtitle-2 max-w-xl">
+              <p>
+                The Global Speakers Federation (GSF) is a collaborative body of 17 member associations representing more than 20 countries, along with several emerging affiliates.
+              </p>
+              
+              <h3 className="font-bold text-lg text-black mt-6 mb-2 uppercase tracking-wider underline underline-offset-8 decoration-2 decoration-[#E3C770]">
+                GSF Mission
+              </h3>
+              <p>
+                To be the <strong>catalyst</strong> and central <strong>hub</strong> for the global professional speaking industry. The core purpose is to elevate, <strong>empower</strong>, and transform the profession, leading to lasting global impact
+              </p>
+              
+              <h3 className="font-bold text-lg text-black mt-2 mb-2 uppercase tracking-wider underline underline-offset-8 decoration-2 decoration-[#E3C770]">
+                GSF Vision
+              </h3>
+              <p>
+                GSF is envisioned as the driving force for connection, innovation, and positive change within the speaking profession. Its mission should be &ldquo;transformative, purpose-driven,&rdquo; with a global impact that goes beyond mere financial success
+              </p>
+            </div>
           </motion.div>
 
           {/* Right Image Column */}
@@ -40,7 +56,7 @@ function AboutGsf() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-            className="w-full md:w-[50%] flex justify-center items-center"
+            className="w-full md:w-[43%] flex justify-center items-center"
           >
             <Image
               src="/images/gsf.png"
@@ -48,7 +64,7 @@ function AboutGsf() {
               width={1000}
               height={398}
               priority
-              className="w-full h-auto max-w-[350px] md:max-w-[600px] object-cover"
+              className="w-full h-auto max-w-[350px] md:max-w-[800px] object-cover"
             />
           </motion.div>
 

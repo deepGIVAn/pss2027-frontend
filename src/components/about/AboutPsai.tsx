@@ -25,41 +25,63 @@ function AboutPsai() {
             PROFESSIONAL SPEAKERS ASSOCIATION OF INDIA (PSAI)
           </h2>
         </motion.div>
+      </div>
 
-        {/* Content Paragraph Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          viewport={{ once: true }}
-          className="subtitle-2 !text-neutral-300 text-center"
-        >
-          <p>
-            The Professional Speakers Association of India (PSAI) is registered &ldquo;not-for-profit&rdquo; body working through its seven chapters to promote professional speaking as a career and to position Indian speakers internationally within the estimated US$3 billion* speaking industry. It was established in 2019 and has been growing and making a mark internationally.
-          </p>
-        </motion.div>
+      {/* Paragraphs Container */}
+      <div className="container max-w-6xl relative z-10 mx-auto px-6 md:px-12 lg:px-16 flex flex-col items-center mt-8">
+        {/* Paragraphs Area with Left & Right Vertical Dividers */}
+        <div className="relative flex items-stretch justify-center gap-6 md:gap-10 px-4 md:px-12 w-full max-w-6xl">
+          {/* Left Vertical Divider Line */}
+          <div className="hidden md:block w-[3px] bg-[#E3C770] shrink-0 rounded-full" />
 
-        {/* Quote Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="w-full max-w-4xl mt-8"
-        >
-          <div className="relative flex items-center justify-center gap-6 md:gap-8 px-4 md:px-12">
-            {/* Left Vertical Divider Line */}
-            <div className="w-[3px] h-16 md:h-20 bg-[#E3C770] shrink-0 rounded-full" />
+          {/* Paragraphs Content */}
+          <div className="flex-1 flex flex-col items-center justify-center">
+            {/* Content Paragraph Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              viewport={{ once: true }}
+              className="subtitle-2 !text-neutral-300 text-center w-full"
+            >
+              <p>
+                The Professional Speakers Association of India (PSAI) is a registered not-for-profit organisation working through its seven chapters to promote professional speaking as a career and to position Indian speakers internationally within the estimated US$3 billion speaking industry. Established in 2019, PSAI has grown steadily and is making its mark on the global stage.
+              </p>
+            </motion.div>
 
-            {/* Quote Text */}
-            <blockquote className="flex-1 text-center text-sm sm:text-md md:text-lg lg:text-xl text-white italic font-normal leading-relaxed tracking-wide">
-              Professional speakers are not mere speakers. They are change agents &mdash; they speak to transform people, businesses, organizations and society.
-            </blockquote>
+            {/* Middle Content Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="subtitle-2 !text-neutral-300 text-center w-full my-6"
+            >
+              <p>
+                Professional speakers are more than speakers. They are subject matter experts and change agents who transform people, businesses, organisations, and society.
+              </p>
+            </motion.div>
 
-            {/* Right Vertical Divider Line */}
-            <div className="w-[3px] h-16 md:h-20 bg-[#E3C770] shrink-0 rounded-full" />
+            {/* Remaining Content Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="subtitle-2 !text-neutral-300 text-center w-full flex flex-col gap-6"
+            >
+              <p>
+                PSAI is a proud member of the Global Speakers Federation (GSF); a membership that gives PSAI international stature, global reach, and access to world-class developmental resources for its members.
+              </p>
+              <p>
+                As a GSF member, PSAI stands alongside the world&apos;s leading speakers associations, connecting Indian speakers to a truly global community and opening doors to international stages, partnerships, and opportunities.
+              </p>
+            </motion.div>
           </div>
-        </motion.div>
+
+          {/* Right Vertical Divider Line */}
+          <div className="hidden md:block w-[3px] bg-[#E3C770] shrink-0 rounded-full" />
+        </div>
       </div>
     </section>
   );
