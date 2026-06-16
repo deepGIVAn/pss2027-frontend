@@ -15,7 +15,7 @@ const HeroSection = () => {
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover select-none opacity-80"
+          className="absolute inset-0 w-full h-full object-cover select-none"
         >
           <source src="/videos/where-india-speaking-industry-converges.mp4" type="video/mp4" />
           Your browser does not support the video tag.

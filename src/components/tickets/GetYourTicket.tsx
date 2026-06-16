@@ -134,34 +134,29 @@ function TicketCard({ ticket }: { ticket: TicketProps }) {
 
 export default function GetYourTicket() {
     return (
-        <section className="relative w-full min-h-screen bg-white py-16 overflow-hidden">
-            {/* Background visual element */}
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:24px_24px]" />
+        <div className="w-full max-w-7xl mx-auto px-4 md:px-6">
+            {/* Header - Centered */}
+            <div className="flex flex-col items-center text-center mb-8 md:mb-16">
+                <h2 className="text-[34px] md:text-[64px] leading-[1.05] font-semibold text-black mb-6 tracking-[-0.03em] uppercase animate-hero-rise animation-delay-200">
+                    Get Your Ticket
+                </h2>
+                <p className="text-black text-lg md:text-[21px] max-w-4xl mb-10 font-normal animate-hero-rise animation-delay-300">
+                    Select the ticket that's right for you and join us for an unforgettable experience.
+                </p>
 
-            <div className="max-w-7xl mx-auto px-4 md:px-6">
-                {/* Header - Centered */}
-                <div className="flex flex-col items-center text-center mb-8 md:mb-16">
-                    <h2 className="text-[32px] md:text-5xl font-extrabold text-[#0A0B11] tracking-tight uppercase mb-4text-[34px] md:text-[64px] leading-[1.05] font-semibold text-black mb-6 tracking-[-0.03em] uppercase animate-hero-rise animation-delay-200">
-                        Get Your Ticket
-                    </h2>
-                    <p className="text-black text-lg md:text-[21px] max-w-4xl mb-10 font-normal animate-hero-rise animation-delay-300">
-                        Select the ticket that's right for you and join us for an unforgettable experience.
-                    </p>
-
-                    {/* Decent/accent brand line with a dot */}
-                    <div className="flex items-center gap-2 mt-2">
-                        <div className="w-12 h-1 bg-[#007CBA] rounded-full" />
-                        <div className="w-1.5 h-1.5 bg-[#007CBA] rounded-full" />
-                    </div>
-                </div>
-
-                {/* Tickets Grid */}
-                <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 max-w-7xl mx-auto">
-                    {ticketsData.map((ticket, index) => (
-                        <TicketCard key={index} ticket={ticket} />
-                    ))}
+                {/* Decent/accent brand line with a dot */}
+                <div className="flex items-center gap-2 mt-2">
+                    <div className="w-12 h-1 bg-[#007CBA] rounded-full" />
+                    <div className="w-1.5 h-1.5 bg-[#007CBA] rounded-full" />
                 </div>
             </div>
-        </section>
+
+            {/* Tickets Grid */}
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 max-w-7xl mx-auto">
+                {ticketsData.map((ticket, index) => (
+                    <TicketCard key={index} ticket={ticket} />
+                ))}
+            </div>
+        </div>
     );
 }
