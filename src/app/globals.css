@@ -226,7 +226,7 @@ body {
 }
 
 .subtitle-2 {
-  @apply text-sm md:text-base leading-6 text-black/90;
+  @apply text-sm md:text-base leading-7 text-black/90;
 }
 /* Brand Accent Line with three colors (30% #007CBA, 40% #0A2947, 30% #007CBA) */
 .brand-accent-line {
