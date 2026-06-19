@@ -3,6 +3,7 @@ import { Inter, Unbounded } from "next/font/google";
 import "./globals.css";
 import PWARegister from "../components/common/PWARegister";
 import DeferredClientWidgets from "../components/common/DeferredClientWidgets";
+import PWAInstallTracker from "../components/common/PWAInstallTracker";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -54,8 +55,10 @@ export default function RootLayout({
         {children}
         <PWARegister />
         <DeferredClientWidgets />
+        <PWAInstallTracker />
       </body>
     </html>
   );
 }
+
 
