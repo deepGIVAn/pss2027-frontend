@@ -126,7 +126,7 @@ export default function PWAInstallPrompt() {
 
             {/* CTA Action & Close Button */}
             <div className="flex items-center gap-2 shrink-0">
-              {isIOS ? (
+              {isIOS || !deferredPrompt ? (
                 <Link
                   href={Path.iosGuide}
                   onClick={handleDismiss}
@@ -137,8 +137,7 @@ export default function PWAInstallPrompt() {
               ) : (
                 <button
                   onClick={handleInstallAndroid}
-                  disabled={!deferredPrompt}
-                  className="text-[10px] font-bold text-white bg-gradient-to-r from-[#007CBA] to-[#0A2947] px-3 py-1 rounded-full hover:brightness-110 transition-all font-sans disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                  className="text-[10px] font-bold text-white bg-gradient-to-r from-[#007CBA] to-[#0A2947] px-3 py-1 rounded-full hover:brightness-110 transition-all font-sans whitespace-nowrap cursor-pointer"
                 >
                   Download Now
                 </button>
