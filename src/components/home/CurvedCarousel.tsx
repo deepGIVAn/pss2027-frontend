@@ -27,8 +27,8 @@ const CurvedCarousel = ({
     let height = container.clientHeight;
     const isMobileViewport = width < 768;
 
-    // Limit to 6 images on mobile to cut texture memory overhead in half
-    const IMAGES = isMobileViewport ? CAROUSEL_IMAGES.slice(0, 6) : CAROUSEL_IMAGES;
+    // Limit to 5 images on mobile to cut texture memory overhead even further
+    const IMAGES = isMobileViewport ? CAROUSEL_IMAGES.slice(0, 5) : CAROUSEL_IMAGES;
 
     // Detect iOS devices (Safari WebGL optimization)
     const isIOS = typeof navigator !== "undefined" && (
@@ -50,8 +50,8 @@ const CurvedCarousel = ({
     });
     renderer.setSize(width, height);
 
-    // iOS WebGL is heavily bottlenecked by high DPI scaling. Clamp to 1.0 on iOS, 1.2 on other mobile.
-    const maxPixelRatio = isIOS ? 1.0 : (isMobileViewport ? 1.2 : 2.0);
+    // Extreme performance: clamp pixel ratio to 0.75 on iOS and 0.85 on other mobile to ensure maximum FPS.
+    const maxPixelRatio = isIOS ? 0.75 : (isMobileViewport ? 0.85 : 2.0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
     container.appendChild(renderer.domElement);
 
@@ -72,7 +72,8 @@ const CurvedCarousel = ({
 
     const loader = new THREE.TextureLoader();
     const planes: THREE.Mesh[] = [];
-    const segments = isMobileViewport ? 8 : 32;
+    // Reduce geometry segments on mobile to 4 to save vertex shader load
+    const segments = isMobileViewport ? 4 : 32;
     const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, segments, segments);
 
     // CONCAVE VERTEX SHADER - Edges come forward
@@ -161,17 +162,26 @@ const CurvedCarousel = ({
 
     const loadTexture = (img: string, i: number) => {
       const src = carouselTextureUrl(img, isMobileViewport);
-      loader.load(src, (texture) => {
-        if (cancelled) {
-          texture.dispose();
-          return;
+      loader.load(
+        src,
+        (texture) => {
+          if (cancelled) {
+            texture.dispose();
+            return;
+          }
+          texture.minFilter = THREE.LinearFilter;
+          texture.magFilter = THREE.LinearFilter;
+          texture.generateMipmaps = false;
+          createPlane(texture, i);
+          markLoaded();
+        },
+        undefined,
+        (err) => {
+          console.error("Failed to load texture:", src, err);
+          // Proceed with loader counting to prevent the loading screen from spinning infinitely
+          markLoaded();
         }
-        texture.minFilter = THREE.LinearFilter;
-        texture.magFilter = THREE.LinearFilter;
-        texture.generateMipmaps = false;
-        createPlane(texture, i);
-        markLoaded();
-      });
+      );
     };
 
     IMAGES.slice(0, INITIAL_TEXTURE_COUNT).forEach((img, i) => {
