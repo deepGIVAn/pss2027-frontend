@@ -34,7 +34,7 @@ export default function CookieConsent() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100] max-w-sm w-[calc(100vw-48px)] bg-white/95 backdrop-blur-xl border border-neutral-200/50 rounded-2xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.12)] flex flex-col gap-4 text-black animate-hero-fade-in">
+    <div className="fixed bottom-6 right-6 z-[100] max-w-sm w-[calc(100vw-48px)] bg-white md:bg-white/95 md:backdrop-blur-xl border border-neutral-200/50 rounded-2xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.12)] flex flex-col gap-4 text-black animate-hero-fade-in">
       <div className="flex items-center gap-3">
         <div className="p-2 rounded-lg bg-neutral-100 text-[#007CBA]">
           <IconCookie className="h-6 w-6" />

@@ -1,8 +1,7 @@
-"use client";
-
 import React from "react";
 import Button from "../common/Button";
 import ImageWithLoader from "../common/ImageWithLoader";
+
 
 export default function TwoDaysTransformation() {
 

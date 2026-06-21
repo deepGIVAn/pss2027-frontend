@@ -66,9 +66,12 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
   useEffect(() => {
     if (isVisible) {
       lockScroll();
-      return;
+    } else {
+      unlockScroll();
     }
-    unlockScroll();
+    return () => {
+      unlockScroll();
+    };
   }, [isVisible]);
 
   const handleLogoComplete = () => {

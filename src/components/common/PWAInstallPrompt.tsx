@@ -115,7 +115,7 @@ export default function PWAInstallPrompt() {
           transition={{ type: "spring", damping: 25, stiffness: 200 }}
           className="fixed top-[92px] inset-x-3 z-[58] md:hidden"
         >
-          <div className="w-full bg-white/95 border border-black/8 rounded-full px-4 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-xl flex items-center justify-between gap-2.5">
+          <div className="w-full bg-white border border-black/8 rounded-full px-4 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.08)] flex items-center justify-between gap-2.5">
             {/* Logo/Icon and Text */}
             <div className="flex items-center gap-2 min-w-0">
               <span className="flex h-1.5 w-1.5 rounded-full bg-[#007CBA] animate-pulse shrink-0" />

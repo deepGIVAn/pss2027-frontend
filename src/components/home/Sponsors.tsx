@@ -1,6 +1,4 @@
-"use client";
-
-import Button from "../common/Button";
+import Link from "next/link";
 
 // function SponsorTile({ label }: { label: string }) {
 //   return (
@@ -26,20 +24,23 @@ export default function Sponsors() {
           </p>
 
           <div className="pt-2">
-            <Button
-              variant="primary"
-              size="md"
-              className="px-10 text-[13px] font-normal"
-              onClick={() => {
-                const el = document.querySelector("#inquiry");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
-              }}
+            <a
+              href="#inquiry"
+              className="group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-blue-primary text-white hover:brightness-95 focus-visible:ring-[var(--blue-primary)] h-10 px-10 text-[13px] font-normal uppercase"
             >
-              Become a Sponsor
-            </Button>
+              <span className="relative inline-flex overflow-hidden">
+                <span className="translate-y-0 skew-y-0 transition ease-in-out duration-500 group-hover:translate-y-[-200%] group-hover:skew-y-6">
+                  Become a Sponsor
+                </span>
+                <span className="absolute translate-y-[200%] skew-y-6 transition ease-in-out duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
+                  Become a Sponsor
+                </span>
+              </span>
+            </a>
           </div>
         </div>
       </div>
     </section>
   );
 }
+

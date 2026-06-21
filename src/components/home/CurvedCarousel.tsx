@@ -4,8 +4,6 @@ import React, { useRef, useEffect, useState } from "react";
 import * as THREE from "three";
 import { carouselTextureUrl, CAROUSEL_IMAGES } from "@/src/lib/carouselImageUrl";
 
-const IMAGES = CAROUSEL_IMAGES;
-
 interface CurvedCarouselProps {
   baseSpeed?: number;
   curveAmount?: number;
@@ -29,6 +27,15 @@ const CurvedCarousel = ({
     let height = container.clientHeight;
     const isMobileViewport = width < 768;
 
+    // Limit to 6 images on mobile to cut texture memory overhead in half
+    const IMAGES = isMobileViewport ? CAROUSEL_IMAGES.slice(0, 6) : CAROUSEL_IMAGES;
+
+    // Detect iOS devices (Safari WebGL optimization)
+    const isIOS = typeof navigator !== "undefined" && (
+      /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+      (navigator.userAgent.includes("Mac") && navigator.maxTouchPoints > 1)
+    );
+
     // Scene Setup
     const scene = new THREE.Scene();
     // Adjusted camera for the inner-depth perspective
@@ -42,7 +49,10 @@ const CurvedCarousel = ({
       precision: "mediump"
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileViewport ? 1.5 : 2));
+
+    // iOS WebGL is heavily bottlenecked by high DPI scaling. Clamp to 1.0 on iOS, 1.2 on other mobile.
+    const maxPixelRatio = isIOS ? 1.0 : (isMobileViewport ? 1.2 : 2.0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
     container.appendChild(renderer.domElement);
 
     // Card Dimensions (Matching the portrait style in your 2nd image)
@@ -130,7 +140,7 @@ const CurvedCarousel = ({
         vertexShader,
         fragmentShader,
         transparent: true,
-        side: THREE.DoubleSide,
+        side: THREE.FrontSide, // Enable backface culling to save rendering processing
       });
 
       const mesh = new THREE.Mesh(geometry, material);
@@ -238,6 +248,13 @@ const CurvedCarousel = ({
         scrollX += options.direction * (options.speed * 0.5) * fixedDelta * 10.0;
       }
 
+      // Calculate visibility threshold based on current camera Z and aspect ratio
+      const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
+      const visibleWidth = visibleHeight * camera.aspect;
+      const halfVisibleWidth = visibleWidth / 2;
+      // Card width is planeWidth * currentScale. Card is visible if its edges fall within screen bounds.
+      const threshold = halfVisibleWidth + (planeWidth * currentScale) / 2 + 1.0;
+
       planes.forEach((mesh, i) => {
         let posX = (i - slideAmount / 2) * planeSpace + scrollX;
         const halfTotal = totalWidth / 2;
@@ -247,6 +264,9 @@ const CurvedCarousel = ({
         while (posX > halfTotal) posX -= totalWidth;
 
         mesh.position.x = posX;
+
+        // Optimize: Hide off-screen meshes to prevent vertex and fragment shader processing
+        mesh.visible = Math.abs(posX) < threshold;
       });
 
       renderer.render(scene, camera);

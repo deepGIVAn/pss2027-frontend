@@ -88,7 +88,7 @@ export default function SponsorsChatOverlay() {
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
             style={{ originX: 0, originY: 1 }}
-            className="fixed bottom-40 left-4 right-4 sm:right-auto sm:bottom-22 sm:left-6 z-50 w-auto sm:w-[420px] bg-white/95 backdrop-blur-md border border-gray-200/50 rounded-2xl shadow-[0_20px_50px_rgba(10,41,71,0.15)] flex flex-col overflow-hidden max-h-[70vh] sm:max-h-[540px]"
+            className="fixed bottom-40 left-4 right-4 sm:right-auto sm:bottom-22 sm:left-6 z-50 w-auto sm:w-[420px] bg-white sm:bg-white/95 sm:backdrop-blur-md border border-gray-200/50 rounded-2xl shadow-[0_20px_50px_rgba(10,41,71,0.15)] flex flex-col overflow-hidden max-h-[70vh] sm:max-h-[540px]"
             data-lenis-prevent
           >
             {/* Overlay Header */}

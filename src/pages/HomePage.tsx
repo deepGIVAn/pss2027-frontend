@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import LazyMount from "../lib/LazyMount";
 
 const WisdomSection = dynamic(() => import("../components/home/WisdomSection"));
 
@@ -24,15 +25,34 @@ export default function HomePage() {
     <>
       <WisdomSection />
       <ExpectWhat />
-      <TwoDaysTransformation />
-      <Message />
-      <Testimonial />
-      <WhattoExpect />
-      <CorporateIndustry />
-      <Sponsors />
-      <JourneySoFar />
-      <Tickets />
-      <GetInTouch />
+      <LazyMount>
+        <TwoDaysTransformation />
+      </LazyMount>
+      <LazyMount>
+        <Message />
+      </LazyMount>
+      <LazyMount>
+        <Testimonial />
+      </LazyMount>
+      <LazyMount>
+        <WhattoExpect />
+      </LazyMount>
+      <LazyMount>
+        <CorporateIndustry />
+      </LazyMount>
+      <LazyMount>
+        <Sponsors />
+      </LazyMount>
+      <LazyMount>
+        <JourneySoFar />
+      </LazyMount>
+      <LazyMount>
+        <Tickets />
+      </LazyMount>
+      <LazyMount>
+        <GetInTouch />
+      </LazyMount>
     </>
   );
 }
+

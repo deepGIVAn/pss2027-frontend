@@ -28,6 +28,9 @@ export default function HomeLayout({
   }, []);
 
   useEffect(() => {
+    // Avoid running scroll listener on mobile since FloatingActionBar is only visible on desktop (hidden md:block).
+    if (window.innerWidth < 768) return;
+
     let rafId: number | null = null;
 
     const updateShowBar = () => {

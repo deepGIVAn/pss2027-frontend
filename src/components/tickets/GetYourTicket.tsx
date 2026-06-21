@@ -1,7 +1,5 @@
-"use client";
-
-
 interface TicketProps {
+
     title: string;
     price?: string;
     inclusions?: string;
