@@ -239,3 +239,64 @@ body {
     background: linear-gradient(to bottom, #007CBA 0%, #007CBA 30%, #0A2947 30%, #0A2947 65%, #007CBA 65%, #007CBA 100%);
   }
 }
+
+/* CSS 3D Curved Carousel Fallback */
+.transform-style-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.carousel-card {
+  --carousel-radius: 670px;
+}
+
+@media (min-width: 768px) {
+  .carousel-card {
+    --carousel-radius: 800px;
+  }
+}
+
+.perspective-container {
+  perspective: 500px;
+  -webkit-perspective: 500px;
+}
+
+@media (min-width: 768px) {
+  .perspective-container {
+    perspective: 380px;
+    -webkit-perspective: 380px;
+  }
+}
+
+.animate-css-3d-carousel {
+  --stage-push: -50px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  animation: cssRotateCarousel 50s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-css-3d-carousel {
+    --stage-push: -400px;
+    animation-duration: 65s;
+  }
+}
+
+@media (max-width: 768px) {
+  .animate-css-3d-carousel {
+    animation-duration: 35s;
+  }
+}
+
+@keyframes cssRotateCarousel {
+  0% {
+    transform: translateZ(var(--stage-push)) rotateY(0deg);
+  }
+  100% {
+    transform: translateZ(var(--stage-push)) rotateY(-360deg);
+  }
+}

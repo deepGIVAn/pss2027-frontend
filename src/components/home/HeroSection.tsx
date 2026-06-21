@@ -53,9 +53,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="relative z-[6] mt-8 md:mt-[-100px] mb-[-15px] md:mb-0 w-full 2xl:mt-[-65px]">
-        <HeroCarouselGate />
-      </div>
+      <HeroCarouselGate />
     </section>
   );
 };

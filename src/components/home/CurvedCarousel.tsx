@@ -50,8 +50,8 @@ const CurvedCarousel = ({
     });
     renderer.setSize(width, height);
 
-    // Extreme performance: clamp pixel ratio to 0.75 on iOS and 0.85 on other mobile to ensure maximum FPS.
-    const maxPixelRatio = isIOS ? 0.75 : (isMobileViewport ? 0.85 : 2.0);
+    // Capped at 1.75 on mobile (Android/Chrome) and 2.0 on desktop to prevent pixelation while keeping performance optimized
+    const maxPixelRatio = isMobileViewport ? 1.50 : 2.0;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
     container.appendChild(renderer.domElement);
 
@@ -73,7 +73,7 @@ const CurvedCarousel = ({
     const loader = new THREE.TextureLoader();
     const planes: THREE.Mesh[] = [];
     // Reduce geometry segments on mobile to 4 to save vertex shader load
-    const segments = isMobileViewport ? 4 : 32;
+    const segments = isMobileViewport ? 32 : 32;
     const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight, segments, segments);
 
     // CONCAVE VERTEX SHADER - Edges come forward

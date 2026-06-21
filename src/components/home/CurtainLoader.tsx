@@ -13,32 +13,14 @@ function shouldPlayCurtain() {
   return !hasSeen || isPreview;
 }
 
-const preventDefault = (e: Event) => {
-  if (e.cancelable) e.preventDefault();
-};
-
 function lockScroll() {
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  if (isIOS) {
-    window.addEventListener("touchmove", preventDefault, { passive: false });
-  } else {
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-  }
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
 }
 
 function unlockScroll() {
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  if (isIOS) {
-    window.removeEventListener("touchmove", preventDefault);
-  } else {
-    document.documentElement.style.overflow = "";
-    document.body.style.overflow = "";
-  }
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
 }
 
 type CurtainLoaderProps = {
@@ -52,15 +34,21 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
   const [isMobile, setIsMobile] = useState(false);
   const logoDoneRef = useRef(false);
 
-  useLayoutEffect(() => {
-    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+  useEffect(() => {
+    const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
+    const playCurtain = shouldPlayCurtain();
 
-    if (!shouldPlayCurtain()) {
-      setContentRevealed(true);
-      return;
-    }
-    logoDoneRef.current = false;
-    setIsVisible(true);
+    const timer = setTimeout(() => {
+      setIsMobile(isMobileViewport);
+      if (!playCurtain) {
+        setContentRevealed(true);
+      } else {
+        logoDoneRef.current = false;
+        setIsVisible(true);
+      }
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {

@@ -2,7 +2,7 @@
 export function carouselTextureUrl(path: string, isMobile: boolean): string {
   // Ultra-lightweight 384px width for mobile viewports to prevent memory pressure.
   // Next.js restricts allowed qualities to 75 by default to prevent cache/CPU abuse.
-  const width = isMobile ? 384 : 828;
+  const width = isMobile ? 640 : 828;
   return `/_next/image?url=${encodeURIComponent(path)}&w=${width}&q=75`;
 }
 
