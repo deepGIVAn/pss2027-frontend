@@ -300,3 +300,15 @@ body {
     transform: translateZ(var(--stage-push)) rotateY(-360deg);
   }
 }
+
+/* iOS Safari Scroll Paint Disappearance & White Space Fix */
+section,
+img,
+iframe,
+.swiper-slide {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}

@@ -4,7 +4,6 @@ import React, { useRef, useEffect, useState } from "react";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { Anton } from "next/font/google";
 import { motion } from "framer-motion";
-import LazyMount from "@/src/lib/LazyMount";
 
 const anton = Anton({
   weight: "400",
@@ -25,16 +24,14 @@ function ImageCard({ src, alt, className = "", unoptimized = false }: { src: str
         transition={{ duration: 0.4, ease: "easeOut" }}
         className="relative w-full h-full"
       >
-        <LazyMount className="relative w-full h-full">
-          <ImageWithLoader
-            src={src}
-            alt={alt}
-            fill
-            sizes="(max-width: 768px) 50vw, 20vw"
-            className="object-cover"
-            unoptimized={unoptimized}
-          />
-        </LazyMount>
+        <ImageWithLoader
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 50vw, 20vw"
+          className="object-cover"
+          unoptimized={unoptimized}
+        />
       </motion.div>
     </motion.div>
   );

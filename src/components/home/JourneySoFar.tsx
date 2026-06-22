@@ -45,10 +45,11 @@ export default function JourneySoFar() {
   const markSlidesForLoad = useCallback((index: number) => {
     setSlidesToLoad((prev) => {
       const next = getAdjacentIndices(index, SLIDES.length);
-      if (next.size === prev.size && [...next].every((i) => prev.has(i))) {
+      const updated = new Set([...prev, ...next]);
+      if (updated.size === prev.size) {
         return prev;
       }
-      return next;
+      return updated;
     });
   }, []);
 
