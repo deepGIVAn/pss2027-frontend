@@ -83,7 +83,7 @@ function StyledSelect({
         aria-expanded={open}
         aria-controls={listboxId}
         onClick={() => setOpen((v) => !v)}
-        className="mt-3 w-full bg-transparent text-left outline-none border-b border-white/20 focus-visible:border-[var(--blue-primary)] py-2 transition-colors flex items-center justify-between gap-3"
+        className="mt-3 w-full bg-transparent text-left outline-none border-b border-white/20 focus-visible:border-[#007CBA] focus-visible:shadow-[0_1px_0_0_#007CBA] py-2 transition-all duration-300 flex items-center justify-between gap-3 cursor-pointer"
       >
         <span className={selected ? "text-white/85" : "text-white/40"}>
           {selected ? selected.label : placeholder}
@@ -257,7 +257,7 @@ export default function GetInTouch() {
                   YOUR NAME
                 </label>
                 <input
-                  className="mt-3 w-full bg-transparent text-white placeholder:text-white/35 outline-none border-b border-white/20 focus:border-[var(--blue-primary)] py-2 transition-colors"
+                  className="mt-3 w-full bg-transparent text-white placeholder:text-white/35 outline-none border-b border-white/20 focus:border-[#007CBA] focus:shadow-[0_1px_0_0_#007CBA] py-2 transition-all duration-300"
                   placeholder="Full name"
                   autoComplete="name"
                   name="name"
@@ -270,7 +270,7 @@ export default function GetInTouch() {
                   EMAIL ADDRESS
                 </label>
                 <input
-                  className="mt-3 w-full bg-transparent text-white placeholder:text-white/35 outline-none border-b border-white/20 focus:border-[var(--blue-primary)] py-2 transition-colors"
+                  className="mt-3 w-full bg-transparent text-white placeholder:text-white/35 outline-none border-b border-white/20 focus:border-[#007CBA] focus:shadow-[0_1px_0_0_#007CBA] py-2 transition-all duration-300"
                   placeholder="you@company.com"
                   autoComplete="email"
                   name="email"
@@ -302,7 +302,7 @@ export default function GetInTouch() {
                   YOUR MESSAGE
                 </label>
                 <textarea
-                  className="mt-3 w-full min-h-28 bg-transparent text-white placeholder:text-white/35 outline-none border-b border-white/20 focus:border-[var(--blue-primary)] py-2 transition-colors resize-none"
+                  className="mt-3 w-full min-h-28 bg-transparent text-white placeholder:text-white/35 outline-none border-b border-white/20 focus:border-[#007CBA] focus:shadow-[0_1px_0_0_#007CBA] py-2 transition-all duration-300 resize-none"
                   placeholder="Tell us what you're looking for..."
                   name="message"
                   disabled={loading}
