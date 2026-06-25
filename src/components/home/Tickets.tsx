@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Button from "../common/Button";
 
-
 type Ticket = {
   title: string;
   price: string;

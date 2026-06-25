@@ -35,6 +35,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -43,15 +44,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${unbounded.variable} h-full antialiased`}
+      className={`${inter.variable} ${unbounded.variable} min-h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <link rel="dns-prefetch" href="https://player.vimeo.com" />
-        <link rel="dns-prefetch" href="https://i.vimeocdn.com" />
-        <link rel="dns-prefetch" href="https://f.vimeocdn.com" />
-      </head>
-      <body className="min-h-screen">
+      <body className="min-h-dvh">
         {children}
         <PWARegister />
         <DeferredClientWidgets />
@@ -60,5 +56,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

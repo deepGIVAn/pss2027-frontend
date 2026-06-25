@@ -8,8 +8,6 @@ import Link from "next/link";
 import WebLayout from "../components/common/WebLayout";
 import { Path } from "../lib/path";
 
-
-
 function SuccessDesktop() {
   return (
     <div className="relative w-full h-full bg-slate-900 overflow-hidden flex flex-col justify-between p-5 pb-8 select-none">

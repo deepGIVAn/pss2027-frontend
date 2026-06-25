@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
 /** Same dimensions & spinner as CurvedCarousel — no visual change once loaded. */
@@ -30,10 +30,12 @@ const CssCarousel = dynamic(() => import("./CssCarousel"), {
  * Bypasses Three.js WebGL on iOS to prevent browser hangs and crashes.
  */
 export default function HeroCarouselGate() {
-  const [isIOS, setIsIOS] = useState(false);
-  const [isIPhone, setIsIPhone] = useState(false);
-  const [isIPad, setIsIPad] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [deviceInfo, setDeviceInfo] = useState({
+    mounted: false,
+    isIOS: false,
+    isIPhone: false,
+    isIPad: false,
+  });
 
   useEffect(() => {
     const userAgent = typeof navigator !== "undefined" ? navigator.userAgent : "";
@@ -45,17 +47,15 @@ export default function HeroCarouselGate() {
     const isIPhoneDevice = /iPhone|iPod/.test(userAgent);
     const isIPadDevice = isIOSDevice && !isIPhoneDevice;
 
-    const timer = setTimeout(() => {
-      setMounted(true);
-      setIsIOS(isIOSDevice);
-      setIsIPhone(isIPhoneDevice);
-      setIsIPad(isIPadDevice);
-    }, 0);
-
-    return () => clearTimeout(timer);
+    setDeviceInfo({
+      mounted: true,
+      isIOS: isIOSDevice,
+      isIPhone: isIPhoneDevice,
+      isIPad: isIPadDevice,
+    });
   }, []);
 
-  if (!mounted) {
+  if (!deviceInfo.mounted) {
     return (
       <div className="relative z-[6] mt-8 md:mt-[-100px] mb-[-15px] md:mb-0 w-full 2xl:mt-[-65px]">
         <CarouselPlaceholder />
@@ -63,21 +63,21 @@ export default function HeroCarouselGate() {
     );
   }
 
-  const marginClass = isIPhone
+  const marginClass = deviceInfo.isIPhone
     ? "mb-[-50px]"
-    : isIPad
+    : deviceInfo.isIPad
     ? "mb-[-70px]"
     : "mb-[-15px]";
 
-  const topMarginClass = isIPhone
+  const topMarginClass = deviceInfo.isIPhone
     ? "mb-[-65px] mt-[-45px] md:mt-[-125px]"
-    : isIPad
+    : deviceInfo.isIPad
     ? "mt-[-75px] md:mt-[-200px]"
     : "mt-8 md:mt-[-100px]";
 
   return (
     <div className={`relative z-[6] ${topMarginClass} ${marginClass} md:mb-0 w-full 2xl:mt-[-65px]`}>
-      {isIOS ? <CssCarousel /> : <CurvedCarousel />}
+      {deviceInfo.isIOS ? <CssCarousel /> : <CurvedCarousel />}
     </div>
   );
 }

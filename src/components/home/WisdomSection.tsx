@@ -1,17 +1,15 @@
 'use client';
 
-import React, { memo, useState, useEffect, useRef } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 
 const VIMEO_SRC =
-  "https://player.vimeo.com/video/1200829690?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1";
+  "https://player.vimeo.com/video/1200829690?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1&autoplay=1";
 
 function WisdomSection() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [loadIframe, setLoadIframe] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const playerRef = useRef<any>(null);
   const borderRef = useRef<HTMLDivElement>(null);
   const [spinActive, setSpinActive] = useState(false);
 
@@ -26,34 +24,6 @@ function WisdomSection() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!loadIframe || !iframeRef.current) return;
-
-    let activePlayer: any = null;
-    let cancelled = false;
-
-    import("@vimeo/player").then(({ default: Player }) => {
-      if (cancelled || !iframeRef.current) return;
-      const player = new Player(iframeRef.current);
-      playerRef.current = player;
-      activePlayer = player;
-      player.on("ended", () => {
-        setIsPlaying(false);
-        player.unload();
-      });
-      player.play().catch((err: unknown) => {
-        console.error("Playback failed", err);
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      if (activePlayer) {
-        activePlayer.destroy();
-      }
-    };
-  }, [loadIframe]);
 
   const handlePlayClick = () => {
     setLoadIframe(true);
@@ -99,15 +69,15 @@ function WisdomSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.7 }}
           viewport={{ once: true }}
-          className="w-full max-w-5xl mx-auto relative"
+          className="w-full max-w-5xl mx-auto relative transform-gpu"
         >
           <div className="absolute -inset-0.5 bg-gradient-to-r from-transparent via-[#E3C770]/20 to-transparent rounded-3xl blur-xl opacity-30 transition-opacity duration-500 pointer-events-none" />
 
           <div className="relative w-full bg-[#1A1A1C] p-3 md:p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none group/player overflow-hidden">
-            <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
+            <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0 isolate">
               <div className="absolute inset-0 rounded-2xl border border-white/10" />
               <div
-                className={`absolute top-1/2 left-1/2 w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_30%,#E4C973_50%,transparent_70%)] will-change-transform ${
+                className={`absolute top-1/2 left-1/2 w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_30%,#E4C973_50%,transparent_70%)] ${
                   spinActive ? "animate-spin-border-slow" : ""
                 }`}
               />
@@ -117,7 +87,6 @@ function WisdomSection() {
             <div className="relative w-full aspect-video overflow-hidden bg-black border border-white/5 z-10 rounded-lg md:rounded-xl">
               {loadIframe && (
                 <iframe
-                  ref={iframeRef}
                   src={VIMEO_SRC}
                   className="w-full h-full border-0"
                   allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
@@ -138,6 +107,7 @@ function WisdomSection() {
                       src="/images/wisdom-2.png"
                       alt="PSS 2027 Chair Invite Poster"
                       fill
+                      priority
                       sizes="(max-width: 768px) 100vw, 896px"
                       className="object-cover select-none pointer-events-none"
                     />

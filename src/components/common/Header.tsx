@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import SweepNavLink from "./SweepNavLink";
 import Link from "next/link";
 import { Path } from "@/src/lib/path";
+import SweepNavLink from "./SweepNavLink";
 
 const SCROLL_THRESHOLD_PX = 5;
 

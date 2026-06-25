@@ -87,7 +87,7 @@ const speakers: Speaker[] = [
   {
     company: "Fredrik Haren",
     image: "/images/speakers/13.jpg",
-    flag: "https://flagcdn.com/w80/se.png",
+    flag: "/images/flags/se.png",
     country: "Sweden",
   },
   {
@@ -128,6 +128,7 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
           src={speaker.flag}
           alt={speaker.country}
           fill
+          sizes="(max-width: 640px) 36px, 44px"
           useSkeleton={false}
           loading="lazy"
           className="object-cover"

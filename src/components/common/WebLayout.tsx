@@ -1,7 +1,6 @@
+import CookieConsent from "./CookieConsent";
 import Footer from "./Footer";
 import Header from "./Header";
-
-import CookieConsent from "./CookieConsent";
 
 interface WebLayoutProps {
   children: React.ReactNode;
@@ -18,7 +17,7 @@ export default function WebLayout({
   return (
     <div className="bg-background w-full overflow-x-hidden">
       {header && <Header />}
-      <main className="min-h-screen">{children}</main>
+      <main className="min-h-dvh">{children}</main>
       {footer && <Footer />}
       <CookieConsent />
     </div>

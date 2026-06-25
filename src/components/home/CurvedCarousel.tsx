@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
-import * as THREE from "three";
+import { useRef, useEffect, useState } from "react";
 import { carouselTextureUrl, CAROUSEL_IMAGES } from "@/src/lib/carouselImageUrl";
+import * as THREE from "three";
 
 interface CurvedCarouselProps {
   baseSpeed?: number;

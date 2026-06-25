@@ -1,13 +1,3 @@
-import Link from "next/link";
-
-// function SponsorTile({ label }: { label: string }) {
-//   return (
-//     <div className="h-18 w-full rounded-xl border border-black/10 bg-white flex items-center justify-center">
-//       <span className="text-xs text-black/45">{label}</span>
-//     </div>
-//   );
-// }
-
 export default function Sponsors() {
   return (
     <section id="sponsors" className="w-full bg-[#F5F5F5] text-black">

@@ -1,5 +1,3 @@
-"use client";
-
 import Button from "../common/Button";
 
 export default function HeroCta() {

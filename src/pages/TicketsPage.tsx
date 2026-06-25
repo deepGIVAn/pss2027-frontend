@@ -1,7 +1,6 @@
 import WebLayout from "../components/common/WebLayout";
 import GetYourTicket from "../components/tickets/GetYourTicket";
 
-
 export default function TicketsPage() {
   return (
     <WebLayout header={true} footer={true}>

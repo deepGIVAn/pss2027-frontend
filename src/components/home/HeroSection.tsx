@@ -1,4 +1,4 @@
-import { carouselTextureUrl, CAROUSEL_IMAGES } from "@/src/lib/carouselImageUrl";
+import { CAROUSEL_IMAGES, carouselTextureUrl } from "@/src/lib/carouselImageUrl";
 import HeroCarouselGate from "./HeroCarouselGate";
 import HeroCta from "./HeroCta";
 

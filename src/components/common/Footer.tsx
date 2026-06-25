@@ -1,7 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-
-
 import { Path } from "@/src/lib/path";
 
 const quickLinks = [

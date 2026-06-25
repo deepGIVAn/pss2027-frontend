@@ -1,15 +1,12 @@
 "use client";
 
-import { useCallback, useState, memo } from "react";
+import { useCallback, useRef, memo } from "react";
 import { motion } from "framer-motion";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { EffectCoverflow, Navigation } from "swiper/modules";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
-
-import "swiper/css";
-import "swiper/css/effect-coverflow";
 
 type ExpectCard = {
   title: string;
@@ -101,18 +98,15 @@ ExpectCardTile.displayName = "ExpectCardTile";
 const slides = [...cards, ...cards, ...cards];
 
 export default function ExpectWhat() {
-  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
 
   const handleSwiper = useCallback((swiper: SwiperType) => {
-    setSwiperInstance(swiper);
+    swiperRef.current = swiper;
   }, []);
 
-  const handleCardClick = useCallback(
-    (index: number) => {
-      swiperInstance?.slideTo(index);
-    },
-    [swiperInstance]
-  );
+  const handleCardClick = useCallback((index: number) => {
+    swiperRef.current?.slideTo(index);
+  }, []);
 
   return (
     <section className="relative py-12 pt-24 lg:py-24 px-4 md:px-8 overflow-hidden text-black w-full">
@@ -137,14 +131,14 @@ export default function ExpectWhat() {
             <button
               type="button"
               className="h-9 md:h-10 w-9 md:w-10 rounded-full border border-black/10 flex items-center justify-center transition-all duration-300 bg-black text-white hover:bg-black/90 active:scale-95 shadow-sm"
-              onClick={() => swiperInstance?.slidePrev()}
+              onClick={() => swiperRef.current?.slidePrev()}
             >
               <IconChevronLeft className="h-6 w-6" />
             </button>
             <button
               type="button"
               className="h-9 md:h-10 w-9 md:w-10 rounded-full border border-black/10 flex items-center justify-center transition-all duration-300 bg-black text-white hover:bg-black/90 active:scale-95 shadow-sm"
-              onClick={() => swiperInstance?.slideNext()}
+              onClick={() => swiperRef.current?.slideNext()}
             >
               <IconChevronRight className="h-6 w-6" />
             </button>
@@ -185,31 +179,6 @@ export default function ExpectWhat() {
           </Swiper>
         </div>
       </div>
-
-      <style jsx global>{`
-        .business-excellence-swiper.swiper {
-          overflow: visible !important;
-        }
-        .business-excellence-swiper .swiper-wrapper {
-          overflow: visible !important;
-        }
-        .business-excellence-swiper .swiper-slide {
-          transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
-          opacity: 1;
-          pointer-events: auto;
-          z-index: 1;
-        }
-        .business-excellence-swiper .swiper-slide-active,
-        .business-excellence-swiper .swiper-slide:hover {
-          opacity: 1;
-          z-index: 10 !important;
-        }
-        .business-excellence-swiper .swiper-slide-prev,
-        .business-excellence-swiper .swiper-slide-next {
-          opacity: 1;
-          z-index: 5;
-        }
-      `}</style>
     </section>
   );
 }

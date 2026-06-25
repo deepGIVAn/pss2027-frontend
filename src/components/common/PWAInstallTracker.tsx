@@ -30,10 +30,17 @@ export default function PWAInstallTracker() {
     if (typeof window === "undefined") return;
 
     // 1. Get or generate unique device ID
-    let deviceId = localStorage.getItem("pss_pwa_device_id");
-    if (!deviceId) {
-      deviceId = generateUUID();
-      localStorage.setItem("pss_pwa_device_id", deviceId);
+    let deviceId: string | null = null;
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        deviceId = localStorage.getItem("pss_pwa_device_id");
+        if (!deviceId) {
+          deviceId = generateUUID();
+          localStorage.setItem("pss_pwa_device_id", deviceId);
+        }
+      }
+    } catch (e) {
+      console.warn("localStorage access failed:", e);
     }
 
     const platform = getPlatform();
@@ -42,11 +49,13 @@ export default function PWAInstallTracker() {
     const reportEvent = async (action: "install" | "open_standalone") => {
       try {
         await registerPWAInstall({
-          device_id: deviceId as string,
+          device_id: deviceId || "unknown_device",
           platform,
           action,
         });
-        localStorage.setItem("pss_pwa_last_reported_action", action);
+        if (typeof window !== "undefined" && window.localStorage) {
+          localStorage.setItem("pss_pwa_last_reported_action", action);
+        }
       } catch (err) {
         console.error("Failed to register PWA install stats:", err);
       }
@@ -57,7 +66,14 @@ export default function PWAInstallTracker() {
       window.matchMedia("(display-mode: standalone)").matches || 
       (window.navigator as any).standalone === true;
 
-    const lastReported = localStorage.getItem("pss_pwa_last_reported_action");
+    let lastReported: string | null = null;
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        lastReported = localStorage.getItem("pss_pwa_last_reported_action");
+      }
+    } catch (e) {
+      console.warn("Failed to get last reported status from localStorage:", e);
+    }
 
     if (isStandalone) {
       // If it is standalone, and we haven't logged it as installed/opened yet, report it.

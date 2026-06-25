@@ -58,10 +58,12 @@ export default function HomeLayout({
   }, []);
 
   return (
-    <WebLayout footer={footer} animate={animate} header={header}>
-      <CurtainLoader>{children}</CurtainLoader>
+    <>
+      <WebLayout footer={footer} animate={animate} header={header}>
+        <CurtainLoader>{children}</CurtainLoader>
+      </WebLayout>
       <FloatingActionBar showBar={showBar} scrollTo={scrollTo} />
       <SponsorsChatOverlay />
-    </WebLayout>
+    </>
   );
 }

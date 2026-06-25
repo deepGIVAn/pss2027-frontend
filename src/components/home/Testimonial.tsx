@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { motion } from "framer-motion";
 import { fetchRandomPulse } from "@/src/lib/api";
@@ -39,8 +39,8 @@ export default function Testimonial() {
           });
         }
       })
-      .catch((err) => {
-        console.warn("Failed to load pulse from API, using default static pulse:", err);
+      .catch(() => {
+        console.info("Using default static pulse (backend API offline).");
       });
     return () => {
       isMounted = false;

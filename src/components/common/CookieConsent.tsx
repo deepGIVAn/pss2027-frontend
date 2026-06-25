@@ -7,8 +7,14 @@ export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("cookie-consent");
-    if (consent) return;
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        const consent = localStorage.getItem("cookie-consent");
+        if (consent) return;
+      }
+    } catch (e) {
+      console.warn("localStorage check failed in CookieConsent:", e);
+    }
 
     const show = () => setIsVisible(true);
 
@@ -22,12 +28,24 @@ export default function CookieConsent() {
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem("cookie-consent", "accepted");
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        localStorage.setItem("cookie-consent", "accepted");
+      }
+    } catch (e) {
+      console.warn("Failed to save cookie consent:", e);
+    }
     setIsVisible(false);
   };
 
   const handleDecline = () => {
-    localStorage.setItem("cookie-consent", "declined");
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        localStorage.setItem("cookie-consent", "declined");
+      }
+    } catch (e) {
+      console.warn("Failed to save cookie decline:", e);
+    }
     setIsVisible(false);
   };
 

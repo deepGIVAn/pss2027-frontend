@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IconShare, IconPlus, IconX, IconDownload, IconDeviceMobile, IconDots } from "@tabler/icons-react";
+import { IconX } from "@tabler/icons-react";
 import Link from "next/link";
 import { Path } from "@/src/lib/path";
-
 
 export default function PWAInstallPrompt() {
   const [isVisible, setIsVisible] = useState(false);

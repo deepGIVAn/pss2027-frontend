@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import { CAROUSEL_IMAGES } from "@/src/lib/carouselImageUrl";
 
@@ -12,7 +9,7 @@ export default function CssCarousel() {
     <div className="relative w-full h-[380px] md:h-[500px] overflow-hidden bg-white flex items-center justify-center select-none">
       <div className="perspective-container relative w-full h-full flex items-center justify-center overflow-visible">
         {/* 3D Rotating Stage Container */}
-        <div className="relative w-[360px] h-[320px] md:w-[450px] md:h-[380px] transform-style-3d animate-css-3d-carousel will-change-transform">
+        <div className="relative w-[360px] h-[320px] md:w-[450px] md:h-[380px] transform-style-3d animate-css-3d-carousel">
           {cylinderImages.map((src, index) => {
             const angle = index * 30; // 12 cards spaced at 30 degrees
             return (

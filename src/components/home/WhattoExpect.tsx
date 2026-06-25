@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import ImageWithLoader from "../common/ImageWithLoader";
 import { Anton } from "next/font/google";
 import { motion } from "framer-motion";
@@ -158,16 +158,6 @@ function StatCard({
 }
 
 export default function WhattoExpect() {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px)");
-    setIsDesktop(media.matches);
-    const listener = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
-    media.addEventListener("change", listener);
-    return () => media.removeEventListener("change", listener);
-  }, []);
-
   return (
     <section id="expectations" className="w-full bg-white text-black py-12 md:py-24">
       <div className="w-full">
@@ -182,13 +172,14 @@ export default function WhattoExpect() {
         {/* Exact 7-Column, 4-Row Grid Parent with absolute position mapping */}
         <div className="grid grid-cols-2 md:grid-cols-7 md:grid-rows-4 gap-2 md:gap-4 w-full md:aspect-[7/4] bg-white rounded-none">
 
-          {/* Card 1: Video (col-start-1 col-end-4 row-start-1 row-end-3) on Desktop, Image on Mobile */}
+          {/* Card 1: Video on Desktop, Image on Mobile */}
           <div className="col-span-2 md:col-start-1 md:col-end-4 md:row-start-1 md:row-end-3 h-[210px] md:h-auto">
-            {isDesktop ? (
+            <div className="hidden md:block h-full w-full">
               <VideoCard src="https://player.vimeo.com/video/1201117459?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1" />
-            ) : (
-              <ImageCard src="/images/pss2027.avif" alt="PSS 2027" unoptimized={true} />
-            )}
+            </div>
+            <div className="block md:hidden h-full w-full">
+              <ImageCard src="/images/pss2027.avif" alt="PSS 2027" />
+            </div>
           </div>
 
           {/* Card 2: Stat "100+ Talks" (col-start-4 col-end-5 row-start-1 row-end-2) */}
@@ -203,7 +194,7 @@ export default function WhattoExpect() {
 
           {/* Card 3: Image (col-start-5 col-end-7 row-start-1 row-end-2) */}
           <div className="col-span-1 md:col-start-5 md:col-end-7 md:row-start-1 md:row-end-2 h-[180px] md:h-auto">
-            <ImageCard src="/images/card2.avif" alt="Summit social bonfire gathering" unoptimized={true} />
+            <ImageCard src="/images/card2.avif" alt="Summit social bonfire gathering"  />
           </div>
 
           {/* Card 4: Image (col-start-7 col-end-8 row-start-1 row-end-2) */}
@@ -213,12 +204,12 @@ export default function WhattoExpect() {
 
           {/* Card 5: Image (col-start-4 col-end-6 row-start-2 row-end-3) */}
           <div className="col-span-1 md:col-start-4 md:col-end-6 md:row-start-2 md:row-end-3 aspect-square md:aspect-auto md:h-auto">
-            <ImageCard src="/images/carousel/11.avif" alt="Summit amphitheater stage" unoptimized={true} />
+            <ImageCard src="/images/carousel/11.avif" alt="Summit amphitheater stage"  />
           </div>
 
           {/* Card 6: Video (col-start-6 col-end-8 row-start-2 row-end-4) */}
           <div className="col-span-2 md:col-start-6 md:col-end-8 md:row-start-2 md:row-end-4 h-[320px] md:h-auto">
-            <ImageCard src="/images/carousel/14.avif" alt="Keynote session panel speakers" unoptimized={true} />
+            <ImageCard src="/images/carousel/14.avif" alt="Keynote session panel speakers"  />
           </div>
 
           {/* Card 7: Image (col-start-1 col-end-2 row-start-3 row-end-4) */}

@@ -1,14 +1,12 @@
 "use client";
 
-import ImageWithLoader from "../common/ImageWithLoader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { Autoplay } from "swiper/modules";
 import { useCallback, useMemo, useRef, useState } from "react";
 import Button from "../common/Button";
 import { useSwiperAutoplayInView } from "@/src/lib/useSwiperAutoplayInView";
-
-import "swiper/css";
+import ImageWithLoader from "../common/ImageWithLoader";
 
 const SLIDES = [
   "/images/journey2.avif",

@@ -1,10 +1,7 @@
-import React from "react";
 import Button from "../common/Button";
 import ImageWithLoader from "../common/ImageWithLoader";
 
-
 export default function TwoDaysTransformation() {
-
   const phases = [
     {
       phase: "01",
@@ -103,6 +100,7 @@ export default function TwoDaysTransformation() {
               height={130}
               useSkeleton={false}
               className="h-[70px] md:h-[130px] w-auto object-contain select-none"
+              style={{ width: "auto" }}
             />
           )}
         </div>

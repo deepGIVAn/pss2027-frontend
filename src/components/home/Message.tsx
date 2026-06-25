@@ -1,17 +1,15 @@
 "use client";
 
-import React, { useState, memo, useEffect, useRef } from "react";
+import { useState, memo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 const VIMEO_SRC =
-  "https://player.vimeo.com/video/1200841580?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1";
+  "https://player.vimeo.com/video/1200841580?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&api=1&autoplay=1";
 
 function Message() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [loadIframe, setLoadIframe] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const playerRef = useRef<any>(null);
   const borderRef = useRef<HTMLDivElement>(null);
   const [spinActive, setSpinActive] = useState(false);
 
@@ -26,34 +24,6 @@ function Message() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!loadIframe || !iframeRef.current) return;
-
-    let activePlayer: any = null;
-    let cancelled = false;
-
-    import("@vimeo/player").then(({ default: Player }) => {
-      if (cancelled || !iframeRef.current) return;
-      const player = new Player(iframeRef.current);
-      playerRef.current = player;
-      activePlayer = player;
-      player.on("ended", () => {
-        setIsPlaying(false);
-        player.unload();
-      });
-      player.play().catch((err: unknown) => {
-        console.error("Playback failed", err);
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      if (activePlayer) {
-        activePlayer.destroy();
-      }
-    };
-  }, [loadIframe]);
 
   const handlePlayClick = () => {
     setLoadIframe(true);
@@ -84,7 +54,7 @@ function Message() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="w-full relative z-20 -mt-[28.125%]"
+            className="w-full relative z-20 -mt-[28.125%] transform-gpu"
           >
             <div className="absolute bottom-full left-0 right-0 text-center mb-8 md:mb-14 pointer-events-none">
               <h2 className="heading-1 uppercase text-[#0A0B11]">
@@ -95,10 +65,10 @@ function Message() {
             <div className="absolute -inset-1 bg-gradient-to-r from-transparent via-[#E3C770]/15 to-transparent rounded-3xl blur-2xl opacity-40 pointer-events-none" />
 
             <div className="relative w-full bg-[#12131A] p-2 md:p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] select-none group/player overflow-hidden border border-white/5">
-              <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0">
+              <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0 isolate">
                 <div className="absolute inset-0 rounded-2xl border border-white/5" />
                 <div
-                  className={`absolute top-1/2 left-1/2 w-[160%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_40%,#E4C973_50%,transparent_60%)] will-change-transform ${
+                  className={`absolute top-1/2 left-1/2 w-[160%] aspect-square -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_40%,#E4C973_50%,transparent_60%)] ${
                     spinActive ? "animate-spin-border-medium" : ""
                   }`}
                 />
@@ -108,7 +78,6 @@ function Message() {
               <div className="relative w-full aspect-video overflow-hidden bg-black rounded-lg border border-white/5 z-10">
                 {loadIframe && (
                   <iframe
-                    ref={iframeRef}
                     src={VIMEO_SRC}
                     className="w-full h-full border-0"
                     allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
@@ -129,6 +98,7 @@ function Message() {
                         src="/images/president.avif"
                         alt="Thumbnail"
                         fill
+                        sizes="(max-width: 1024px) 100vw, 1024px"
                         className="object-cover select-none pointer-events-none"
                       />
 

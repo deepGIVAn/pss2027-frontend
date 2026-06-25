@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -8,9 +8,15 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_CURTAIN = [0.65, 0, 0.35, 1] as const;
 
 function shouldPlayCurtain() {
-  const hasSeen = sessionStorage.getItem("pss2027_curtain_seen");
-  const isPreview = window.location.search.includes("preview=true");
-  return !hasSeen || isPreview;
+  try {
+    if (typeof window === "undefined" || !window.sessionStorage) return true;
+    const hasSeen = sessionStorage.getItem("pss2027_curtain_seen");
+    const isPreview = window.location.search.includes("preview=true");
+    return !hasSeen || isPreview;
+  } catch (e) {
+    console.warn("sessionStorage access failed:", e);
+    return true;
+  }
 }
 
 function lockScroll() {
@@ -38,8 +44,15 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
     const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
     const playCurtain = shouldPlayCurtain();
 
+    if (isMobileViewport) {
+      setIsMobile(true);
+      setContentRevealed(true);
+      setIsVisible(false);
+      return;
+    }
+
     const timer = setTimeout(() => {
-      setIsMobile(isMobileViewport);
+      setIsMobile(false);
       if (!playCurtain) {
         setContentRevealed(true);
       } else {
@@ -70,7 +83,13 @@ export default function CurtainLoader({ children }: CurtainLoaderProps) {
   };
 
   const handleCurtainComplete = () => {
-    sessionStorage.setItem("pss2027_curtain_seen", "true");
+    try {
+      if (typeof window !== "undefined" && window.sessionStorage) {
+        sessionStorage.setItem("pss2027_curtain_seen", "true");
+      }
+    } catch (e) {
+      console.warn("Failed to set sessionStorage:", e);
+    }
     setIsVisible(false);
     setIsExiting(false);
   };
