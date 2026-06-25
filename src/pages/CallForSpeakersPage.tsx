@@ -19,7 +19,7 @@ import { Path } from "../lib/path";
 export default function CallForSpeakersPage() {
   return (
     <WebLayout header={true} footer={true}>
-      <section className="relative z-10 w-full min-h-screen bg-white px-4 pt-32 pb-24 md:pt- md:pb-32 overflow-hidden flex flex-col justify-center">
+      <section className="relative z-10 w-full min-h-screen bg-white px-4 pt-40 pb-18 md:pt-44 md:pb-32 overflow-hidden flex flex-col justify-center">
         {/* Modern decorative grid background pattern (like ComingSoonPage) */}
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_80%,transparent_100%)]" />
 
@@ -40,7 +40,7 @@ export default function CallForSpeakersPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
-                className="relative aspect-video sm:aspect-4/3 lg:aspect-square w-full overflow-hidden rounded-3xl border border-slate-100 shadow-[0_20px_20px_rgba(0,0,0,0.15)] group"
+                className="relative aspect-square sm:aspect-square lg:aspect-square w-full overflow-hidden rounded-3xl border border-slate-100 shadow-[0_20px_20px_rgba(0,0,0,0.15)] group"
               >
                 <Image
                   src="/images/call-for-speakers.avif"
