@@ -170,10 +170,11 @@ button, a {
   .animate-hero-fade-in,
   .animate-hero-rise,
   .animate-spin-border-slow,
-  .animate-spin-border-medium {
-    animation: none;
+  .animate-spin-border-medium,
+  .animate-css-3d-carousel {
+    animation: none !important;
     opacity: 1;
-    transform: none;
+    transform: none !important;
   }
 }
 
@@ -236,7 +237,11 @@ button, a {
 
 @media (max-width: 768px) {
   .animate-css-3d-carousel {
-    animation-duration: 35s;
+    animation: none !important;
+  }
+  .animate-spin-border-slow,
+  .animate-spin-border-medium {
+    animation: none !important;
   }
 }
 

@@ -132,6 +132,7 @@ export default function ExpectWhat() {
               type="button"
               className="h-9 md:h-10 w-9 md:w-10 rounded-full border border-black/10 flex items-center justify-center transition-all duration-300 bg-black text-white hover:bg-black/90 active:scale-95 shadow-sm"
               onClick={() => swiperRef.current?.slidePrev()}
+              aria-label="Previous slide"
             >
               <IconChevronLeft className="h-6 w-6" />
             </button>
@@ -139,6 +140,7 @@ export default function ExpectWhat() {
               type="button"
               className="h-9 md:h-10 w-9 md:w-10 rounded-full border border-black/10 flex items-center justify-center transition-all duration-300 bg-black text-white hover:bg-black/90 active:scale-95 shadow-sm"
               onClick={() => swiperRef.current?.slideNext()}
+              aria-label="Next slide"
             >
               <IconChevronRight className="h-6 w-6" />
             </button>
