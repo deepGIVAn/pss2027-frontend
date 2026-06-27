@@ -13,10 +13,11 @@ import {
   IconMessageCircle,
 } from "@tabler/icons-react";
 import WebLayout from "../components/common/WebLayout";
-import { DELEGATE_CATEGORIES, DelegateCategoryKey } from "../lib/delegates-category";
+import { getDelegateCategoriesMatched } from "../lib/delegates-category";
 import { formatLinkedInUrl } from "../lib/delegate-helper";
 import Button from "../components/common/Button";
 import { Delegate } from "./DelegatesPage";
+import ImageWithLoader from "../components/common/ImageWithLoader";
 
 interface DelegateProfilePageProps {
   delegate: Delegate;
@@ -60,24 +61,18 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
     return list;
   };
 
-  // Helper to split comma categories into readable names
+  // Helper to retrieve matched categories as formatted pills
   const renderCategoriesPills = (csvCategories: string) => {
-    if (!csvCategories) return null;
-    return csvCategories
-      .split(",")
-      .map((slug) => slug.trim())
-      .filter((slug) => slug !== "")
-      .map((slug) => {
-        const displayName = DELEGATE_CATEGORIES[slug as DelegateCategoryKey] || slug;
-        return (
-          <span
-            key={slug}
-            className="text-[10px] sm:text-[11px] font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full border border-slate-200/50 inline-block"
-          >
-            {displayName}
-          </span>
-        );
-      });
+    const matched = getDelegateCategoriesMatched(csvCategories);
+    if (matched.length === 0) return null;
+    return matched.map(({ key, value }) => (
+      <span
+        key={key}
+        className="text-[10px] sm:text-[11px] font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full border border-slate-200/50 inline-block"
+      >
+        {value}
+      </span>
+    ));
   };
 
   return (
@@ -136,15 +131,28 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
 
             {/* Right Side: Details Card Block */}
             <div className="lg:col-span-8 w-full">
-              <div className="bg-white rounded-[32px] border border-slate-100 shadow-xl p-6 sm:p-10 md:p-12 relative z-10 flex flex-col gap-6">
-                
+              <div className="bg-white rounded-[32px] border border-slate-100 group/card shadow-xl p-6 sm:p-10 md:p-12 relative z-10 flex flex-col gap-6">
+
+                {/* Brand watermark background pattern */}
+                <div className="absolute right-0 md:-right-10 top-4 w-[120px] h-[120px] md:w-[240px] md:h-[100px] opacity-[0.15] group-hover/card:opacity-[0.25] transition-opacity duration-300 pointer-events-none select-none z-0">
+                  <ImageWithLoader
+                    src="/images/logo2.png"
+                    alt=""
+                    fill
+                    sizes="120px"
+                    loading="lazy"
+                    className="object-contain"
+                    useSkeleton={false}
+                  />
+                </div>
+
                 {/* Meta Header block: Category label + Share button */}
                 <div className="flex items-center justify-between border-b border-slate-50 pb-4">
-                  <span className="text-[10px] sm:text-xs font-bold text-slate-400 tracking-widest uppercase">
+                  <span className="text-[10px] sm:text-xs font-bold text-(--yellow-primary) tracking-widest uppercase">
                     PSS 2027 Delegate
                   </span>
                   
-                  <Button
+                  {/* <Button
                     variant="outline"
                     size="lg"
                     onClick={handleShare}
@@ -153,7 +161,7 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                     iconPosition="left"
                   >
                     {copied ? "Copied!" : "Share"}
-                  </Button>
+                  </Button> */}
                 </div>
 
                 {/* Profile Title and Moniker details */}
@@ -171,9 +179,9 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                   {/* Focus / Problem Solved */}
                   {delegate.problem_solved && (
                     <div className="flex flex-col gap-2.5">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-(--yellow-primary) flex items-center gap-1.5">
                         {/* <IconBriefcase className="w-4 h-4 text-[var(--blue-primary)]" /> */}
-                        Problem Solved
+                        What I solve
                       </h4>
                       <blockquote className="text-base font-semibold text-slate-800 pl-4 border-l-4 border-[var(--yellow-primary)] py-1 italic leading-relaxed">
                         &ldquo;{delegate.problem_solved}&rdquo;
@@ -184,7 +192,7 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                   {/* Profile Description */}
                   {delegate.introduction && (
                     <div className="flex flex-col gap-2.5">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-(--yellow-primary) flex items-center gap-1.5">
                         {/* <IconUser className="w-4 h-4 text-[var(--blue-primary)]" /> */}
                         Biography
                       </h4>
@@ -234,7 +242,7 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                       rel="noopener noreferrer"
                       variant="primary"
                       size="lg"
-                      className="h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase group text-white border-none cursor-pointer"
+                      className="h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase text-white border-none cursor-pointer"
                       icon={<IconBrandLinkedin className="w-5 h-5" />}
                       iconPosition="left"
                     >

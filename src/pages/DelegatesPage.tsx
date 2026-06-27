@@ -7,17 +7,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   IconSearch,
   IconX,
-  IconBrandLinkedin,
   IconChevronLeft,
   IconChevronRight,
   IconChevronDown,
   IconUser,
-  // IconBriefcase,
   IconInfoCircle,
 } from "@tabler/icons-react";
 import WebLayout from "../components/common/WebLayout";
 import Button from "../components/common/Button";
-import { DELEGATE_CATEGORIES } from "../lib/delegates-category";
+import { DELEGATE_CATEGORIES, getDelegateCategoryKeys } from "../lib/delegates-category";
 import { formatLinkedInUrl } from "../lib/delegate-helper";
 
 export interface Delegate {
@@ -61,13 +59,10 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
         d.problem_solved.toLowerCase().includes(searchQuery.toLowerCase()) ||
         d.introduction.toLowerCase().includes(searchQuery.toLowerCase());
 
-      // 2. Category Dropdown Filter (checking comma-separated slugs in CSV)
+      // 2. Category Dropdown Filter
       const matchesCategory =
         selectedCategory === "all" ||
-        d.categories
-          .split(",")
-          .map((c) => c.trim().toLowerCase())
-          .includes(selectedCategory.toLowerCase());
+        getDelegateCategoryKeys(d.categories).includes(selectedCategory);
 
       return matchesSearch && matchesCategory;
     });
@@ -249,10 +244,17 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()} // Prevent navigation when clicking LinkedIn link
-                                  className="text-slate-400 hover:text-[#0077B5] transition-colors shrink-0 p-0.5 rounded hover:bg-slate-50"
+                                  className="shrink-0 transition-opacity duration-200 hover:opacity-85"
                                   title="LinkedIn Profile"
                                 >
-                                  <IconBrandLinkedin className="w-4 h-4 sm:w-5 h-5" />
+                                  <Image
+                                    src="/images/linkedin-icon.png"
+                                    alt="LinkedIn"
+                                    width={20}
+                                    height={20}
+                                    unoptimized
+                                    className="w-8 h-8 object-contain relative -top-7 -right-6"
+                                  />
                                 </a>
                               )}
                             </div>
@@ -266,14 +268,14 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                           </div>
                         </div>
 
-                        {/* Bottom Section: Problem Solved */}
-                        {delegate.problem_solved && (
+                        {/* Bottom Section: Biography */}
+                        {delegate.introduction && (
                           <div className="border-t border-slate-100/80 pt-4 flex flex-col gap-1.5">
                             <div className="text-[11px] sm:text-xs font-bold text-[var(--blue-primary)] tracking-wider uppercase">
-                              Problem Solved
+                              Biography
                             </div>
-                            <p className="text-slate-500 text-xs font-normal leading-relaxed line-clamp-3">
-                              {delegate.problem_solved}
+                            <p className="text-slate-500 text-xs font-normal leading-relaxed line-clamp-2">
+                              {delegate.introduction}
                             </p>
                           </div>
                         )}
