@@ -5,6 +5,7 @@
   --foreground: #000000;
   --blue-primary: #007CBA;
   --black-primary: #0A0B11;
+  --yellow-primary: #CEAC44;
 }
 
 @theme inline {
@@ -27,7 +28,8 @@ body {
 }
 
 /* Base interactive resets for iOS & accessibility */
-button, a {
+button,
+a {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -102,6 +104,7 @@ button, a {
   0% {
     transform: translate(-50%, -50%) rotate(0deg);
   }
+
   100% {
     transform: translate(-50%, -50%) rotate(360deg);
   }
@@ -239,6 +242,7 @@ button, a {
   .animate-css-3d-carousel {
     animation: none !important;
   }
+
   .animate-spin-border-slow,
   .animate-spin-border-medium {
     animation: none !important;
@@ -260,15 +264,18 @@ button, a {
 .business-excellence-swiper.swiper {
   overflow: visible !important;
 }
+
 .business-excellence-swiper .swiper-wrapper {
   overflow: visible !important;
 }
+
 .business-excellence-swiper .swiper-slide {
   transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
   opacity: 1;
   pointer-events: auto;
   z-index: 1;
 }
+
 .business-excellence-swiper .swiper-slide-active {
   opacity: 1;
   z-index: 10 !important;
@@ -280,6 +287,7 @@ button, a {
     z-index: 10 !important;
   }
 }
+
 .business-excellence-swiper .swiper-slide-prev,
 .business-excellence-swiper .swiper-slide-next {
   opacity: 1;

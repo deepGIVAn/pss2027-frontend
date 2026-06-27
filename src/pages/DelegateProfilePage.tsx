@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   IconBrandLinkedin,
   IconChevronLeft,
@@ -15,6 +15,7 @@ import {
 import WebLayout from "../components/common/WebLayout";
 import { DELEGATE_CATEGORIES, DelegateCategoryKey } from "../lib/delegates-category";
 import { formatLinkedInUrl } from "../lib/delegate-helper";
+import Button from "../components/common/Button";
 import { Delegate } from "./DelegatesPage";
 
 interface DelegateProfilePageProps {
@@ -23,6 +24,11 @@ interface DelegateProfilePageProps {
 
 export default function DelegateProfilePage({ delegate }: DelegateProfilePageProps) {
   const [copied, setCopied] = useState(false);
+  const router = useRouter();
+
+  if (!delegate) {
+    return null;
+  }
 
   // Clipboard copy for share
   const handleShare = () => {
@@ -116,13 +122,16 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
               </div>
 
               {/* See All Delegates Button */}
-              <Link
-                href="/delegates"
-                className="w-full max-w-[280px] sm:max-w-[320px] bg-slate-900 hover:bg-slate-800 text-white py-3.5 px-6 rounded-2xl transition-all duration-200 font-semibold uppercase text-xs tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg focus:outline-none"
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() => router.push("/delegates")}
+                className="w-full max-w-[280px] sm:max-w-[320px] h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase group text-white border-none cursor-pointer"
+                icon={<IconChevronLeft className="w-4 h-4" />}
+                iconPosition="left"
               >
-                <IconChevronLeft className="w-4 h-4" />
-                <span>See all delegates</span>
-              </Link>
+                See all delegates
+              </Button>
             </div>
 
             {/* Right Side: Details Card Block */}
@@ -135,22 +144,16 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                     PSS 2027 Delegate
                   </span>
                   
-                  <button
+                  <Button
+                    variant="outline"
+                    size="lg"
                     onClick={handleShare}
-                    className="flex items-center gap-1.5 border border-slate-200 hover:bg-slate-50 active:bg-slate-100/50 px-4 py-2 rounded-full text-xs font-semibold text-slate-600 transition-all duration-200 shadow-sm cursor-pointer"
+                    className="h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase group border-slate-200 bg-white hover:border-slate-300 hover:bg-white text-slate-600 cursor-pointer shadow-sm"
+                    icon={copied ? <IconCheck className="w-4 h-4 text-green-500" /> : <IconShare className="w-4 h-4" />}
+                    iconPosition="left"
                   >
-                    {copied ? (
-                      <>
-                        <IconCheck className="w-3.5 h-3.5 text-green-500" />
-                        <span className="text-green-600">Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <IconShare className="w-3.5 h-3.5" />
-                        <span>Share</span>
-                      </>
-                    )}
-                  </button>
+                    {copied ? "Copied!" : "Share"}
+                  </Button>
                 </div>
 
                 {/* Profile Title and Moniker details */}
@@ -172,7 +175,7 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                         {/* <IconBriefcase className="w-4 h-4 text-[var(--blue-primary)]" /> */}
                         Problem Solved
                       </h4>
-                      <blockquote className="text-base font-semibold text-slate-800 pl-4 border-l-4 border-[var(--blue-primary)] py-1 italic leading-relaxed">
+                      <blockquote className="text-base font-semibold text-slate-800 pl-4 border-l-4 border-[var(--yellow-primary)] py-1 italic leading-relaxed">
                         &ldquo;{delegate.problem_solved}&rdquo;
                       </blockquote>
                     </div>
@@ -225,15 +228,18 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                   </div>
                   
                   {delegate.linkedin && (
-                    <a
+                    <Button
                       href={formatLinkedInUrl(delegate.linkedin)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 bg-[#0077B5] hover:bg-[#0077B5]/90 text-white px-6 py-3 rounded-full text-xs font-bold transition-all duration-200 shadow-md hover:shadow-lg"
+                      variant="primary"
+                      size="lg"
+                      className="h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase group text-white border-none cursor-pointer"
+                      icon={<IconBrandLinkedin className="w-5 h-5" />}
+                      iconPosition="left"
                     >
-                      <IconBrandLinkedin className="w-5 h-5" />
-                      <span>LinkedIn</span>
-                    </a>
+                      LinkedIn
+                    </Button>
                   )}
                 </div>
 

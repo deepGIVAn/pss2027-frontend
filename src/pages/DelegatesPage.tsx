@@ -103,7 +103,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
 
   return (
     <WebLayout header={true} footer={true}>
-      <section className="relative z-10 w-full min-h-screen bg-white px-4 pt-36 pb-20 overflow-hidden flex flex-col items-center">
+      <section className="relative z-10 w-full min-h-screen bg-white px-4 pt-36 md:pt-48 pb-20 overflow-hidden flex flex-col items-center">
         {/* Modern decorative grid background pattern matching ComingSoonPage */}
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
 
@@ -115,7 +115,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
           
           {/* Header Title Section */}
           <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
-            <h1 className="text-[32px] md:text-[54px] leading-tight font-semibold tracking-[-0.03em] uppercase font-unbounded">
+            <h1 className="text-[34px] md:text-[64px] leading-[1.05] font-semibold tracking-[-0.03em] uppercase animate-hero-rise animation-delay-200">
               Delegates <span className="text-[var(--blue-primary)]">Directory</span>
             </h1>
             <p className="text-slate-500 text-sm md:text-base font-normal leading-relaxed">

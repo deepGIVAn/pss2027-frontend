@@ -9,7 +9,7 @@ import { twMerge } from "tailwind-merge";
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 
-interface ButtonProps extends HTMLMotionProps<"button"> {
+type BaseButtonProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
@@ -17,7 +17,14 @@ interface ButtonProps extends HTMLMotionProps<"button"> {
   icon?: ReactNode;
   iconPosition?: "left" | "right";
   className?: string;
-}
+  href?: string;
+  target?: string;
+  rel?: string;
+};
+
+export type ButtonProps = BaseButtonProps & 
+  Omit<HTMLMotionProps<"button">, keyof BaseButtonProps> & 
+  Omit<HTMLMotionProps<"a">, keyof BaseButtonProps>;
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: "h-9 px-3 text-sm",
@@ -44,6 +51,9 @@ function Button({
   fullWidth = false,
   icon,
   iconPosition = "left",
+  href,
+  target,
+  rel,
   ...props
 }: ButtonProps) {
   const hasIcon = Boolean(icon);
@@ -68,18 +78,37 @@ function Button({
     </>
   );
 
+  const sharedClasses = twMerge(
+    "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
+    sizeClasses[size],
+    variantClasses[variant],
+    fullWidth ? "w-full" : "",
+    className
+  );
+
+  if (href) {
+    const { type, ...aProps } = props as any;
+    return (
+      <motion.a
+        href={href}
+        target={target}
+        rel={rel}
+        whileTap={{ scale: 0.98 }}
+        transition={{ type: "spring", stiffness: 600, damping: 35 }}
+        className={sharedClasses}
+        {...aProps}
+      >
+        {content}
+      </motion.a>
+    );
+  }
+
   return (
     <motion.button
       whileTap={{ scale: 0.98 }}
       transition={{ type: "spring", stiffness: 600, damping: 35 }}
-      {...props}
-      className={twMerge(
-        "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
-        sizeClasses[size],
-        variantClasses[variant],
-        fullWidth ? "w-full" : "",
-        className
-      )}
+      className={sharedClasses}
+      {...(props as any)}
     >
       {content}
     </motion.button>
