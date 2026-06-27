@@ -109,7 +109,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
         <div className="max-w-[1280px] w-full mx-auto px-4 relative z-20 flex flex-col gap-10">
           
           {/* Header Title Section */}
-          <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
+          <div className="text-center max-w-4xl mx-auto flex flex-col gap-4">
             <h1 className="text-[34px] md:text-[64px] leading-[1.05] font-semibold tracking-[-0.03em] uppercase animate-hero-rise animation-delay-200">
               Delegates <span className="text-[var(--blue-primary)]">Directory</span>
             </h1>
@@ -153,7 +153,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                 }}
                 className="w-full bg-slate-50 border border-slate-200/80 focus:border-[var(--blue-primary)] hover:border-slate-300 rounded-full px-5 py-3 pr-10 text-sm text-slate-700 focus:outline-none appearance-none cursor-pointer transition-all duration-200 font-medium"
               >
-                <option value="all">All Categories</option>
+                <option value="all">All</option>
                 {Object.entries(DELEGATE_CATEGORIES)
                   .filter(([key]) => key !== "all")
                   .map(([key, value]) => (
