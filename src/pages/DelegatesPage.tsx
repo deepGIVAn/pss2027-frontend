@@ -271,9 +271,9 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                         {/* Bottom Section: Biography */}
                         {delegate.introduction && (
                           <div className="border-t border-slate-100/80 pt-4 flex flex-col gap-1.5">
-                            <div className="text-[11px] sm:text-xs font-bold text-[var(--blue-primary)] tracking-wider uppercase">
+                            {/* <div className="text-[11px] sm:text-xs font-bold text-[var(--blue-primary)] tracking-wider uppercase">
                               Biography
-                            </div>
+                            </div> */}
                             <p className="text-slate-500 text-xs font-normal leading-relaxed line-clamp-2">
                               {delegate.introduction}
                             </p>
