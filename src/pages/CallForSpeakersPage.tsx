@@ -250,7 +250,7 @@ export default function CallForSpeakersPage() {
                     variant="outline"
                     size="lg"
                     fullWidth
-                    className="h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase border-neutral-200 hover:border-neutral-300 hover:bg-slate-50"
+                className="h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase border-neutral-200 bg-white hover:border-neutral-300 hover:bg-white"
                   >
                     Contact coordinator
                   </Button>

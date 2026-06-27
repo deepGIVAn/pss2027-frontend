@@ -15,7 +15,7 @@ export default function WebLayout({
   header = true,
 }: WebLayoutProps) {
   return (
-    <div className="bg-background w-full overflow-x-hidden">
+    <div className="bg-background w-full overflow-x-clip">
       {header && <Header />}
       <main className="min-h-dvh">{children}</main>
       {footer && <Footer />}

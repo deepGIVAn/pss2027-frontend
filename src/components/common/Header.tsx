@@ -63,8 +63,8 @@ export default function Header() {
         <nav
           className={`pointer-events-auto flex w-full max-w-[1440px] items-center rounded-full border transition-all duration-300 sm:rounded-full ${
             scrolled
-              ? "border-black/12 bg-white md:bg-white/95 shadow-[0_12px_40px_rgba(0,0,0,0.12)] md:backdrop-blur-xl"
-              : "border-black/8 bg-white md:bg-white/90 shadow-[0_8px_32px_rgba(0,0,0,0.08)] md:backdrop-blur-xl"
+              ? "border-black/12 bg-white md:bg-white shadow-[0_12px_40px_rgba(0,0,0,0.12)] md:backdrop-blur-xl"
+              : "border-black/8 bg-white md:bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)] md:backdrop-blur-xl"
           }`}
         >
           <div className="flex h-18 w-full items-center justify-between px-4 sm:px-5 md:px-6">
