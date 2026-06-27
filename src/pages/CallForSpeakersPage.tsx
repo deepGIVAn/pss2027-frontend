@@ -1,20 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+// import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  IconCalendar,
+  // IconCalendar,
   IconClock,
   IconMapPin,
   IconMail,
   IconArrowUpRight,
-  IconArrowLeft,
+  // IconArrowLeft,
   IconSparkles,
 } from "@tabler/icons-react";
 import WebLayout from "../components/common/WebLayout";
 import Button from "../components/common/Button";
-import { Path } from "../lib/path";
+// import { Path } from "../lib/path";
 
 export default function CallForSpeakersPage() {
   return (
