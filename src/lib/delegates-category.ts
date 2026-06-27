@@ -32,8 +32,14 @@ export const DELEGATE_CATEGORY_LIST = Object.entries(DELEGATE_CATEGORIES).map(([
  */
 export function getDelegateCategoryKeys(csvCategories: string): string[] {
   if (!csvCategories) return [];
+  const parts = csvCategories.split(",").map((p) => p.trim().toLowerCase());
   return Object.entries(DELEGATE_CATEGORIES)
-    .filter(([key, val]) => key !== "all" && csvCategories.toLowerCase().includes(val.toLowerCase()))
+    .filter(([key, val]) => {
+      if (key === "all") return false;
+      const keyLower = key.toLowerCase();
+      const valLower = val.toLowerCase();
+      return parts.includes(keyLower) || parts.includes(valLower) || csvCategories.toLowerCase().includes(valLower);
+    })
     .map(([key]) => key);
 }
 
@@ -43,7 +49,13 @@ export function getDelegateCategoryKeys(csvCategories: string): string[] {
  */
 export function getDelegateCategoriesMatched(csvCategories: string): { key: string; value: string }[] {
   if (!csvCategories) return [];
+  const parts = csvCategories.split(",").map((p) => p.trim().toLowerCase());
   return Object.entries(DELEGATE_CATEGORIES)
-    .filter(([key, val]) => key !== "all" && csvCategories.toLowerCase().includes(val.toLowerCase()))
+    .filter(([key, val]) => {
+      if (key === "all") return false;
+      const keyLower = key.toLowerCase();
+      const valLower = val.toLowerCase();
+      return parts.includes(keyLower) || parts.includes(valLower) || csvCategories.toLowerCase().includes(valLower);
+    })
     .map(([key, value]) => ({ key, value }));
 }
