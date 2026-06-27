@@ -14,16 +14,16 @@ export default function HomePage() {
   return (
     <>
       <WisdomSection />
-      <ExpectWhat />
-      <TwoDaysTransformation />
+      <div className="content-visibility-deferred"><ExpectWhat /></div>
+      <div className="content-visibility-deferred"><TwoDaysTransformation /></div>
       <Message />
-      <Testimonial />
-      <WhattoExpect />
-      <CorporateIndustry />
-      <Sponsors />
-      <JourneySoFar />
-      <Tickets />
-      <GetInTouch />
+      <div className="content-visibility-deferred"><Testimonial /></div>
+      <div className="content-visibility-deferred"><WhattoExpect /></div>
+      <div className="content-visibility-deferred"><CorporateIndustry /></div>
+      <div className="content-visibility-deferred"><Sponsors /></div>
+      <div className="content-visibility-deferred"><JourneySoFar /></div>
+      <div className="content-visibility-deferred"><Tickets /></div>
+      <div className="content-visibility-deferred"><GetInTouch /></div>
     </>
   )
 }

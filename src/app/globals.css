@@ -285,3 +285,20 @@ button, a {
   opacity: 1;
   z-index: 5;
 }
+
+/* Content visibility deferral for below-the-fold components to speed up FCP/LCP */
+.content-visibility-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Disable decorative CSS animations on iOS devices */
+.is-ios .animate-hero-fade-in,
+.is-ios .animate-hero-rise,
+.is-ios .animate-text-sweep,
+.is-ios .animate-spin-border-slow,
+.is-ios .animate-spin-border-medium,
+.is-ios .animate-css-3d-carousel {
+  animation: none !important;
+  transition: none !important;
+}
