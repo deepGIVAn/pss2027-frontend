@@ -15,7 +15,7 @@ import {
 } from "@tabler/icons-react";
 import WebLayout from "../components/common/WebLayout";
 import Button from "../components/common/Button";
-import { DELEGATE_CATEGORIES, getDelegateCategoryKeys } from "../lib/delegates-category";
+import { DELEGATE_CATEGORIES, getDelegateCategoryKeys, getDelegateCategoriesMatched } from "../lib/delegates-category";
 import { formatLinkedInUrl } from "../lib/delegate-helper";
 
 export interface Delegate {
@@ -56,8 +56,9 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
         searchQuery.trim() === "" ||
         d.fullname.toLowerCase().includes(searchQuery.toLowerCase()) ||
         d.moniker.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        d.problem_solved.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        d.introduction.toLowerCase().includes(searchQuery.toLowerCase());
+        getDelegateCategoriesMatched(d.categories).some((cat) =>
+          cat.value.toLowerCase().includes(searchQuery.toLowerCase())
+        );
 
       // 2. Category Dropdown Filter
       const matchesCategory =
@@ -130,7 +131,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                   setSearchQuery(e.target.value);
                   setCurrentPage(1); // reset to page 1 on search
                 }}
-                placeholder="Search by name, moniker, introduction..."
+                placeholder="Search by name, moniker, category..."
                 className="w-full bg-slate-50 border border-slate-200/80 focus:border-[var(--blue-primary)] hover:border-slate-300 rounded-full px-5 py-3 pl-12 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition-all duration-200"
               />
               {searchQuery && (
@@ -235,7 +236,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                           {/* Right: Details */}
                           <div className="flex-1 min-w-0 flex flex-col justify-start pt-1">
                             <div className="flex items-start justify-between gap-1.5">
-                              <h3 className="font-bold text-slate-800 text-base sm:text-lg group-hover:text-[var(--blue-primary)] transition-colors duration-200 line-clamp-1 leading-snug">
+                              <h3 className="font-bold text-slate-800 text-base sm:text-lg group-hover:text-[var(--blue-primary)] transition-colors duration-200 line-clamp-2 leading-snug">
                                 {delegate.fullname}
                               </h3>
                               {delegate.linkedin && (
