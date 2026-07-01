@@ -158,13 +158,13 @@ export default function CallForSpeakersPage() {
                   Voices That Matter
                 </span>
                 
-                <h1 className="text-3xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight uppercase mb-6 text-black font-unbounded">
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight uppercase mb-6 text-black">
                   Call For <br className="hidden md:block"/>
                   <span 
-                    className="animate-text-sweep"
-                    style={{
-                      backgroundImage: 'linear-gradient(90deg var(--in-oklch), #007CBA 0%, #35B4EB 25%, #E3C770 50%, #35B4EB 75%, #007CBA 100%)'
-                    }}
+                    // className="animate-text-sweep"
+                    // style={{
+                    //   backgroundImage: 'linear-gradient(90deg var(--in-oklch), #007CBA 0%, #35B4EB 25%, #E3C770 50%, #35B4EB 75%, #007CBA 100%)'
+                    // }}
                   >
                     Speakers
                   </span>
@@ -243,7 +243,7 @@ export default function CallForSpeakersPage() {
                 </a>
 
                 <a
-                  href="mailto:esther@psai.in"
+                  href="mailto:info@pss2027.com"
                   className="w-full sm:w-auto text-center"
                 >
                   <Button
