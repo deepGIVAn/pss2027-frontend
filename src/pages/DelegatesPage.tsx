@@ -112,7 +112,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
           {/* Header Title Section */}
           <div className="text-center max-w-4xl mx-auto flex flex-col gap-4">
             <h1 className="text-[34px] md:text-[64px] leading-[1.05] font-semibold tracking-[-0.03em] uppercase animate-hero-rise animation-delay-200">
-              Delegates <span className="text-[var(--blue-primary)]">Directory</span>
+               Meet Our <span className="text-[var(--blue-primary)]">Delegates</span>
             </h1>
             <p className="text-slate-500 text-sm md:text-base font-normal leading-relaxed">
               Explore and connect with the global delegation, industry visionaries, and expert practitioners joining the Professional Speakers Summit 2027.
