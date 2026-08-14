@@ -1,4 +1,5 @@
 import CorporateIndustry from "../components/home/CorporateIndustry";
+import NewSpeaker from "../components/home/NewSpeaker";
 import ExpectWhat from "../components/home/ExpectWhat";
 import GetInTouch from "../components/home/GetInTouch";
 import JourneySoFar from "../components/home/JourneySoFar";
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Message />
       <div className="content-visibility-deferred"><Testimonial /></div>
       <div className="content-visibility-deferred"><WhattoExpect /></div>
+      <div className="content-visibility-deferred"><NewSpeaker /></div>
       <div className="content-visibility-deferred"><CorporateIndustry /></div>
       <div className="content-visibility-deferred"><Sponsors /></div>
       <div className="content-visibility-deferred"><JourneySoFar /></div>
