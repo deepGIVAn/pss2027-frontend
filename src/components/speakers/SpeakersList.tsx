@@ -15,7 +15,7 @@ const SPEAKERS_DATA: SpeakerItem[] = [
   {
     id: "maria-franzoni",
     name: "Maria Franzoni",
-    subtitle: "Two Decades of Speaking Industry Expertise",
+    subtitle: "FORMER INTERNATIONAL SPEAKER BUREAU OWNER AND AGENT, AUTHOR OF THE BOOKABILITY FORMULA™",
     country: "United Kingdom",
     flagSrc: "/images/flags/flag-of-the-united-kingdom.png",
     imageSrc: "/images/maria_franzoni.avif",
@@ -114,7 +114,16 @@ export default function SpeakersList() {
                 </h2>
 
                 <p className="mt-2 md:mt-3 text-[11px] sm:text-xs lg:text-sm xl:text-base font-semibold tracking-[0.18em] text-neutral-200 uppercase drop-shadow-sm leading-relaxed">
-                  {speaker.subtitle}
+                  {typeof speaker.subtitle === 'string' && speaker.subtitle.includes("AUTHOR OF THE BOOKABILITY FORMULA™") ? (
+                    <>
+                      {speaker.subtitle.replace("AUTHOR OF THE BOOKABILITY FORMULA™", "")}
+                      <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#E3C770] via-[#F5E2A3] to-[#E3C770]">
+                        AUTHOR OF THE BOOKABILITY FORMULA™
+                      </span>
+                    </>
+                  ) : (
+                    speaker.subtitle
+                  )}
                 </p>
 
                 {/* View Bio Button Component */}

@@ -73,7 +73,10 @@ export default function NewSpeaker() {
                                 Maria Franzoni
                             </h2>
                             <p className="mt-2 md:mt-3 text-[11px] sm:text-xs lg:text-sm xl:text-base font-semibold tracking-[0.18em] text-neutral-200 uppercase drop-shadow-sm leading-relaxed">
-                                Two Decades of Speaking Industry Expertise
+                                FORMER INTERNATIONAL SPEAKER BUREAU OWNER AND AGENT,{" "}
+                                <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#E3C770] via-[#F5E2A3] to-[#E3C770]">
+                                    AUTHOR OF THE BOOKABILITY FORMULA™
+                                </span>
                             </p>
                             <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs sm:text-sm md:text-base font-medium text-white/90">
                                 <div className="flex items-center gap-1.5 sm:gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IconHeartHandshake, IconX } from "@tabler/icons-react";
+import { IconHeartHandshake, IconX, IconDownload } from "@tabler/icons-react";
+import Button from "./Button";
 
 interface SponsorButton {
   label: string;
@@ -18,38 +19,13 @@ interface Sponsor {
 
 const sponsorsData: Sponsor[] = [
   {
-    name: "Prismatic Image Consulting",
-    description: "Empowering professionals to project authenticity, confidence, and credibility through customized personal branding and image consulting solutions.",
-    logoUrl: "https://in-previewenginepublic.nimbuspop.com/image/BACKSTAGE/2859000007236065?cli-msg=eyJtb2R1bGUiOiJFdmVudEltYWdlUmVzb3VyY2UiLCJ0eXBlIjowLCJwb3J0YWxJZCI6IjYwMDA2NTk2MzY1Iiwic3ViUmVzb3VyY2VJZCI6IjYwMDA2NTk2MzY1IiwiaWQiOiIyODU5MDAwMDA3MjM2MDY1In0=",
+    name: "FreshMint Studios",
+    description:
+      "FreshMint Studios is a premium branding and commercial photography studio.",
+    logoUrl: "/images/fresh_mint_studios.png",
     buttons: [
-      { label: "Visit Website", link: "https://prismaticimage.com" },
-      { label: "Book Consultation", link: "#inquiry" }
-    ]
-  },
-  {
-    name: "25X ACADEMY",
-    description: "Accelerating career growth and business scale with action-biased masterclasses, strategic coaching, and advanced leadership programs.",
-    logoUrl: "https://in-previewenginepublic.nimbuspop.com/image/BACKSTAGE/2859000007236083?cli-msg=eyJtb2R1bGUiOiJFdmVudEltYWdlUmVzb3VyY2UiLCJ0eXBlIjowLCJwb3J0YWxJZCI6IjYwMDA2NTk2MzY1Iiwic3ViUmVzb3VyY2VJZCI6IjYwMDA2NTk2MzY1IiwiaWQiOiIyODU5MDAwMDA3MjM2MDgzIn0=",
-    buttons: [
-      { label: "Explore Courses", link: "https://25xacademy.com" }
-    ]
-  },
-  {
-    name: "The Productive Mindset",
-    description: "Unlocking high performance and personal efficiency through science-backed mental models, habit design, and focus training.",
-    logoUrl: "https://in-previewenginepublic.nimbuspop.com/image/BACKSTAGE/2859000007089387?cli-msg=eyJtb2R1bGUiOiJFdmVudEltYWdlUmVzb3VyY2UiLCJ0eXBlIjowLCJwb3J0YWxJZCI6IjYwMDA2NTk2MzY1Iiwic3ViUmVzb3VyY2VJZCI6IjYwMDA2NTk2MzY1IiwiaWQiOiIyODU5MDAwMDA3MDg5Mzg3In0=",
-    buttons: [
-      { label: "Get Free Toolkit", link: "#inquiry" },
-      { label: "Read Articles", link: "https://productivemindset.com" }
-    ]
-  },
-  {
-    name: "Kropperz Consultants",
-    description: "Helping organizations optimize operations, scale talent strategies, and drive sustainable growth with bespoke business consulting.",
-    logoUrl: "https://in-previewenginepublic.nimbuspop.com/image/BACKSTAGE/2859000007226022?cli-msg=eyJtb2R1bGUiOiJFdmVudEltYWdlUmVzb3VyY2UiLCJ0eXBlIjowLCJwb3J0YWxJZCI6IjYwMDA2NTk2MzY1Iiwic3ViUmVzb3VyY2VJZCI6IjYwMDA2NTk2MzY1IiwiaWQiOiIyODU5MDAwMDA3MjI2MDIyIn0=",
-    buttons: [
-      { label: "Our Services", link: "https://kropperz.com" }
-    ]
+      { label: "Download Info", link: "/assets/Intro to FM_PC.pdf" },
+    ],
   },
 ];
 
@@ -107,54 +83,51 @@ export default function SponsorsChatOverlay() {
               </button>
             </div>
 
-            {/* List of Sponsor Cards (Row Layout inside a scrollable body) */}
-            <div className="p-8 overflow-y-auto flex flex-col items-center justify-center gap-3 flex-1 no-scrollbar text-center">
-              <IconHeartHandshake className="text-gray-300 h-12 w-12 animate-pulse" />
-              <p className="text-gray-500 font-medium text-sm">
-                Sponsors To Be Announced
-              </p>
-              {/* Hide for now, keep data intact
+            {/* List of Sponsor Cards */}
+            <div className="p-4 sm:p-5 overflow-y-auto flex flex-col gap-3 flex-1 no-scrollbar">
               {sponsorsData.map((sponsor, index) => {
                 return (
                   <div
                     key={index}
-                    className="flex items-start gap-4 bg-gray-50/50 hover:bg-gray-50 border border-gray-100/80 rounded-xl p-3.5 transition-colors shadow-sm"
+                    className="flex flex-col sm:flex-row items-start gap-4 bg-gray-50/50 hover:bg-gray-50 border border-gray-100/80 rounded-xl p-4 transition-colors shadow-sm"
                   >
-                    <div className="w-14 h-14 bg-white border border-gray-100 rounded-lg flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-inner mt-0.5">
+                    <div className="w-16 h-16 bg-white border border-gray-100 rounded-none flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-inner mt-0.5 self-center sm:self-start">
                       <img
                         src={sponsor.logoUrl}
                         alt={sponsor.name}
-                        className="object-contain max-h-full max-w-full"
+                        className="object-contain max-h-full max-w-full rounded-none"
                         loading="lazy"
                       />
                     </div>
 
                     <div className="flex flex-col min-w-0 flex-1">
-                      <h4 className="font-bold text-[14px] text-[#0A2947] leading-snug mb-1">
+                      <h4 className="font-bold text-[15px] text-[#0A2947] leading-snug mb-1">
                         {sponsor.name}
                       </h4>
-                      <p className="text-[12px] text-gray-500 font-light leading-relaxed mb-3">
+                      <p className="text-[12px] text-gray-600 font-light leading-relaxed mb-3">
                         {sponsor.description}
                       </p>
-                      
+
                       <div className="flex flex-wrap gap-2">
                         {sponsor.buttons.map((btn, btnIdx) => (
-                          <a
+                          <Button
                             key={btnIdx}
                             href={btn.link}
+                            download={btn.link.endsWith(".pdf") ? true : undefined}
                             target={btn.link.startsWith("#") ? "_self" : "_blank"}
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center bg-[#0A2947] hover:bg-[#0A2947]/80 text-white font-medium text-[11px] px-3 py-1.5 rounded-full transition-all active:scale-95 cursor-pointer"
+                            size="sm"
+                            icon={btn.link.endsWith(".pdf") ? <IconDownload size={14} /> : undefined}
+                            className="bg-[#0A2947] hover:bg-[#0A2947]/90 text-white font-medium text-[12px] px-3.5"
                           >
                             {btn.label}
-                          </a>
+                          </Button>
                         ))}
                       </div>
                     </div>
                   </div>
                 );
               })}
-              */}
             </div>
           </motion.div>
         )}

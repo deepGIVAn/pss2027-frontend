@@ -1,16 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface FloatingActionBarProps {
   showBar: boolean;
-  scrollTo: (target: string) => void;
+  scrollTo?: (target: string) => void;
 }
 
 export default function FloatingActionBar({
   showBar,
-  scrollTo,
 }: FloatingActionBarProps) {
   return (
     <div className="hidden md:block">
@@ -23,9 +23,9 @@ export default function FloatingActionBar({
             transition={{ type: "spring", stiffness: 260, damping: 25 }}
             className="fixed bottom-6 left-1/2 z-50 flex items-center gap-2 sm:gap-3 p-2 bg-white/80 backdrop-blur-2xl border border-white/40 rounded-full shadow-[0_12px_40px_rgba(10,41,71,0.12)] w-[calc(100%-24px)] sm:w-auto max-w-[480px] justify-between sm:justify-start"
           >
-            {/* Tickets Button */}
-            <button
-              onClick={() => scrollTo("#tickets")}
+            {/* Tickets Link */}
+            <Link
+              href="/tickets"
               className="flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-5 cursor-pointer group flex-1 sm:flex-initial"
             >
               <Image
@@ -42,11 +42,11 @@ export default function FloatingActionBar({
                   Tickets
                 </span>
               </div>
-            </button>
+            </Link>
 
-            {/* Delegates Button */}
-            <button
-              onClick={() => scrollTo("")}
+            {/* Delegates Link */}
+            <Link
+              href="/delegates"
               className="flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-5 cursor-pointer group flex-1 sm:flex-initial"
             >
               <Image
@@ -63,7 +63,7 @@ export default function FloatingActionBar({
                   Delegates
                 </span>
               </div>
-            </button>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

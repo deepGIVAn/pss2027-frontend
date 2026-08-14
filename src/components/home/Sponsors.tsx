@@ -1,3 +1,7 @@
+import Image from "next/image";
+import Link from "next/link";
+import Button from "../common/Button";
+
 export default function Sponsors() {
   return (
     <section id="sponsors" className="w-full bg-[#F5F5F5] text-black">
@@ -9,24 +13,29 @@ export default function Sponsors() {
         </div>
 
         <div className="mt-14 flex flex-col items-center gap-10">
-          <p className="text-[22px] text-black/60 font-medium tracking-wide text-center">
-            Sponsors To Be Announced
-          </p>
+          <Link
+            href="/sponsors"
+            className="group flex flex-col items-center justify-center gap-3 cursor-pointer hover:opacity-85 transition-all"
+          >
+            <Image
+              src="/images/fresh_mint_studios.png"
+              alt="FreshMint Studios"
+              width={120}
+              height={80}
+              className="h-auto max-w-full rounded-none object-contain transition-transform group-hover:scale-105"
+            />
+            <p className="text-xs sm:text-sm font-semibold text-black/60 tracking-wide text-center group-hover:text-black transition-colors">
+              FreshMint <br />Studios
+            </p>
+          </Link>
 
           <div className="pt-2">
-            <a
+            <Button
               href="#inquiry"
-              className="group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-blue-primary text-white hover:brightness-95 focus-visible:ring-[var(--blue-primary)] h-10 px-10 text-[13px] font-normal uppercase"
+              className="px-10 text-[13px] font-normal uppercase"
             >
-              <span className="relative inline-flex overflow-hidden">
-                <span className="translate-y-0 skew-y-0 transition ease-in-out duration-500 group-hover:translate-y-[-200%] group-hover:skew-y-6">
-                  Become a Sponsor
-                </span>
-                <span className="absolute translate-y-[200%] skew-y-6 transition ease-in-out duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
-                  Become a Sponsor
-                </span>
-              </span>
-            </a>
+              Become a Sponsor
+            </Button>
           </div>
         </div>
       </div>
