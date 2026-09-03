@@ -259,6 +259,26 @@ a {
   }
 }
 
+@keyframes play-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.play-ripple {
+  animation: play-ripple 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.play-ripple-delay {
+  animation-delay: 1.8s;
+}
+
 
 /* Business Excellence Swiper Layout Rules */
 .business-excellence-swiper.swiper {

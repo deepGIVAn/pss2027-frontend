@@ -3,18 +3,29 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { IconX, IconBrandLinkedin, IconWorld, IconMicrophone } from "@tabler/icons-react";
+import { IconX, IconWorld, IconMicrophone } from "@tabler/icons-react";
 
 export interface SpeakerModalData {
   name: string;
   subtitle: string;
+  /** Optional line under moniker, e.g. roles */
+  roleLine?: string;
   country: string;
   flagSrc: string;
   imageSrc: string;
+  /** Portrait used in the bio popup (falls back to imageSrc) */
+  modalImageSrc?: string;
+  /** object-* classes for popup photo framing */
+  modalImageClassName?: string;
   linkedinUrl?: string;
   websiteUrl?: string;
+  /** Extra site links shown in header only */
+  websiteUrls?: string[];
   podcastUrl?: string;
   paragraphs: string[];
+  talkTitle?: string;
+  talkSubtitle?: string;
+  talkParagraphs?: string[];
   bgColor?: string;
   modalHeaderBg?: string;
   modalImageBg?: string;
@@ -26,179 +37,310 @@ interface SpeakerModalProps {
   speaker: SpeakerModalData | null;
 }
 
+const HIGHLIGHT_PHRASE =
+  "READ THE FACE. READ THE PERSON. READ THE ROOM.";
+
+/** Phrases to bold inside talk body (exact original wording) */
+const BOLD_PHRASES = [
+  "What if you could see what others miss?",
+  "The Face Reader, Eytan Segev",
+  "It's an experience that changes the way you see them.",
+  "FACE",
+  "PERSON",
+  "ROOM",
+] as const;
+
+function LinkedInIcon() {
+  return (
+    <svg className="w-8 h-8 rounded-md" viewBox="0 0 24 24" fill="none">
+      <rect width="24" height="24" rx="4" fill="#0A66C2" />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M6.94 5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM5.5 9.5h2.88v9.5H5.5v-9.5zM13.44 9.5h-2.76v9.5h2.88v-4.9c0-2.71.74-3.52 2.37-3.52 1.6 0 1.77 1.25 1.77 3.63v4.79h2.88v-5.46c0-3.32-1.74-4.82-4.1-4.82-1.92 0-2.78 1.06-3.04 1.78h-.04V9.5z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2 mb-3">
+      <span className="w-1.5 h-5 bg-[#007CBA] rounded-full shrink-0" />
+      <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-wide">
+        {children}
+      </h3>
+    </div>
+  );
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Bold selected phrases inside a paragraph without changing wording */
+function BoldPhrases({ text }: { text: string }) {
+  const pattern = new RegExp(
+    `(${BOLD_PHRASES.map(escapeRegExp).join("|")})`,
+    "g"
+  );
+  const parts = text.split(pattern);
+
+  return (
+    <>
+      {parts.map((part, i) =>
+        (BOLD_PHRASES as readonly string[]).includes(part) ? (
+          <strong key={i} className="font-bold text-slate-900">
+            {part}
+          </strong>
+        ) : (
+          <React.Fragment key={i}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
+/** Renders text and highlights the talk mantra when present */
+function HighlightedText({
+  text,
+  className = "",
+  as: Tag = "p",
+}: {
+  text: string;
+  className?: string;
+  as?: "p" | "div";
+}) {
+  const lines = text.split("\n");
+  const isMantraBlock =
+    lines.length >= 3 &&
+    lines.every((l) =>
+      /^READ THE (FACE|PERSON|ROOM)\.?$/i.test(l.trim())
+    );
+
+  if (isMantraBlock || text.trim() === HIGHLIGHT_PHRASE) {
+    return (
+      <Tag
+        className={`font-bold uppercase tracking-[0.12em] text-[#007CBA] leading-relaxed whitespace-pre-line ${className}`}
+      >
+        {text}
+      </Tag>
+    );
+  }
+
+  if (text.includes(HIGHLIGHT_PHRASE)) {
+    const parts = text.split(HIGHLIGHT_PHRASE);
+    return (
+      <Tag className={className}>
+        {parts.map((part, i) => (
+          <React.Fragment key={i}>
+            <BoldPhrases text={part} />
+            {i < parts.length - 1 && (
+              <span className="font-bold uppercase tracking-[0.08em] text-[#007CBA]">
+                {HIGHLIGHT_PHRASE}
+              </span>
+            )}
+          </React.Fragment>
+        ))}
+      </Tag>
+    );
+  }
+
+  return (
+    <Tag className={className}>
+      <BoldPhrases text={text} />
+    </Tag>
+  );
+}
+
 export default function SpeakerModal({ isOpen, onClose, speaker }: SpeakerModalProps) {
-  // Prevent body scrolling when modal is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
-  if (!isOpen || !speaker) return null;
+  const headerBg = speaker?.modalHeaderBg || "#0A0B11";
+  const imageBg = speaker?.modalImageBg || speaker?.bgColor || "#292A27";
+  const popupImage = speaker?.modalImageSrc || speaker?.imageSrc;
 
-  const headerBg = speaker.modalHeaderBg || "#0A0B11";
-  const imageBg = speaker.modalImageBg || speaker.bgColor || "#292A27";
+  const sites = [
+    ...(speaker?.websiteUrl ? [speaker.websiteUrl] : []),
+    ...(speaker?.websiteUrls ?? []),
+  ];
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-8">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity"
-        />
+      {isOpen && speaker && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-6">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/70 backdrop-blur-md"
+          />
 
-        {/* Modal Container */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: "spring", duration: 0.5, bounce: 0.1 }}
-          className="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col"
-        >
-          {/* Sticky Close Button Header */}
-          <div className="absolute top-4 right-4 z-20">
-            <button
-              onClick={onClose}
-              type="button"
-              aria-label="Close modal"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shadow-sm backdrop-blur-md"
-            >
-              <IconX className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Modal Scrollable Body */}
-          <div className="overflow-y-auto custom-scrollbar flex flex-col">
-            {/* Header Profile Info Section */}
-            <div className="relative text-white p-6 sm:p-8 md:p-10 overflow-hidden" style={{ backgroundColor: headerBg }}>
-              {/* Grid Background Pattern Overlay (3% Opacity) */}
-              <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_85%_85%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
-
-              <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
-                {/* Speaker Photo Thumbnail */}
-                <div
-                  className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-2xl overflow-hidden shadow-lg shrink-0 group"
-                  style={{ backgroundColor: imageBg }}
-                >
-                  <Image
-                    src={speaker.imageSrc}
-                    alt={speaker.name}
-                    fill
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  {/* Top Right Flag Overlay on Image */}
-                  <div className="absolute top-2.5 right-2.5 z-10" title={speaker.country}>
-                    <Image
-                      src={speaker.flagSrc}
-                      alt={speaker.country}
-                      width={30}
-                      height={25}
-                      className="object-cover rounded-[2px]"
-                    />
-                  </div>
-                </div>
-
-                {/* Speaker Main Info */}
-                <div className="flex-1 text-center sm:text-left flex flex-col justify-center">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight leading-tight">
-                    {speaker.name}
-                  </h2>
-                  
-                  <p className="mt-2 text-sm sm:text-base font-semibold text-[#007CBA] leading-snug">
-                    {speaker.subtitle}
-                  </p>
-
-                  {/* Social links - Clean Icons */}
-                  <div className="mt-4 flex items-center justify-center sm:justify-start gap-4">
-                    {speaker.linkedinUrl && (
-                      <a
-                        href={speaker.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="transition-transform hover:scale-105"
-                        aria-label="LinkedIn Profile"
-                      >
-                        <svg className="w-8 h-8 rounded-md" viewBox="0 0 24 24" fill="none">
-                          <rect width="24" height="24" rx="4" fill="#0A66C2" />
-                          <path
-                            fillRule="evenodd"
-                            clipRule="evenodd"
-                            d="M6.94 5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM5.5 9.5h2.88v9.5H5.5v-9.5zM13.44 9.5h-2.76v9.5h2.88v-4.9c0-2.71.74-3.52 2.37-3.52 1.6 0 1.77 1.25 1.77 3.63v4.79h2.88v-5.46c0-3.32-1.74-4.82-4.1-4.82-1.92 0-2.78 1.06-3.04 1.78h-.04V9.5z"
-                            fill="#FFFFFF"
-                          />
-                        </svg>
-                      </a>
-                    )}
-                    {speaker.websiteUrl && (
-                      <a
-                        href={speaker.websiteUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-slate-300 hover:text-white transition-colors"
-                        aria-label="Website"
-                      >
-                        <IconWorld className="w-7 h-7" />
-                      </a>
-                    )}
-                    {speaker.podcastUrl && (
-                      <a
-                        href={speaker.podcastUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#CEAC44] hover:opacity-80 transition-opacity"
-                        aria-label="Podcast"
-                      >
-                        <IconMicrophone className="w-7 h-7" style={{ color: "#CEAC44" }} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ type: "spring", duration: 0.5, bounce: 0.1 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${speaker.name} bio`}
+            className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl h-[min(640px,85dvh)] sm:h-[min(680px,85dvh)]"
+          >
+            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20">
+              <button
+                onClick={onClose}
+                type="button"
+                aria-label="Close modal"
+                className="w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors shadow-sm backdrop-blur-md border border-white/15"
+              >
+                <IconX className="w-5 h-5" />
+              </button>
             </div>
 
-            {/* Bottom About Section (White Background) */}
-            <div className="bg-white text-slate-900 p-6 sm:p-8 md:p-10 space-y-4">
-              <div className="flex items-center gap-2 mb-4">
-                <span className="w-1.5 h-6 bg-[#007CBA] rounded-full" />
-                <h3 className="text-xl font-bold text-slate-900 tracking-wide">
-                  About {speaker.name}
-                </h3>
-              </div>
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar">
+              <div
+                className="relative text-white p-6 sm:p-8 md:p-10 overflow-hidden"
+                style={{ backgroundColor: headerBg }}
+              >
+                <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_85%_85%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
-              <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-                {speaker.paragraphs.map((p, idx) => {
-                  const isLink = p.startsWith("http://") || p.startsWith("https://");
-                  if (isLink) {
-                    return (
-                      <p key={idx} className="pt-2">
+                <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
+                  <div
+                    className="relative w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-2xl overflow-hidden shadow-lg shrink-0 ring-1 ring-white/10 group"
+                    style={{ backgroundColor: imageBg }}
+                  >
+                    <Image
+                      src={popupImage!}
+                      alt={speaker.name}
+                      fill
+                      sizes="(max-width: 640px) 144px, 176px"
+                      className={
+                        speaker.modalImageClassName ||
+                        "object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      }
+                    />
+                    <div className="absolute top-2.5 right-2.5 z-10" title={speaker.country}>
+                      <Image
+                        src={speaker.flagSrc}
+                        alt={speaker.country}
+                        width={30}
+                        height={25}
+                        className="object-cover rounded-[2px] shadow-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex-1 text-center sm:text-left flex flex-col justify-center min-w-0 pr-0 sm:pr-10">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight leading-tight">
+                      {speaker.name}
+                    </h2>
+
+                    <p className="mt-2 text-sm sm:text-base font-semibold text-[#007CBA] leading-snug uppercase tracking-wide">
+                      {speaker.subtitle}
+                    </p>
+
+                    {speaker.roleLine && (
+                      <p className="mt-1.5 text-xs sm:text-sm text-white/70 leading-snug">
+                        {speaker.roleLine}
+                      </p>
+                    )}
+
+                    <div className="mt-4 flex items-center justify-center sm:justify-start gap-3 flex-wrap">
+                      {speaker.linkedinUrl && (
                         <a
-                          href={p}
+                          href={speaker.linkedinUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-[#007CBA] hover:underline font-semibold text-sm sm:text-base"
+                          className="transition-transform hover:scale-105"
+                          aria-label="LinkedIn Profile"
                         >
-                          <IconWorld className="w-4 h-4" />
-                          <span>{p}</span>
+                          <LinkedInIcon />
                         </a>
+                      )}
+                      {sites.map((url) => (
+                        <a
+                          key={url}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-slate-300 hover:text-white transition-colors"
+                          aria-label={url}
+                          title={url.replace(/^https?:\/\//, "")}
+                        >
+                          <IconWorld className="w-7 h-7" />
+                        </a>
+                      ))}
+                      {speaker.podcastUrl && (
+                        <a
+                          href={speaker.podcastUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#CEAC44] hover:opacity-80 transition-opacity"
+                          aria-label="Podcast"
+                        >
+                          <IconMicrophone className="w-7 h-7" style={{ color: "#CEAC44" }} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white text-slate-900 p-6 sm:p-8 md:p-10 space-y-8 pb-10">
+                <section>
+                  <SectionTitle>Brief Profile</SectionTitle>
+                  <div className="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                    {speaker.paragraphs.length === 0 ? (
+                      <p className="text-slate-500 italic">Full bio coming soon.</p>
+                    ) : (
+                      speaker.paragraphs.map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))
+                    )}
+                  </div>
+                </section>
+
+                {(speaker.talkTitle || speaker.talkParagraphs?.length) && (
+                  <section>
+                    <SectionTitle>The Talk</SectionTitle>
+
+                    {speaker.talkTitle && (
+                      <HighlightedText
+                        text={speaker.talkTitle}
+                        className="text-sm sm:text-base mb-2"
+                      />
+                    )}
+                    {speaker.talkSubtitle && (
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                        {speaker.talkSubtitle}
                       </p>
-                    );
-                  }
-                  return <p key={idx}>{p}</p>;
-                })}
+                    )}
+
+                    {speaker.talkParagraphs && speaker.talkParagraphs.length > 0 && (
+                      <div className="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        {speaker.talkParagraphs.map((p, idx) => (
+                          <HighlightedText key={idx} text={p} />
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                )}
               </div>
             </div>
-          </div>
-        </motion.div>
-      </div>
+          </motion.div>
+        </div>
+      )}
     </AnimatePresence>
   );
 }

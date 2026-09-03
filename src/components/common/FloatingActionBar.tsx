@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,9 +10,34 @@ interface FloatingActionBarProps {
   scrollTo?: (target: string) => void;
 }
 
+const SPEAKER_AUTOPLAY_THUMBS = [
+  { src: "/images/maria_franzoni.avif", alt: "Maria Franzoni" },
+  { src: "/images/eytan.webp", alt: "Eytan Segev" },
+  { src: "/images/nick2.webp", alt: "Nick Jonsson" },
+];
+
 export default function FloatingActionBar({
   showBar,
 }: FloatingActionBarProps) {
+  const [speakerIndex, setSpeakerIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSpeakerIndex((prev) => (prev + 1) % SPEAKER_AUTOPLAY_THUMBS.length);
+    }, 2400);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleSpeakerClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== "undefined" && window.location.pathname === "/") {
+      const el = document.getElementById("speakers");
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
     <div className="hidden md:block">
       <AnimatePresence>
@@ -21,12 +47,12 @@ export default function FloatingActionBar({
             animate={{ y: 0, x: "-50%", opacity: 1 }}
             exit={{ y: 100, x: "-50%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 25 }}
-            className="fixed bottom-6 left-1/2 z-50 flex items-center gap-2 sm:gap-3 p-2 bg-white/80 backdrop-blur-2xl border border-white/40 rounded-full shadow-[0_12px_40px_rgba(10,41,71,0.12)] w-[calc(100%-24px)] sm:w-auto max-w-[480px] justify-between sm:justify-start"
+            className="fixed bottom-6 left-1/2 z-50 flex items-center gap-2 sm:gap-3 p-2 bg-white/80 backdrop-blur-2xl border border-white/40 rounded-full shadow-[0_12px_40px_rgba(10,41,71,0.12)] w-auto max-w-[95vw] justify-center sm:justify-start"
           >
             {/* Tickets Link */}
             <Link
               href="/tickets"
-              className="flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-5 cursor-pointer group flex-1 sm:flex-initial"
+              className="flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-5 cursor-pointer group shrink-0"
             >
               <Image
                 src="/images/tickets.webp"
@@ -47,7 +73,7 @@ export default function FloatingActionBar({
             {/* Delegates Link */}
             <Link
               href="/delegates"
-              className="flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-5 cursor-pointer group flex-1 sm:flex-initial"
+              className="flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2.5 sm:pr-5 cursor-pointer group shrink-0"
             >
               <Image
                 src="/images/delegates.webp"
@@ -61,6 +87,44 @@ export default function FloatingActionBar({
               <div className="flex flex-col text-left justify-center min-w-0">
                 <span className="font-normal text-[11px] sm:text-[16px] leading-tight uppercase">
                   Delegates
+                </span>
+              </div>
+            </Link>
+
+            {/* Speakers Link with Autoplay Circular Thumbnail and NEW Badge */}
+            <Link
+              href="/#speakers"
+              onClick={handleSpeakerClick}
+              className="relative flex items-center gap-2 sm:gap-2.5 bg-[#0A2947] hover:bg-[#12365A] active:scale-[0.98] transition-all text-white rounded-full py-1.5 pl-2 pr-3.5 sm:py-2.5 sm:pl-2 sm:pr-5 cursor-pointer group shrink-0"
+            >
+              <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 ring-1 ring-white/25 bg-black/60 shadow-inner">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={speakerIndex}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 1.15 }}
+                    transition={{ duration: 0.35 }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={SPEAKER_AUTOPLAY_THUMBS[speakerIndex].src}
+                      alt={SPEAKER_AUTOPLAY_THUMBS[speakerIndex].alt}
+                      fill
+                      sizes="32px"
+                      unoptimized
+                      className="object-cover object-top"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="font-normal text-[11px] sm:text-[16px] leading-tight uppercase">
+                  Speakers
+                </span>
+                <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold bg-[#CEAC44] text-black rounded-full uppercase leading-none tracking-wider shadow-sm animate-pulse">
+                  NEW
                 </span>
               </div>
             </Link>
