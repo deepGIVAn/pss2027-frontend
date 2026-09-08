@@ -16,6 +16,35 @@ type SpeakerItem = SpeakerModalData & {
 
 export const SPEAKERS_DATA: SpeakerItem[] = [
   {
+    id: "shiv-khera",
+    name: "Shiv Khera",
+    subtitle: "AUTHOR, EDUCATOR, BUSINESS CONSULTANT",
+    roleLine: "Author, Educator, Business Consultant | Keynote Speaker",
+    description: "AUTHOR, EDUCATOR,",
+    highlight: "BUSINESS CONSULTANT",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    imageSrc: "/images/shiv-khera.png",
+    modalImageSrc: "/images/shiv-khera.png",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-top transition-transform duration-500 group-hover:scale-105",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/shiv-khera/",
+    websiteUrl: "https://www.shivkhera.com/",
+    imageClassName:
+      "object-cover object-[32%_14%] origin-center scale-[1.22] translate-x-3 sm:translate-x-4 transition-transform duration-500 group-hover:scale-[1.28]",
+    imageWrapClassName: "absolute inset-0",
+    paragraphs: [
+      "MR. SHIV KHERA is an Author, Educator, Business Consultant and a much sought-after speaker.",
+      "He inspires and encourages individuals to realize their true potential. He has taken his dynamic personal messages to opposite sides of the globe, from the U.S. to Singapore. His 40 years of research and understanding has put millions on the path of growth and fulfillment.",
+      "Over 15 million copies of his books have been sold globally including his international bestseller “You Can Win” in 21 languages.",
+      "His clients include Lufthansa, HP, DHL, HSBC, Canon, Nestle, Philips, Mercedes, Johnson & Johnson, Metlife and many more.",
+      "Tens of thousands have benefitted from his dynamic workshops internationally in over 20 countries and millions have heard him as a Keynote Speaker. He has appeared on numerous radio and television shows.",
+      "Mr. Khera is the brand ambassador of Round Table Foundation. He has been honored by The Lions International and Rotary International.",
+    ],
+  },
+  {
     id: "maria-franzoni",
     name: "Maria Franzoni",
     subtitle:
@@ -92,6 +121,59 @@ export const SPEAKERS_DATA: SpeakerItem[] = [
       "Recognised as #28 Global Gurus Top 30 Coaching Professionals for 2026, Nick helps leaders and organisations use vulnerability to strengthen connection, wellbeing and sustainable performance. He is also an accomplished IRONMAN athlete and the founder of the Limitless Men's Community, where he supports men in building lives grounded in authenticity, accountability and connection.",
     ],
   },
+  {
+    id: "ilja-grzeskowitz",
+    name: "Ilja Grzeskowitz, CSP",
+    subtitle: "Keynote Speaker | Bestselling Author | Global Transformation Expert",
+    description: "Keynote Speaker | Bestselling Author",
+    highlight: "Global Transformation Expert",
+    highlightSeparate: true,
+    country: "Germany",
+    flagSrc: "/images/flags/german-flag.avif",
+    imageSrc: "/images/ilja-grzeskowitz.png",
+    modalImageSrc: "/images/ilja-grzeskowitz.png",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_42%] scale-[1.12] origin-center translate-y-5 transition-transform duration-500 group-hover:scale-[1.16]",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/iljagee/",
+    websiteUrl: "https://iljagee.com/",
+    imageClassName:
+      "object-contain object-bottom object-center scale-[1.08] transition-transform duration-500 group-hover:scale-[1.12]",
+    imageWrapClassName: "absolute inset-x-3 top-0 bottom-0 sm:inset-x-4",
+    paragraphs: [
+      "Ilja Grzeskowitz, CSP has spent 17 years and 1200+ keynotes on five continents figuring out what it actually takes to build a lasting speaking business. As a bestselling author of 14 books in 7 languages and one of Europe's most sought-after keynote speakers, he has earned his place on stages across 27 countries, working with global brands like Allianz, Audi, BMW, Lufthansa, Mercedes, and Nespresso, alongside three-quarters of Germany's DAX companies.",
+      "Long before the speaking career, he was Germany's youngest managing director, running ten locations for Karstadt, Hertie, Wertheim, and IKEA, leading thousands of employees through store closures, staff cuts, and permanent restructuring, with over 500 million euros in sales at stake. The kind of change that has real consequences.",
+      "He is the founder of the Change Leaders Academy and a former guest lecturer at the Berlin School of Law and Economics and SRH University. His most recent book, \"Freedom Starts in Your Mind,\" became a SPIEGEL bestseller in 2025.",
+      "When he is not speaking on a stage around the globe, he is passionate about playing golf (usually looking for his ball), rooting for his favourite football team HSV (despite everything), and enjoying a cup of coffee. Always black and lots of it. Some things simply never change.",
+    ],
+  },
+  {
+    id: "jonathan-low",
+    name: "Jonathan Low, CSP",
+    subtitle: "Global Conference Speaker & Global Chief Master Coach",
+    description: "Global Conference Speaker",
+    highlight: "Global Chief Master Coach",
+    highlightSeparate: true,
+    country: "Malaysia",
+    flagSrc: "/images/flags/flag-of-malaysia.png",
+    imageSrc: "/images/jonathan-low.webp",
+    modalImageSrc: "/images/jonathan-low.webp",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_20%] scale-[1.05] origin-center transition-transform duration-500 group-hover:scale-110",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/JonathanLow/",
+    websiteUrl: "https://www.JonathanLow.net/",
+    websiteUrls: ["https://www.GlobalSuccessLearning.net/"],
+    imageClassName:
+      "object-contain object-bottom object-center scale-[1.06] -translate-y-3 sm:-translate-y-4 transition-transform duration-500 group-hover:scale-[1.1]",
+    imageWrapClassName: "absolute inset-x-3 top-0 bottom-0 sm:inset-x-4",
+    paragraphs: [
+      "Jonathan Low is a Global Conference Speaker, Global Speaking Fellow and Certified Speaking Professional who has engaged audiences across 55+ countries and 220+ cities.",
+      "Drawing on more than 36 years of leadership, sales, service and business experience, he is known for blending compelling stories, practical frameworks, and audience interaction to help leaders and professionals strengthen influence, performance and impact. Jonathan is also a Global Chief Master Coach (ICF MCC), international author and former President of the Global Speakers Federation.",
+    ],
+  },
 ];
 
 export default function SpeakersList() {
@@ -150,27 +232,25 @@ export default function SpeakersList() {
               </div>
 
               {/* Bottom Content Box: Light grey with border radius */}
-              <div className="relative z-20 m-3.5 sm:m-4 p-5 sm:p-6 rounded-[20px] bg-[#EAEAEA] border border-gray-300/80 flex flex-col items-center text-center transition-colors duration-300 group-hover:bg-[#F2F2F2]">
-                <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-black leading-tight">
+              <div className="relative z-20 m-3.5 sm:m-4 p-5 sm:p-6 rounded-[20px] bg-[#EAEAEA] border border-gray-300/80 flex flex-col items-center justify-center text-center min-h-[132px] sm:min-h-[148px] transition-colors duration-300 group-hover:bg-[#F2F2F2]">
+                <h3 className="text-base sm:text-lg md:text-xl font-bold uppercase tracking-tight text-black leading-none whitespace-nowrap">
                   {speaker.name}
                 </h3>
 
-                {speaker.description && (
-                  <p className="mt-2 text-xs sm:text-[13px] font-semibold tracking-wide text-black/60 uppercase line-clamp-2 leading-relaxed">
-                    {speaker.description}
-                    {!speaker.highlightSeparate && ` ${speaker.highlight}`}
-                  </p>
-                )}
+                <div className="mt-2 min-h-[52px] sm:min-h-[56px] flex flex-col items-center justify-center gap-1">
+                  {speaker.description && (
+                    <p className="text-xs sm:text-[13px] font-semibold tracking-wide text-black/60 uppercase line-clamp-2 leading-relaxed">
+                      {speaker.description}
+                      {!speaker.highlightSeparate && ` ${speaker.highlight}`}
+                    </p>
+                  )}
 
-                {speaker.highlightSeparate && (
-                  <p
-                    className={`${
-                      speaker.description ? "mt-1" : "mt-2"
-                    } text-xs sm:text-[13px] font-semibold tracking-wide leading-relaxed line-clamp-2 text-black/60 uppercase`}
-                  >
-                    {speaker.highlight}
-                  </p>
-                )}
+                  {speaker.highlightSeparate && (
+                    <p className="text-xs sm:text-[13px] font-semibold tracking-wide leading-relaxed line-clamp-2 text-black/60 uppercase">
+                      {speaker.highlight}
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
           ))}

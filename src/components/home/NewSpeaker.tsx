@@ -29,11 +29,43 @@ type SpeakerSlide = {
   highlightTo: string;
   imageClassName?: string;
   imageWrapClassName?: string;
+  thumbClassName?: string;
+  overlayBackground?: string;
+  overlayClassName?: string;
 };
 
 const SLIDE_MS = 6000;
 
 const SPEAKERS: SpeakerSlide[] = [
+  {
+    id: "shiv-khera",
+    name: "Shiv Khera",
+    imageSrc: "/images/shiv-khera.png",
+    thumbSrc: "/images/shiv-khera.png",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "AUTHOR, EDUCATOR,",
+    highlight: "BUSINESS CONSULTANT",
+    bgColor: "#000000",
+    accent: "#007CBA",
+    accentSoft: "rgba(0, 124, 186, 0.4)",
+    glowColor: "rgba(0, 124, 186, 0.85)",
+    progressColor: "#007CBA",
+    highlightFrom: "#E3C770",
+    highlightVia: "#F5E2A3",
+    highlightTo: "#CEAC44",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, #007CBA 0%, rgba(0, 124, 186, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[36%_28%] origin-top scale-[1.12] sm:scale-[1.1] lg:scale-[1.14] xl:scale-[1.16]",
+    imageWrapClassName:
+      "absolute top-[30px] bottom-0 left-0 right-0 lg:left-4 xl:left-8 lg:right-auto lg:w-[52%] xl:w-[48%]",
+    thumbClassName:
+      "object-cover object-[30%_22%] scale-[1.32] origin-center translate-x-2.5 translate-y-5",
+  },
   {
     id: "maria-franzoni",
     name: "Maria Franzoni",
@@ -104,6 +136,68 @@ const SPEAKERS: SpeakerSlide[] = [
     imageWrapClassName:
       "absolute inset-0 lg:inset-y-0 lg:left-8 xl:left-12 lg:right-auto lg:w-[48%] xl:w-[46%] [mask-image:linear-gradient(to_bottom,black_70%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_70%,transparent_98%)]",
   },
+  {
+    id: "ilja-grzeskowitz",
+    name: "Ilja Grzeskowitz, CSP",
+    thumbName: "Ilja Grzeskowitz",
+    imageSrc: "/images/ilja-grzeskowitz.png",
+    thumbSrc: "/images/ilja-grzeskowitz.png",
+    country: "Germany",
+    flagSrc: "/images/flags/german-flag.avif",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Keynote Speaker | Bestselling Author",
+    highlight: "Global Transformation Expert",
+    highlightSeparate: true,
+    bgColor: "#000000",
+    accent: "#5B7CBA",
+    accentSoft: "rgba(10, 29, 64, 0.45)",
+    glowColor: "rgba(10, 29, 64, 0.9)",
+    progressColor: "#5B7CBA",
+    highlightFrom: "#FFE9A8",
+    highlightVia: "#FFF4CC",
+    highlightTo: "#E3C770",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, #0A1D40 0%, rgba(10, 29, 64, 0.45) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_22%] sm:object-contain sm:object-bottom sm:object-center sm:translate-y-5 lg:translate-y-6",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_28%] scale-[0.95] origin-center translate-y-1",
+  },
+  {
+    id: "jonathan-low",
+    name: "Jonathan Low, CSP",
+    thumbName: "Jonathan Low",
+    imageSrc: "/images/jonathan-low.webp",
+    thumbSrc: "/images/jonathan-low.webp",
+    country: "Malaysia",
+    flagSrc: "/images/flags/flag-of-malaysia.png",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Global Conference Speaker",
+    highlight: "Global Chief Master Coach",
+    highlightSeparate: true,
+    bgColor: "#000000",
+    accent: "#3C81CF",
+    accentSoft: "rgba(4, 47, 106, 0.45)",
+    glowColor: "rgba(4, 47, 106, 0.9)",
+    progressColor: "#3C81CF",
+    highlightFrom: "#FFE9A8",
+    highlightVia: "#FFF4CC",
+    highlightTo: "#E3C770",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, #042F6A 0%, rgba(4, 47, 106, 0.45) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_16%] sm:object-contain sm:object-bottom sm:object-center sm:scale-100",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_18%] scale-[1.05] origin-center",
+  },
 ];
 
 function SpeakerThumb({
@@ -114,6 +208,7 @@ function SpeakerThumb({
   active,
   progress,
   onClick,
+  imageClassName,
 }: {
   src: string;
   alt: string;
@@ -122,6 +217,7 @@ function SpeakerThumb({
   active: boolean;
   progress: number;
   onClick: () => void;
+  imageClassName?: string;
 }) {
   const size = 100;
   const stroke = 2;
@@ -137,7 +233,7 @@ function SpeakerThumb({
       onClick={onClick}
       aria-label={`Show ${alt}`}
       aria-current={active}
-      className="group flex shrink-0 w-[7.5rem] sm:w-[6.75rem] md:w-[7rem] lg:w-[7.5rem] flex-col items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-transform hover:scale-105"
+      className="group flex shrink-0 w-[8.75rem] sm:w-[8rem] md:w-[8.25rem] lg:w-[8.75rem] flex-col items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-transform hover:scale-105"
     >
       <span className="relative block w-[7.5rem] h-[7.5rem] sm:w-[6.75rem] sm:h-[6.75rem] md:w-[7rem] md:h-[7rem] lg:w-[7.5rem] lg:h-[7.5rem]">
         <svg
@@ -176,12 +272,12 @@ function SpeakerThumb({
             alt=""
             fill
             sizes="(max-width: 640px) 120px, (max-width: 1024px) 112px, 120px"
-            className="object-cover object-[center_12%]"
+            className={imageClassName || "object-cover object-[center_12%]"}
           />
         </span>
       </span>
       <span
-        className={`w-full text-center text-[11px] sm:text-xs font-semibold leading-tight tracking-wide uppercase line-clamp-2 ${
+        className={`w-full text-center text-[9px] sm:text-[10px] md:text-[11px] font-semibold leading-none tracking-wide uppercase whitespace-nowrap ${
           active ? "text-white" : "text-white/55 group-hover:text-white/80"
         }`}
       >
@@ -196,6 +292,8 @@ export default function NewSpeaker() {
   const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
   const progressRef = useRef(0);
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   const speaker = SPEAKERS[index];
   const carouselPaused = paused;
@@ -211,6 +309,23 @@ export default function NewSpeaker() {
     progressRef.current = 0;
     setProgress(0);
   }, []);
+
+  const goPrev = useCallback(() => {
+    setIndex((i) => (i - 1 + SPEAKERS.length) % SPEAKERS.length);
+    progressRef.current = 0;
+    setProgress(0);
+  }, []);
+
+  useEffect(() => {
+    const active = thumbsRef.current?.querySelector<HTMLElement>(
+      '[aria-current="true"]'
+    );
+    active?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [index]);
 
   useEffect(() => {
     if (carouselPaused || SPEAKERS.length < 2) return;
@@ -243,7 +358,10 @@ export default function NewSpeaker() {
         </div>
 
         {SPEAKERS.length > 1 && (
-          <div className="mb-4 md:mb-6 flex items-center justify-center gap-2.5 sm:gap-4 md:gap-5 max-w-full overflow-x-auto py-1 px-1">
+          <div
+            ref={thumbsRef}
+            className="mb-4 md:mb-6 flex items-center justify-start md:justify-center gap-2.5 sm:gap-4 md:gap-5 max-w-full overflow-x-auto overscroll-x-contain scroll-smooth py-1 px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {SPEAKERS.map((s, i) => (
               <SpeakerThumb
                 key={s.id}
@@ -254,16 +372,38 @@ export default function NewSpeaker() {
                 active={i === index}
                 progress={progress}
                 onClick={() => goTo(i)}
+                imageClassName={s.thumbClassName}
               />
             ))}
           </div>
         )}
 
         <div
-          className="relative w-full rounded-[24px] overflow-hidden min-h-[380px] sm:min-h-[440px] md:min-h-[600px] flex flex-col justify-between"
+          className="relative w-full rounded-[24px] overflow-hidden min-h-[460px] sm:min-h-[440px] md:min-h-[600px] flex flex-col justify-between touch-pan-y select-none"
           style={{ backgroundColor: speaker.bgColor }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            swipeStart.current = { x: t.clientX, y: t.clientY };
+            setPaused(true);
+          }}
+          onTouchEnd={(e) => {
+            const start = swipeStart.current;
+            swipeStart.current = null;
+            setPaused(false);
+            if (!start) return;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - start.x;
+            const dy = t.clientY - start.y;
+            if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+            if (dx < 0) goNext();
+            else goPrev();
+          }}
+          onTouchCancel={() => {
+            swipeStart.current = null;
+            setPaused(false);
+          }}
         >
           <div className="absolute inset-0 z-0" key={speaker.id}>
             <div className={speaker.imageWrapClassName || "absolute inset-0"}>
@@ -276,9 +416,13 @@ export default function NewSpeaker() {
               />
             </div>
             <div
-              className="absolute bottom-0 left-0 right-0 h-[140px] sm:h-[200px] z-10 pointer-events-none"
+              className={`absolute bottom-0 left-0 right-0 z-10 pointer-events-none ${
+                speaker.overlayClassName ?? "h-[140px] sm:h-[200px]"
+              }`}
               style={{
-                background: `radial-gradient(ellipse 80% 100% at 50% 100%, ${speaker.glowColor} 0%, ${speaker.accentSoft} 45%, transparent 100%)`,
+                background:
+                  speaker.overlayBackground ??
+                  `radial-gradient(ellipse 80% 100% at 50% 100%, ${speaker.glowColor} 0%, ${speaker.accentSoft} 45%, transparent 100%)`,
               }}
             />
           </div>
@@ -294,8 +438,8 @@ export default function NewSpeaker() {
             />
           </div>
 
-          <div className="absolute inset-0 z-20 flex flex-col justify-end lg:justify-center items-center lg:items-end p-6 sm:p-8 md:p-10 lg:p-12 xl:p-16 pointer-events-none">
-            <div className="pointer-events-auto select-text w-full max-w-sm sm:max-w-md lg:max-w-md xl:max-w-xl flex flex-col items-center text-center lg:mr-4 xl:mr-8">
+          <div className="absolute inset-0 z-20 flex flex-col justify-end lg:justify-center items-center lg:items-end p-5 pb-7 sm:p-8 md:p-10 lg:p-12 xl:p-16 pointer-events-none">
+            <div className="pointer-events-auto select-text w-full max-w-[min(100%,22rem)] sm:max-w-md lg:max-w-md xl:max-w-xl flex flex-col items-center text-center lg:mr-4 xl:mr-8">
               <div className="hidden sm:inline-flex mb-3 md:mb-4 items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-black font-semibold text-xs sm:text-sm tracking-wide shadow-md">
                 <Image
                   src={speaker.flagSrc}
@@ -307,17 +451,17 @@ export default function NewSpeaker() {
                 <span>{speaker.country}</span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl lg:text-4xl xl:text-6xl font-bold uppercase tracking-tight text-white drop-shadow-md leading-tight">
+              <h2 className="text-lg xs:text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold uppercase tracking-tight text-white drop-shadow-md leading-tight text-balance sm:whitespace-nowrap">
                 {speaker.name}
               </h2>
 
-              <p className="mt-2 md:mt-3 text-[11px] sm:text-xs lg:text-sm xl:text-base font-semibold tracking-[0.18em] text-neutral-200 uppercase drop-shadow-sm leading-relaxed">
+              <p className="mt-2 md:mt-3 text-[11px] sm:text-xs lg:text-sm xl:text-base font-semibold tracking-wide sm:tracking-[0.18em] text-neutral-100 uppercase drop-shadow-sm leading-snug">
                 {speaker.description}
                 {!speaker.highlightSeparate && (
                   <>
                     {" "}
                     <span
-                      className="font-semibold text-transparent bg-clip-text"
+                      className="font-bold text-transparent bg-clip-text"
                       style={{
                         backgroundImage: `linear-gradient(to right, ${speaker.highlightFrom}, ${speaker.highlightVia}, ${speaker.highlightTo})`,
                       }}
@@ -329,7 +473,7 @@ export default function NewSpeaker() {
               </p>
               {speaker.highlightSeparate && (
                 <p
-                  className="mt-2 text-[11px] sm:text-xs lg:text-sm xl:text-base font-semibold tracking-[0.12em] drop-shadow-sm leading-relaxed text-transparent bg-clip-text"
+                  className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs lg:text-sm xl:text-base font-bold tracking-wide sm:tracking-[0.12em] leading-snug text-transparent bg-clip-text"
                   style={{
                     backgroundImage: `linear-gradient(to right, ${speaker.highlightFrom}, ${speaker.highlightVia}, ${speaker.highlightTo})`,
                   }}
@@ -338,23 +482,23 @@ export default function NewSpeaker() {
                 </p>
               )}
 
-              <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm md:text-base font-medium text-white/90">
+              <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-sm md:text-base font-medium text-white/90">
                 <div
-                  className="flex items-center gap-1.5 sm:gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full border"
+                  className="flex items-center gap-1.5 sm:gap-2 bg-black/30 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-full border"
                   style={{ borderColor: `${speaker.accent}55` }}
                 >
                   <IconCalendar
-                    className="w-4 h-4 sm:w-5 sm:h-5"
+                    className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
                     style={{ color: speaker.accent }}
                   />
                   <span>{speaker.date}</span>
                 </div>
                 <div
-                  className="flex items-center gap-1.5 sm:gap-2 bg-black/30 backdrop-blur-sm px-3 py-1.5 rounded-full border"
+                  className="flex items-center gap-1.5 sm:gap-2 bg-black/30 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-full border"
                   style={{ borderColor: `${speaker.accent}55` }}
                 >
                   <IconMapPin
-                    className="w-4 h-4 sm:w-5 sm:h-5"
+                    className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
                     style={{ color: speaker.accent }}
                   />
                   <span>{speaker.location}</span>

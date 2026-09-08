@@ -40,14 +40,44 @@ interface SpeakerModalProps {
 const HIGHLIGHT_PHRASE =
   "READ THE FACE. READ THE PERSON. READ THE ROOM.";
 
-/** Phrases to bold inside talk body (exact original wording) */
+/** Phrases to bold inside bio/talk body — key stats / titles only, all speakers */
 const BOLD_PHRASES = [
-  "What if you could see what others miss?",
-  "The Face Reader, Eytan Segev",
-  "It's an experience that changes the way you see them.",
-  "FACE",
-  "PERSON",
-  "ROOM",
+  // Shiv Khera
+  "40 years of research and understanding has put millions on the path of growth and fulfillment",
+  "Over 15 million copies of his books have been sold globally",
+  "international bestseller “You Can Win” in 21 languages",
+  "dynamic workshops internationally in over 20 countries",
+  // Maria Franzoni
+  "over two decades on the buyer's side of the speaking industry",
+  "CSA Celebrity Speakers and the London Speaker Bureau",
+  "the only international speakerbureau.",
+  "multi-million-pound international bureau, Maria Franzoni Ltd. (MFL)",
+  "#1 bestseller The Bookability Formula™",
+  "founding member and former co-chair of the European Association of Speaker Bureaus",
+  "Founder and Chief Mentor at Speaking Business Academy",
+  // Eytan Segev
+  "“The Face Reader,”",
+  "20 years decoding people",
+  "more than 150,000 face readings and 690+ keynotes and workshops",
+  "VSAI Board Member and Co-Founder of PSA Israel",
+  // Nick Jonsson
+  "bestselling book, Executive Loneliness",
+  "#28 Global Gurus Top 30 Coaching Professionals for 2026",
+  "IRONMAN athlete",
+  "founder of the Limitless Men's Community",
+  // Ilja Grzeskowitz
+  "17 years and 1200+ keynotes on five continents",
+  "bestselling author of 14 books in 7 languages",
+  "stages across 27 countries",
+  "Germany's youngest managing director",
+  "over 500 million euros in sales at stake",
+  "SPIEGEL bestseller in 2025",
+  // Jonathan Low
+  "Global Speaking Fellow and Certified Speaking Professional",
+  "55+ countries and 220+ cities",
+  "more than 36 years of leadership, sales, service and business experience",
+  "Global Chief Master Coach (ICF MCC)",
+  "former President of the Global Speakers Federation",
 ] as const;
 
 function LinkedInIcon() {
@@ -81,16 +111,15 @@ function escapeRegExp(value: string) {
 
 /** Bold selected phrases inside a paragraph without changing wording */
 function BoldPhrases({ text }: { text: string }) {
-  const pattern = new RegExp(
-    `(${BOLD_PHRASES.map(escapeRegExp).join("|")})`,
-    "g"
-  );
+  const phrases = [...BOLD_PHRASES].sort((a, b) => b.length - a.length);
+  const pattern = new RegExp(`(${phrases.map(escapeRegExp).join("|")})`, "g");
   const parts = text.split(pattern);
+  const phraseSet = new Set<string>(BOLD_PHRASES);
 
   return (
     <>
       {parts.map((part, i) =>
-        (BOLD_PHRASES as readonly string[]).includes(part) ? (
+        phraseSet.has(part) ? (
           <strong key={i} className="font-bold text-slate-900">
             {part}
           </strong>
@@ -305,7 +334,7 @@ export default function SpeakerModal({ isOpen, onClose, speaker }: SpeakerModalP
                       <p className="text-slate-500 italic">Full bio coming soon.</p>
                     ) : (
                       speaker.paragraphs.map((p, idx) => (
-                        <p key={idx}>{p}</p>
+                        <HighlightedText key={idx} text={p} />
                       ))
                     )}
                   </div>
