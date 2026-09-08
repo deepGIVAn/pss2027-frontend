@@ -11,9 +11,12 @@ interface FloatingActionBarProps {
 }
 
 const SPEAKER_AUTOPLAY_THUMBS = [
-  { src: "/images/maria_franzoni.avif", alt: "Maria Franzoni" },
-  { src: "/images/eytan.webp", alt: "Eytan Segev" },
-  { src: "/images/nick2.webp", alt: "Nick Jonsson" },
+  { src: "/images/shiv-khera.png", alt: "Shiv Khera", className: "object-cover object-[30%_18%]" },
+  { src: "/images/maria_franzoni.avif", alt: "Maria Franzoni", className: "object-cover object-top" },
+  { src: "/images/eytan.webp", alt: "Eytan Segev", className: "object-cover object-top" },
+  { src: "/images/nick3.webp", alt: "Nick Jonsson", className: "object-cover object-[53%_top]" },
+  { src: "/images/ilja-grzeskowitz.png", alt: "Ilja Grzeskowitz", className: "object-cover object-[center_22%]" },
+  { src: "/images/jonathan-low.webp", alt: "Jonathan Low", className: "object-cover object-[center_16%]" },
 ];
 
 export default function FloatingActionBar({
@@ -113,7 +116,10 @@ export default function FloatingActionBar({
                       fill
                       sizes="32px"
                       unoptimized
-                      className="object-cover object-top"
+                      className={
+                        SPEAKER_AUTOPLAY_THUMBS[speakerIndex].className ||
+                        "object-cover object-top"
+                      }
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -123,7 +129,7 @@ export default function FloatingActionBar({
                 <span className="font-normal text-[11px] sm:text-[16px] leading-tight uppercase">
                   Speakers
                 </span>
-                <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold bg-[#CEAC44] text-black rounded-full uppercase leading-none tracking-wider shadow-sm animate-pulse">
+                <span className="inline-flex items-center justify-center px-1.5 py-1 text-[9px] sm:text-[10px] font-bold bg-[#CEAC44] text-black rounded-full uppercase leading-none tracking-wider shadow-sm animate-pulse">
                   NEW
                 </span>
               </div>
