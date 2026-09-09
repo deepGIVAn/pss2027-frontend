@@ -174,6 +174,31 @@ export const SPEAKERS_DATA: SpeakerItem[] = [
       "Drawing on more than 36 years of leadership, sales, service and business experience, he is known for blending compelling stories, practical frameworks, and audience interaction to help leaders and professionals strengthen influence, performance and impact. Jonathan is also a Global Chief Master Coach (ICF MCC), international author and former President of the Global Speakers Federation.",
     ],
   },
+  {
+    id: "neerja-singh",
+    name: "Neerja Singh",
+    subtitle: "Six-time author | TEDx speaker",
+    description: "Six-time author | TEDx speaker",
+    highlight: "",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    imageSrc: "/images/neerja-singh.webp",
+    modalImageSrc: "/images/neerja-singh.webp",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_14%] scale-[1.05] origin-center transition-transform duration-500 group-hover:scale-110",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/neerja-singh/",
+    imageClassName:
+      "object-cover object-[center_16%] origin-center scale-[1.05] transition-transform duration-500 group-hover:scale-[1.1]",
+    imageWrapClassName: "absolute inset-0",
+    paragraphs: [
+      "Six-time author, TEDx speaker, and proof \"seenager\" beats \"senior citizen\" any day.",
+      "ICF-credentialed coach, Oxford University Press Resource Person, and IIM Trichy executive alumna, with a University Gold Medal in Philosophy, she's coached multinationals, universities, and the armed forces on turning generational gaps into generational gains.",
+      "Her mission: build the assets that get professional speakers the platforms they've earned because their messages hold the solutions, resolutions, mindset shifts, and answers the world needs.",
+      "As GSF President (2026–2027), for Neerja, success isn't applause, it's what gets built when people stop worrying about who gets credit.",
+    ],
+  },
 ];
 
 export default function SpeakersList() {
@@ -241,11 +266,13 @@ export default function SpeakersList() {
                   {speaker.description && (
                     <p className="text-xs sm:text-[13px] font-semibold tracking-wide text-black/60 uppercase line-clamp-2 leading-relaxed">
                       {speaker.description}
-                      {!speaker.highlightSeparate && ` ${speaker.highlight}`}
+                      {!speaker.highlightSeparate && speaker.highlight
+                        ? ` ${speaker.highlight}`
+                        : ""}
                     </p>
                   )}
 
-                  {speaker.highlightSeparate && (
+                  {speaker.highlightSeparate && !!speaker.highlight && (
                     <p className="text-xs sm:text-[13px] font-semibold tracking-wide leading-relaxed line-clamp-2 text-black/60 uppercase">
                       {speaker.highlight}
                     </p>

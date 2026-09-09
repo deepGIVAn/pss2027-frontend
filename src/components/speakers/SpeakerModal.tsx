@@ -78,6 +78,14 @@ const BOLD_PHRASES = [
   "more than 36 years of leadership, sales, service and business experience",
   "Global Chief Master Coach (ICF MCC)",
   "former President of the Global Speakers Federation",
+  // Neerja Singh
+  "Six-time author",
+  "TEDx speaker",
+  "ICF-credentialed coach",
+  "Oxford University Press Resource Person",
+  "IIM Trichy executive alumna",
+  "University Gold Medal in Philosophy",
+  "GSF President (2026–2027)",
 ] as const;
 
 function LinkedInIcon() {

@@ -32,6 +32,8 @@ type SpeakerSlide = {
   thumbClassName?: string;
   overlayBackground?: string;
   overlayClassName?: string;
+  mobileOverlayBackground?: string;
+  mobileOverlayClassName?: string;
 };
 
 const SLIDE_MS = 6000;
@@ -197,6 +199,35 @@ const SPEAKERS: SpeakerSlide[] = [
       "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
     thumbClassName:
       "object-cover object-[center_18%] scale-[1.05] origin-center",
+  },
+  {
+    id: "neerja-singh",
+    name: "Neerja Singh",
+    imageSrc: "/images/neerja-singh.webp",
+    thumbSrc: "/images/neerja-singh.webp",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Six-time author | TEDx speaker",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#C4B5FD",
+    accentSoft: "rgba(123, 107, 181, 0.4)",
+    glowColor: "rgba(123, 107, 181, 0.85)",
+    progressColor: "#C4B5FD",
+    highlightFrom: "#E8DEFF",
+    highlightVia: "#C4B5FD",
+    highlightTo: "#A78BFA",
+    mobileOverlayClassName: "h-[170px] sm:hidden",
+    mobileOverlayBackground:
+      "radial-gradient(ellipse 85% 100% at 50% 100%, rgba(0, 0, 0, 0.72) 0%, rgba(33, 16, 80, 0.4) 48%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.08] origin-center",
   },
 ];
 
@@ -425,6 +456,14 @@ export default function NewSpeaker() {
                   `radial-gradient(ellipse 80% 100% at 50% 100%, ${speaker.glowColor} 0%, ${speaker.accentSoft} 45%, transparent 100%)`,
               }}
             />
+            {speaker.mobileOverlayBackground && (
+              <div
+                className={`absolute bottom-0 left-0 right-0 z-10 pointer-events-none ${
+                  speaker.mobileOverlayClassName ?? "h-[160px] sm:hidden"
+                }`}
+                style={{ background: speaker.mobileOverlayBackground }}
+              />
+            )}
           </div>
 
           <div className="sm:hidden absolute top-4 right-4 z-30 inline-flex items-center overflow-hidden rounded-[2px] bg-white">
@@ -457,7 +496,7 @@ export default function NewSpeaker() {
 
               <p className="mt-2 md:mt-3 text-[11px] sm:text-xs lg:text-sm xl:text-base font-semibold tracking-wide sm:tracking-[0.18em] text-neutral-100 uppercase drop-shadow-sm leading-snug">
                 {speaker.description}
-                {!speaker.highlightSeparate && (
+                {!speaker.highlightSeparate && !!speaker.highlight && (
                   <>
                     {" "}
                     <span
@@ -471,7 +510,7 @@ export default function NewSpeaker() {
                   </>
                 )}
               </p>
-              {speaker.highlightSeparate && (
+              {speaker.highlightSeparate && !!speaker.highlight && (
                 <p
                   className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs lg:text-sm xl:text-base font-bold tracking-wide sm:tracking-[0.12em] leading-snug text-transparent bg-clip-text"
                   style={{

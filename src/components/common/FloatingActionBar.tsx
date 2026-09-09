@@ -17,6 +17,7 @@ const SPEAKER_AUTOPLAY_THUMBS = [
   { src: "/images/nick3.webp", alt: "Nick Jonsson", className: "object-cover object-[53%_top]" },
   { src: "/images/ilja-grzeskowitz.png", alt: "Ilja Grzeskowitz", className: "object-cover object-[center_22%]" },
   { src: "/images/jonathan-low.webp", alt: "Jonathan Low", className: "object-cover object-[center_16%]" },
+  { src: "/images/neerja-singh.webp", alt: "Neerja Singh", className: "object-cover object-[center_12%]" },
 ];
 
 export default function FloatingActionBar({
