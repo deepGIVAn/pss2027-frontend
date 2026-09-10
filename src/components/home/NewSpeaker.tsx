@@ -348,13 +348,15 @@ export default function NewSpeaker() {
   }, []);
 
   useEffect(() => {
-    const active = thumbsRef.current?.querySelector<HTMLElement>(
-      '[aria-current="true"]'
-    );
-    active?.scrollIntoView({
+    const container = thumbsRef.current;
+    const active = container?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!container || !active) return;
+
+    const left =
+      active.offsetLeft - container.clientWidth / 2 + active.clientWidth / 2;
+    container.scrollTo({
+      left: Math.max(0, left),
       behavior: "smooth",
-      inline: "center",
-      block: "nearest",
     });
   }, [index]);
 
