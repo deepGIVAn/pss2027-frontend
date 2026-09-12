@@ -15,6 +15,7 @@ const navItems = [
   { label: "AGENDA", href: Path.agenda },
   { label: "SPEAKERS", href: Path.speakers },
   { label: "TICKETS", href: Path.tickets },
+  { label: "IMPACTFUL SPEAKER AWARD", href: Path.impactfulSpeakerAward },
   { label: "SPONSORS", href: Path.sponsors },
   { label: "DOWNLOAD", href: Path.download },
   { label: "DELEGATES", href: Path.delegates },

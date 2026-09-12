@@ -7,6 +7,7 @@ const quickLinks = [
   { label: "Agenda & Programme", href: Path.agenda },
   { label: "Speakers", href: Path.speakers },
   { label: "Book Tickets", href: Path.tickets },
+  { label: "Impactful Speaker Award", href: Path.impactfulSpeakerAward },
   { label: "Accommodation Info", href: Path.accommodation },
   { label: "Call for Speakers", href: Path.callForSpeakers },
   { label: "Downloads", href: Path.download },

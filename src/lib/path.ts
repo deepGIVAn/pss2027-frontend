@@ -4,6 +4,7 @@ export const Path = {
     agenda: "/agenda",
     speakers: "/speakers",
     tickets: "/tickets",
+    impactfulSpeakerAward: "/impactful-speaker-award",
     accommodation: "/accommodation",
     callForSpeakers: "/call-for-speakers",
     download: "/download",
