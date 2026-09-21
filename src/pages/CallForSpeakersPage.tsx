@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 // import Link from "next/link";
 import { motion } from "framer-motion";
@@ -11,12 +12,26 @@ import {
   IconArrowUpRight,
   // IconArrowLeft,
   IconSparkles,
+  IconCopy,
+  IconCheck,
 } from "@tabler/icons-react";
 import WebLayout from "../components/common/WebLayout";
 import Button from "../components/common/Button";
 // import { Path } from "../lib/path";
 
 export default function CallForSpeakersPage() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("info@pss2027.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy email: ", err);
+    }
+  };
+
   return (
     <WebLayout header={true} footer={true}>
       <section className="relative z-10 w-full min-h-screen bg-white px-4 pt-40 pb-18 md:pt-44 md:pb-32 overflow-hidden flex flex-col justify-center">
@@ -242,19 +257,38 @@ export default function CallForSpeakersPage() {
                   </Button>
                 </a>
 
-                <a
-                  href="mailto:info@pss2027.com"
-                  className="w-full sm:w-auto text-center"
-                >
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    fullWidth
-                className="h-14 px-8 tracking-wider text-xs md:text-sm font-semibold uppercase border-neutral-200 bg-white hover:border-neutral-300 hover:bg-white"
+                <div className="w-full sm:w-auto h-14 px-5 sm:px-6 rounded-full border border-neutral-200 bg-white hover:border-neutral-300 transition-all flex items-center justify-between sm:justify-center gap-3 shadow-sm">
+                  <a
+                    href="mailto:info@pss2027.com"
+                    className="flex items-center gap-2.5 text-left group/mail"
                   >
-                    Contact coordinator
-                  </Button>
-                </a>
+                    <div className="p-1.5 bg-[#007CBA]/8 rounded-full text-[#007CBA] shrink-0">
+                      <IconMail size={16} className="stroke-[2]" />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <span className="text-[8px] font-bold tracking-wider uppercase text-neutral-400 leading-none">
+                        Contact Coordinator
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-semibold tracking-tight text-neutral-800 group-hover/mail:text-[#007CBA] transition-colors leading-tight mt-0.5">
+                        info@pss2027.com
+                      </span>
+                    </div>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="p-1.5 -mr-1 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-neutral-800 transition-all cursor-pointer active:scale-90"
+                    title="Copy email to clipboard"
+                    aria-label="Copy coordinator email address"
+                  >
+                    {copied ? (
+                      <IconCheck size={16} className="text-emerald-600 stroke-[2.5]" />
+                    ) : (
+                      <IconCopy size={16} />
+                    )}
+                  </button>
+                </div>
               </motion.div>
             </div>
 

@@ -17,7 +17,6 @@ const navItems = [
   { label: "TICKETS", href: Path.tickets },
   { label: "IMPACTFUL SPEAKER AWARD", href: Path.impactfulSpeakerAward },
   { label: "SPONSORS", href: Path.sponsors },
-  { label: "DOWNLOAD", href: Path.download },
   { label: "DELEGATES", href: Path.delegates },
 ];
 
@@ -87,7 +86,7 @@ export default function Header() {
 
             <div className="hidden items-center lg:flex lg:gap-3 xl:gap-6 2xl:gap-8">
               {navItems.map((item) =>
-                item.label === "TICKETS" || item.label === "DOWNLOAD" ? (
+                item.label === "TICKETS" || item.label === "SPEAKERS" ? (
                   <SweepNavLink
                     key={item.label}
                     label={item.label}
@@ -197,7 +196,7 @@ export default function Header() {
                   transition={{ duration: 0.3, delay: index * 0.04 }}
                   className="w-full text-center"
                 >
-                  {item.label === "TICKETS" || item.label === "DOWNLOAD" ? (
+                  {item.label === "TICKETS" || item.label === "SPEAKERS" ? (
                     <SweepNavLink
                       variant="mobile"
                       label={item.label}

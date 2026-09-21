@@ -10,7 +10,6 @@ const quickLinks = [
   { label: "Impactful Speaker Award", href: Path.impactfulSpeakerAward },
   { label: "Accommodation Info", href: Path.accommodation },
   { label: "Call for Speakers", href: Path.callForSpeakers },
-  { label: "Downloads", href: Path.download },
   { label: "Sponsors", href: Path.sponsors },
   { label: "Delegates", href: Path.delegates },
 ];
