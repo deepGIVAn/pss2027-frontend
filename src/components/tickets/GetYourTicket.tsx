@@ -10,13 +10,13 @@ interface TicketProps {
 const ticketsData: TicketProps[] = [
     {
         title: "PSAI MEMBERS",
-        price: "INR 14,999",
+        price: "INR 16,999",
         inclusions: "Includes GST",
         link: "https://rzp.io/rzp/Y3eIfnS",
     },
     {
         title: "NON MEMBERS",
-        price: "INR 15,999",
+        price: "INR 17,999",
         inclusions: "Includes GST",
         link: "https://rzp.io/rzp/tIiGfRLi",
     },
