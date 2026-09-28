@@ -38,21 +38,6 @@ const ticketsData: TicketProps[] = [
         link: "https://rzp.io/rzp/B5AzmPQ",
     },
     {
-        title: "SPEAKERS SPECIAL",
-        price: "INR 14,999",
-        inclusions: "Includes GST",
-        link: "https://rzp.io/rzp/GShWbjx",
-    },
-    {
-        title: "MARIA FRANZONI",
-        subtitle: "Master Class",
-        price: "INR 9,999",
-        inclusions: "For PSS 2027 delegates",
-        image: "/images/maria_franzoni.avif",
-        imageAlt: "Maria Franzoni",
-        link: "https://rzp.io/rzp/mb7c2YO",
-    },
-    {
         title: "IMPACTFUL SPEAKERS",
         price: "INR 1,180",
         inclusions: "INR 999 + 18% GST",
