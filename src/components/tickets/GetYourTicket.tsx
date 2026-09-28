@@ -1,8 +1,13 @@
+import Image from "next/image";
+
 interface TicketProps {
 
     title: string;
+    subtitle?: string;
     price?: string;
     inclusions?: string;
+    image?: string;
+    imageAlt?: string;
     link?: string;
     isComingSoon?: boolean;
 }
@@ -21,8 +26,55 @@ const ticketsData: TicketProps[] = [
         link: "https://rzp.io/rzp/tIiGfRLi",
     },
     {
-        title: "COMING SOON",
-        isComingSoon: true,
+        title: "GSF AFFILIATED ASSOCIATIONS",
+        price: "INR 17,999",
+        inclusions: "Includes GST",
+        link: "https://rzp.io/rzp/QGL3BW8g",
+    },
+    {
+        title: "CORPORATE SPECIAL",
+        price: "INR 17,999",
+        inclusions: "Includes GST",
+        link: "https://rzp.io/rzp/B5AzmPQ",
+    },
+    {
+        title: "SPEAKERS SPECIAL",
+        price: "INR 14,999",
+        inclusions: "Includes GST",
+        link: "https://rzp.io/rzp/GShWbjx",
+    },
+    {
+        title: "MARIA FRANZONI",
+        subtitle: "Master Class",
+        price: "INR 9,999",
+        inclusions: "For PSS 2027 delegates",
+        image: "/images/maria_franzoni.avif",
+        imageAlt: "Maria Franzoni",
+        link: "https://rzp.io/rzp/mb7c2YO",
+    },
+    {
+        title: "IMPACTFUL SPEAKERS",
+        price: "INR 1,180",
+        inclusions: "INR 999 + 18% GST",
+        link: "https://rzp.io/rzp/hmb10j3D",
+    },
+    {
+        title: "PROFESSIONAL SHOWREEL",
+        price: "INR 10,000",
+        inclusions: "Exclusively for PSS 2027 delegates",
+        link: "https://rzp.io/rzp/subctgj5",
+    },
+    {
+        title: "PROFESSIONAL HEADSHOT",
+        price: "INR 3,500",
+        inclusions: "Exclusively for PSS 2027 delegates",
+        link: "https://rzp.io/rzp/n1y0Xp0g",
+    },
+    {
+        title: "BOOK LAUNCH",
+        price: "INR 9,999",
+        inclusions: "For PSAI members",
+        link: "https://rzp.io/rzp/72N7jl7",
     },
 ];
 
@@ -84,18 +136,39 @@ function TicketCard({ ticket }: { ticket: TicketProps }) {
                     style={maskStyle}
                 >
                     {/* Left Section */}
-                    <div className="flex-1 flex flex-col justify-between pl-8 pr-6 py-7 rounded-l-2xl">
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <span className="w-1 h-5 bg-[#007CBA] rounded-full shrink-0" />
-                                <h3 className="font-bold text-slate-800 tracking-wide text-base md:text-lg">
-                                    {ticket.title}
-                                </h3>
+                    <div className="relative flex-1 min-w-0 flex flex-col justify-between pl-8 pr-6 py-7 rounded-l-2xl overflow-hidden">
+                        {ticket.image && (
+                            <div className="absolute bottom-0 right-0 w-[40%] h-[60%] overflow-hidden">
+                                <Image
+                                    src={ticket.image}
+                                    alt={ticket.imageAlt ?? ticket.title}
+                                    fill
+                                    sizes="180px"
+                                    className="object-cover object-[center_12%] transition-transform duration-500 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-r from-white via-white/10 to-transparent" />
+                                <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-white to-transparent" />
                             </div>
-                            <div className="mt-5 border-t border-dotted border-slate-200" />
+                        )}
+
+                        <div className="relative">
+                            <div className="flex items-start gap-2">
+                                <span className="w-1 h-5 mt-0.5 bg-[#007CBA] rounded-full shrink-0" />
+                                <div className="min-w-0">
+                                    <h3 className={`font-bold text-slate-800 tracking-wide text-base md:text-lg leading-snug ${ticket.subtitle ? "whitespace-nowrap" : "line-clamp-2"}`}>
+                                        {ticket.title}
+                                    </h3>
+                                    {ticket.subtitle && (
+                                        <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] whitespace-nowrap text-black">
+                                            {ticket.subtitle}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                            <div className="mt-4 border-t border-dotted border-slate-200" />
                         </div>
 
-                        <div>
+                        <div className={`relative ${ticket.image ? "max-w-[64%]" : ""}`}>
                             <span className="text-[16px] uppercase tracking-widest text-black font-semibold block mb-1">
                                 PRICE
                             </span>
@@ -149,9 +222,14 @@ export default function GetYourTicket() {
             </div>
 
             {/* Tickets Grid */}
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 max-w-7xl mx-auto">
-                {ticketsData.map((ticket, index) => (
-                    <TicketCard key={index} ticket={ticket} />
+            <div className="flex flex-wrap justify-center gap-6 lg:gap-10 max-w-7xl mx-auto">
+                {ticketsData.map((ticket) => (
+                    <div
+                        key={ticket.title}
+                        className="flex w-full justify-center md:w-[calc(50%-0.75rem)] lg:w-[calc(50%-1.25rem)] xl:w-[calc(33.333%-1.667rem)]"
+                    >
+                        <TicketCard ticket={ticket} />
+                    </div>
                 ))}
             </div>
         </div>
