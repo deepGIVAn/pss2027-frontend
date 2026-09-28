@@ -303,6 +303,8 @@ function SpeakerThumb({
             alt=""
             fill
             sizes="(max-width: 640px) 120px, (max-width: 1024px) 112px, 120px"
+            loading="eager"
+            unoptimized
             className={imageClassName || "object-cover object-[center_12%]"}
           />
         </span>
@@ -393,7 +395,7 @@ export default function NewSpeaker() {
         {SPEAKERS.length > 1 && (
           <div
             ref={thumbsRef}
-            className="mb-4 md:mb-6 flex items-center justify-start md:justify-center gap-2.5 sm:gap-4 md:gap-5 max-w-full overflow-x-auto overscroll-x-contain scroll-smooth py-1 px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="no-scrollbar mb-4 md:mb-6 flex items-center justify-start md:justify-center-safe gap-2.5 sm:gap-4 md:gap-5 max-w-full overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth py-2 px-1"
           >
             {SPEAKERS.map((s, i) => (
               <SpeakerThumb
@@ -438,35 +440,44 @@ export default function NewSpeaker() {
             setPaused(false);
           }}
         >
-          <div className="absolute inset-0 z-0" key={speaker.id}>
-            <div className={speaker.imageWrapClassName || "absolute inset-0"}>
-              <Image
-                src={speaker.imageSrc}
-                alt={speaker.name}
-                fill
-                priority={index === 0}
-                className={speaker.imageClassName}
-              />
-            </div>
+          {SPEAKERS.map((s, i) => (
             <div
-              className={`absolute bottom-0 left-0 right-0 z-10 pointer-events-none ${
-                speaker.overlayClassName ?? "h-[140px] sm:h-[200px]"
+              key={s.id}
+              aria-hidden={i !== index}
+              className={`absolute inset-0 z-0 transition-opacity duration-500 ${
+                i === index ? "opacity-100" : "opacity-0"
               }`}
-              style={{
-                background:
-                  speaker.overlayBackground ??
-                  `radial-gradient(ellipse 80% 100% at 50% 100%, ${speaker.glowColor} 0%, ${speaker.accentSoft} 45%, transparent 100%)`,
-              }}
-            />
-            {speaker.mobileOverlayBackground && (
+            >
+              <div className={s.imageWrapClassName || "absolute inset-0"}>
+                <Image
+                  src={s.imageSrc}
+                  alt={i === index ? s.name : ""}
+                  fill
+                  priority={i === 0}
+                  unoptimized
+                  className={s.imageClassName}
+                />
+              </div>
               <div
                 className={`absolute bottom-0 left-0 right-0 z-10 pointer-events-none ${
-                  speaker.mobileOverlayClassName ?? "h-[160px] sm:hidden"
+                  s.overlayClassName ?? "h-[140px] sm:h-[200px]"
                 }`}
-                style={{ background: speaker.mobileOverlayBackground }}
+                style={{
+                  background:
+                    s.overlayBackground ??
+                    `radial-gradient(ellipse 80% 100% at 50% 100%, ${s.glowColor} 0%, ${s.accentSoft} 45%, transparent 100%)`,
+                }}
               />
-            )}
-          </div>
+              {s.mobileOverlayBackground && (
+                <div
+                  className={`absolute bottom-0 left-0 right-0 z-10 pointer-events-none ${
+                    s.mobileOverlayClassName ?? "h-[160px] sm:hidden"
+                  }`}
+                  style={{ background: s.mobileOverlayBackground }}
+                />
+              )}
+            </div>
+          ))}
 
           <div className="sm:hidden absolute top-4 right-4 z-30 inline-flex items-center overflow-hidden rounded-[2px] bg-white">
             <Image

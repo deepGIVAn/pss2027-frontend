@@ -20,8 +20,10 @@ export default function HomePage() {
       <Message />
       <div className="content-visibility-deferred"><Testimonial /></div>
       <div className="content-visibility-deferred"><WhattoExpect /></div>
-      <div className="content-visibility-deferred"><NewSpeaker /></div>
-      <div className="content-visibility-deferred"><CorporateIndustry /></div>
+      <div className="content-visibility-deferred bg-black-primary">
+        <NewSpeaker />
+        <CorporateIndustry />
+      </div>
       <div className="content-visibility-deferred"><Sponsors /></div>
       <div className="content-visibility-deferred"><JourneySoFar /></div>
       <div className="content-visibility-deferred"><Tickets /></div>
