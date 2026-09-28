@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   IconSearch,
   IconX,
@@ -83,6 +83,27 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
   );
 
   const hasMore = visibleCount < filteredDelegates.length;
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!hasMore || !sentinel) return;
+
+    const total = filteredDelegates.length;
+    // Recreated per batch: an observer only fires on intersection changes, so a
+    // sentinel that stays in view after a batch renders needs a fresh observer.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((count) => Math.min(count + PAGE_SIZE, total));
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, visibleCount, filteredDelegates.length]);
 
   // Reset filters
   const handleResetFilters = () => {
@@ -189,20 +210,14 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                 </button>
               </div>
             ) : (
-              <motion.div 
-                layout
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              >
-                <AnimatePresence mode="popLayout">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {visibleDelegates.map((delegate) => {
                     const profileAvailable = hasDelegateProfile(delegate);
                     const card = (
                       <motion.div
-                        layout
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.35, ease: "easeInOut" }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
                         className={`group bg-white border border-slate-100 rounded-3xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-350 flex flex-col gap-5 relative overflow-hidden h-full ${
                           profileAvailable
                             ? "hover:shadow-[0_12px_32px_rgba(0,124,186,0.06)] hover:border-[var(--blue-primary)]/20 cursor-pointer"
@@ -316,8 +331,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                       </Link>
                     );
                   })}
-                </AnimatePresence>
-              </motion.div>
+              </div>
             )}
           </div>
 
@@ -328,16 +342,10 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
               </span>
 
               {hasMore && (
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-                  className="h-12 px-8 text-xs md:text-sm font-semibold uppercase tracking-wider text-white cursor-pointer"
-                  icon={<IconChevronDown className="w-4 h-4" />}
-                  iconPosition="right"
-                >
-                  Load More
-                </Button>
+                <div ref={sentinelRef} className="flex items-center gap-2 text-xs text-slate-400 font-medium">
+                  <span className="h-4 w-4 rounded-full border-2 border-[var(--blue-primary)]/20 border-t-[var(--blue-primary)] animate-spin" />
+                  Loading more delegates...
+                </div>
               )}
             </div>
           )}
