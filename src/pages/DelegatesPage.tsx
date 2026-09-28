@@ -7,10 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   IconSearch,
   IconX,
-  IconChevronLeft,
-  IconChevronRight,
   IconChevronDown,
-  IconUser,
   IconInfoCircle,
 } from "@tabler/icons-react";
 import WebLayout from "../components/common/WebLayout";
@@ -41,12 +38,23 @@ interface DelegatesPageProps {
   initialDelegates: Delegate[];
 }
 
+const PAGE_SIZE = 9;
+
+function hasDelegateProfile(delegate: Delegate) {
+  return Boolean(
+    delegate.moniker?.trim() ||
+    delegate.introduction?.trim() ||
+    delegate.image_path?.trim() ||
+    delegate.linkedin?.trim() ||
+    delegate.problem_solved?.trim() ||
+    delegate.categories?.trim()
+  );
+}
+
 export default function DelegatesPage({ initialDelegates = [] }: DelegatesPageProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const itemsPerPage = 9;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // Filter delegates based on search query and category dropdown selection
   const filteredDelegates = useMemo(() => {
@@ -69,32 +77,18 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
     });
   }, [initialDelegates, searchQuery, selectedCategory]);
 
-  // Total pages calculation
-  const totalPages = Math.ceil(filteredDelegates.length / itemsPerPage);
+  const visibleDelegates = useMemo(
+    () => filteredDelegates.slice(0, visibleCount),
+    [filteredDelegates, visibleCount]
+  );
 
-  // Paginated delegates slice
-  const paginatedDelegates = useMemo(() => {
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    return filteredDelegates.slice(startIndex, startIndex + itemsPerPage);
-  }, [filteredDelegates, currentPage, itemsPerPage]);
-
-  // Handle page changes
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page);
-      // Smoothly scroll back to top of listing section
-      const topSection = document.getElementById("delegates-list-section");
-      if (topSection) {
-        topSection.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
+  const hasMore = visibleCount < filteredDelegates.length;
 
   // Reset filters
   const handleResetFilters = () => {
     setSearchQuery("");
     setSelectedCategory("all");
-    setCurrentPage(1);
+    setVisibleCount(PAGE_SIZE);
   };
 
   return (
@@ -129,14 +123,17 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  setCurrentPage(1); // reset to page 1 on search
+                  setVisibleCount(PAGE_SIZE);
                 }}
                 placeholder="Search by name, moniker, category..."
                 className="w-full bg-slate-50 border border-slate-200/80 focus:border-[var(--blue-primary)] hover:border-slate-300 rounded-full px-5 py-3 pl-12 text-sm text-slate-800 placeholder-slate-400 focus:outline-none transition-all duration-200"
               />
               {searchQuery && (
                 <button
-                  onClick={() => setSearchQuery("")}
+                  onClick={() => {
+                    setSearchQuery("");
+                    setVisibleCount(PAGE_SIZE);
+                  }}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
                 >
                   <IconX className="w-4 h-4" />
@@ -150,7 +147,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                 value={selectedCategory}
                 onChange={(e) => {
                   setSelectedCategory(e.target.value);
-                  setCurrentPage(1); // reset to page 1 on filter
+                  setVisibleCount(PAGE_SIZE);
                 }}
                 className="w-full bg-slate-50 border border-slate-200/80 focus:border-[var(--blue-primary)] hover:border-slate-300 rounded-full px-5 py-3 pr-10 text-sm text-slate-700 focus:outline-none appearance-none cursor-pointer transition-all duration-200 font-medium"
               >
@@ -197,46 +194,54 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 <AnimatePresence mode="popLayout">
-                  {paginatedDelegates.map((delegate) => (
-                    <Link
-                      href={`/delegates/${delegate.slug}`}
-                      key={delegate.fullname}
-                      className="block no-underline"
-                    >
+                  {visibleDelegates.map((delegate) => {
+                    const profileAvailable = hasDelegateProfile(delegate);
+                    const card = (
                       <motion.div
                         layout
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.35, ease: "easeInOut" }}
-                        className="group bg-white border border-slate-100 rounded-3xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_32px_rgba(0,124,186,0.06)] hover:border-[var(--blue-primary)]/20 transition-all duration-350 cursor-pointer flex flex-col gap-5 relative overflow-hidden h-full"
+                        className={`group bg-white border border-slate-100 rounded-3xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-350 flex flex-col gap-5 relative overflow-hidden h-full ${
+                          profileAvailable
+                            ? "hover:shadow-[0_12px_32px_rgba(0,124,186,0.06)] hover:border-[var(--blue-primary)]/20 cursor-pointer"
+                            : ""
+                        }`}
                       >
-                        {/* Interactive hover border line effect */}
-                        <span className="absolute bottom-0 left-0 w-0 h-1 bg-[var(--blue-primary)] group-hover:w-full transition-all duration-500" />
+                        {profileAvailable ? (
+                          <span className="absolute bottom-0 left-0 w-0 h-1 bg-[var(--blue-primary)] group-hover:w-full transition-all duration-500" />
+                        ) : (
+                          <div className="absolute -bottom-3 -right-3 w-28 h-28 opacity-[0.16] pointer-events-none select-none z-0">
+                            <Image
+                              src="/images/logo2.png"
+                              alt=""
+                              fill
+                              sizes="112px"
+                              className="object-contain"
+                            />
+                          </div>
+                        )}
 
                         {/* Top section: Row of Image and Name/Moniker */}
-                        <div className="flex gap-5 items-start">
+                        <div className="flex gap-5 items-start relative z-10">
                           {/* Left: Image Box */}
                           <div className="w-28 h-28 sm:w-32 sm:h-32 relative rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 shrink-0 shadow-inner">
-                            {delegate.image_path ? (
-                              <Image
-                                src={delegate.image_path}
-                                alt={delegate.fullname}
-                                fill
-                                sizes="(max-width: 640px) 112px, 128px"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-300">
-                                <IconUser className="w-14 h-14" />
-                              </div>
-                            )}
+                            <Image
+                              src={delegate.image_path || "/images/delegates/placeholder.png"}
+                              alt={delegate.fullname}
+                              fill
+                              sizes="(max-width: 640px) 112px, 128px"
+                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
                           </div>
 
                           {/* Right: Details */}
                           <div className="flex-1 min-w-0 flex flex-col justify-start pt-1">
                             <div className="flex items-start justify-between gap-1.5">
-                              <h3 className="font-bold text-slate-800 text-base sm:text-lg group-hover:text-[var(--blue-primary)] transition-colors duration-200 line-clamp-2 leading-snug">
+                              <h3 className={`font-bold text-slate-800 text-base sm:text-lg transition-colors duration-200 line-clamp-2 leading-snug ${
+                                profileAvailable ? "group-hover:text-[var(--blue-primary)]" : ""
+                              }`}>
                                 {delegate.fullname}
                               </h3>
                               {delegate.linkedin && (
@@ -244,7 +249,7 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                                   href={formatLinkedInUrl(delegate.linkedin)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  onClick={(e) => e.stopPropagation()} // Prevent navigation when clicking LinkedIn link
+                                  onClick={(e) => e.stopPropagation()}
                                   className="shrink-0 transition-opacity duration-200 hover:opacity-85"
                                   title="LinkedIn Profile"
                                 >
@@ -263,83 +268,77 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                             {/* Accent line below name */}
                             <div className="w-8 h-[2px] bg-[var(--blue-primary)]/80 my-2 rounded-full" />
                             
-                            <p className="text-[11px] sm:text-xs font-semibold text-[var(--blue-primary)] uppercase tracking-wide line-clamp-2 leading-relaxed">
-                              {delegate.moniker || "Delegate"}
-                            </p>
+                            {delegate.moniker?.trim() ? (
+                              <p className="text-[11px] sm:text-xs font-semibold text-[var(--blue-primary)] uppercase tracking-wide line-clamp-2 leading-relaxed">
+                                {delegate.moniker}
+                              </p>
+                            ) : !profileAvailable ? (
+                              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#CEAC44]">
+                                Details Awaited
+                              </p>
+                            ) : null}
                           </div>
                         </div>
 
                         {/* Bottom Section: Biography */}
                         {delegate.introduction && (
                           <div className="border-t border-slate-100/80 pt-4 flex flex-col gap-1.5">
-                            {/* <div className="text-[11px] sm:text-xs font-bold text-[var(--blue-primary)] tracking-wider uppercase">
-                              Biography
-                            </div> */}
                             <p className="text-slate-500 text-xs font-normal leading-relaxed line-clamp-2">
                               {delegate.introduction}
                             </p>
                           </div>
                         )}
                         
-                        {/* View Profile Indicator at very bottom right */}
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400 font-semibold uppercase group-hover:text-[var(--blue-primary)] transition-colors duration-300 mt-auto pt-2">
-                          <span>View Profile</span>
-                          <span className="inline-block transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-                        </div>
+                        {profileAvailable ? (
+                          <div className="flex items-center gap-1 text-[10px] text-slate-400 font-semibold uppercase group-hover:text-[var(--blue-primary)] transition-colors duration-300 mt-auto pt-2">
+                            <span>View Profile</span>
+                            <span className="inline-block transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                          </div>
+                        ) : null}
                       </motion.div>
-                    </Link>
-                  ))}
+                    );
+
+                    if (!profileAvailable) {
+                      return (
+                        <div key={delegate.slug || delegate.fullname}>
+                          {card}
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <Link
+                        href={`/delegates/${delegate.slug}`}
+                        key={delegate.slug || delegate.fullname}
+                        className="block no-underline"
+                      >
+                        {card}
+                      </Link>
+                    );
+                  })}
                 </AnimatePresence>
               </motion.div>
             )}
           </div>
 
-          {/* Pagination Controls */}
-          {totalPages > 1 && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-100">
+          {filteredDelegates.length > 0 && (
+            <div className="flex flex-col items-center gap-4 mt-8 pt-6 border-t border-slate-100">
               <span className="text-sm text-slate-500 font-medium">
-                Showing <strong className="text-slate-800">{Math.min(filteredDelegates.length, (currentPage - 1) * itemsPerPage + 1)}-{Math.min(filteredDelegates.length, currentPage * itemsPerPage)}</strong> of <strong className="text-slate-800">{filteredDelegates.length}</strong> Delegates
+                Showing <strong className="text-slate-800">{visibleDelegates.length}</strong> of <strong className="text-slate-800">{filteredDelegates.length}</strong> Delegates
               </span>
-              
-              <div className="flex items-center gap-1.5">
-                {/* Prev Button */}
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-all duration-200"
-                  aria-label="Previous Page"
-                >
-                  <IconChevronLeft className="w-5 h-5" />
-                </button>
 
-                {/* Page number buttons */}
-                {Array.from({ length: totalPages }).map((_, idx) => {
-                  const pageNum = idx + 1;
-                  return (
-                    <button
-                      key={pageNum}
-                      onClick={() => handlePageChange(pageNum)}
-                      className={`w-10 h-10 rounded-full text-sm font-semibold transition-all duration-200 ${
-                        currentPage === pageNum
-                          ? "bg-[var(--blue-primary)] text-white shadow-md shadow-[var(--blue-primary)]/10"
-                          : "border border-slate-200 text-slate-600 hover:bg-slate-50"
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  );
-                })}
-
-                {/* Next Button */}
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-all duration-200"
-                  aria-label="Next Page"
+              {hasMore && (
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  className="h-12 px-8 text-xs md:text-sm font-semibold uppercase tracking-wider text-white cursor-pointer"
+                  icon={<IconChevronDown className="w-4 h-4" />}
+                  iconPosition="right"
                 >
-                  <IconChevronRight className="w-5 h-5" />
-                </button>
-              </div>
+                  Load More
+                </Button>
+              )}
             </div>
           )}
         </div>

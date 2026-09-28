@@ -169,9 +169,11 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                   <h1 className="text-3xl md:text-4xl font-bold text-slate-800">
                     {delegate.fullname}
                   </h1>
-                  <p className="text-base md:text-lg font-semibold text-[var(--blue-primary)] uppercase tracking-wide leading-relaxed">
-                    {delegate.moniker}
-                  </p>
+                  {delegate.moniker?.trim() ? (
+                    <p className="text-base md:text-lg font-semibold text-[var(--blue-primary)] uppercase tracking-wide leading-relaxed">
+                      {delegate.moniker}
+                    </p>
+                  ) : null}
                 </div>
 
                 {/* Body Content Sections */}
