@@ -1,5 +1,6 @@
-import ComingSoonPage from "@/src/pages/ComingSoonPage";
+import AccommodationPage from "@/src/pages/AccommodationPage";
+import "swiper/css";
 
 export default function page() {
-  return <ComingSoonPage />
+  return <AccommodationPage />
 }
