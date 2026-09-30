@@ -219,7 +219,7 @@ export const SPEAKERS_DATA: SpeakerItem[] = [
     linkedinUrl: "https://www.linkedin.com/in/huzaifakhorakiwala/",
     websiteUrl: "https://www.dr-huzaifa-khorakiwala.care",
     imageClassName:
-      "object-cover object-top origin-top scale-[1.12] -translate-y-[55px] transition-transform duration-500 group-hover:scale-[1.16]",
+      "object-cover object-top origin-top scale-[1.05] transition-transform duration-500 group-hover:scale-[1.1]",
     imageWrapClassName: "absolute inset-0",
     paragraphs: [
       "Dr. Huzaifa Khorakiwala is a prominent global humanitarian and peace advocate. He is the Founder of the impactful I Am Peacekeeper Movement, which unites over 1.8 million peacekeepers worldwide around seven core human values: Gratitude, Forgiveness, Love, Humility, Giving, Patience, and Truth.",
@@ -248,7 +248,7 @@ export const SPEAKERS_DATA: SpeakerItem[] = [
     linkedinUrl: "https://www.linkedin.com/in/tarynleekearney/",
     websiteUrl: "https://boardroomcouch.com/",
     imageClassName:
-      "object-cover object-top origin-top scale-[1.14] -translate-y-[100px] transition-transform duration-500 group-hover:scale-[1.18]",
+      "object-cover object-top origin-top scale-[1.05] transition-transform duration-500 group-hover:scale-[1.1]",
     imageWrapClassName: "absolute inset-0",
     paragraphs: [
       "Taryn-Lee Kearney, CSP, is a global speaker, facilitator and psychology-informed leadership expert who has engaged audiences across 20+ countries and more than 100 cities, helping leaders, teams and organisations strengthen human connection, emotional intelligence and workplace performance.",
