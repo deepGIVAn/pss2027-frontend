@@ -11,13 +11,16 @@ interface FloatingActionBarProps {
 }
 
 const SPEAKER_AUTOPLAY_THUMBS = [
-  { src: "/images/shiv-khera.png", alt: "Shiv Khera", className: "object-cover object-[30%_18%]" },
+  { src: "/images/shiv-khera-float-v2.webp", alt: "Shiv Khera", className: "object-cover object-center" },
   { src: "/images/maria_franzoni.avif", alt: "Maria Franzoni", className: "object-cover object-top" },
   { src: "/images/eytan.webp", alt: "Eytan Segev", className: "object-cover object-top" },
   { src: "/images/nick3.webp", alt: "Nick Jonsson", className: "object-cover object-[53%_top]" },
   { src: "/images/ilja-grzeskowitz.png", alt: "Ilja Grzeskowitz", className: "object-cover object-[center_22%]" },
   { src: "/images/jonathan-low.webp", alt: "Jonathan Low", className: "object-cover object-[center_16%]" },
   { src: "/images/neerja-singh.webp", alt: "Neerja Singh", className: "object-cover object-[center_12%]" },
+  { src: "/images/dr-huzaifa-khorakiwala.webp", alt: "Dr. Huzaifa Khorakiwala", className: "object-cover object-[center_12%] scale-[1.08] origin-center" },
+  { src: "/images/taryn-lee.webp", alt: "Taryn-Lee Kearney", className: "object-cover object-[center_12%] scale-[1.08] origin-center" },
+  { src: "/images/anuj-sawhney.webp", alt: "Anuj Sawhney", className: "object-cover object-[center_12%]" },
 ];
 
 export default function FloatingActionBar({

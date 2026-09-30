@@ -43,7 +43,7 @@ const SPEAKERS: SpeakerSlide[] = [
     id: "shiv-khera",
     name: "Shiv Khera",
     imageSrc: "/images/shiv-khera.png",
-    thumbSrc: "/images/shiv-khera.png",
+    thumbSrc: "/images/shiv-khera-thumb-v2.webp",
     country: "India",
     flagSrc: "/images/flags/flag-of-india.webp",
     date: "9-10th JAN 2027",
@@ -66,7 +66,7 @@ const SPEAKERS: SpeakerSlide[] = [
     imageWrapClassName:
       "absolute top-[30px] bottom-0 left-0 right-0 lg:left-4 xl:left-8 lg:right-auto lg:w-[52%] xl:w-[48%]",
     thumbClassName:
-      "object-cover object-[30%_22%] scale-[1.32] origin-center translate-x-2.5 translate-y-5",
+      "object-cover object-center",
   },
   {
     id: "maria-franzoni",
@@ -229,6 +229,96 @@ const SPEAKERS: SpeakerSlide[] = [
     thumbClassName:
       "object-cover object-[center_12%] scale-[1.08] origin-center",
   },
+  {
+    id: "dr-huzaifa-khorakiwala",
+    name: "Dr. Huzaifa Khorakiwala",
+    thumbName: "Huzaifa Khorakiwala",
+    imageSrc: "/images/dr-huzaifa-khorakiwala.webp",
+    thumbSrc: "/images/dr-huzaifa-khorakiwala.webp",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Executive Director, Wockhardt Ltd.",
+    highlight: "Founder, I Am Peacekeeper Movement",
+    highlightSeparate: true,
+    bgColor: "#000000",
+    accent: "#E3C770",
+    accentSoft: "rgba(227, 199, 112, 0.4)",
+    glowColor: "rgba(227, 199, 112, 0.85)",
+    progressColor: "#E3C770",
+    highlightFrom: "#FFE9A8",
+    highlightVia: "#FFF4CC",
+    highlightTo: "#CEAC44",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(206, 172, 68, 0.85) 0%, rgba(227, 199, 112, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_16%] scale-[1.05] sm:object-contain sm:object-bottom sm:object-center sm:scale-100 origin-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.08] origin-center",
+  },
+  {
+    id: "taryn-lee-kearney",
+    name: "Taryn-Lee Kearney, CSP",
+    thumbName: "Taryn-Lee Kearney",
+    imageSrc: "/images/taryn-lee.webp",
+    thumbSrc: "/images/taryn-lee.webp",
+    country: "South Africa",
+    flagSrc: "/images/flags/flag-of-south-africa.png",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Psychology-Informed Leadership Expert | Global Speaker | Two-Time TEDx Speaker",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#3B6FD9",
+    accentSoft: "rgba(59, 111, 217, 0.4)",
+    glowColor: "rgba(59, 111, 217, 0.85)",
+    progressColor: "#3B6FD9",
+    highlightFrom: "#7BA3F0",
+    highlightVia: "#A8C4F7",
+    highlightTo: "#3B6FD9",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(59, 111, 217, 0.85) 0%, rgba(59, 111, 217, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] scale-[1.08] translate-y-[56px] sm:object-contain sm:object-bottom sm:object-center sm:scale-[1.08] sm:translate-y-[56px] lg:scale-[1.1] xl:scale-[1.12] origin-bottom",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-2 sm:right-2 lg:left-4 xl:left-6 lg:right-auto lg:w-[56%] xl:w-[52%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.08] origin-center",
+  },
+  {
+    id: "anuj-sawhney",
+    name: "Anuj Sawhney",
+    imageSrc: "/images/anuj-sawhney.webp",
+    thumbSrc: "/images/anuj-sawhney.webp",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Managing Director – Swiss Military Worldwide",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#C9A227",
+    accentSoft: "rgba(201, 162, 39, 0.4)",
+    glowColor: "rgba(201, 162, 39, 0.85)",
+    progressColor: "#C9A227",
+    highlightFrom: "#E8D48A",
+    highlightVia: "#F5E8B8",
+    highlightTo: "#C9A227",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(201, 162, 39, 0.85) 0%, rgba(201, 162, 39, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
+  },
 ];
 
 function SpeakerThumb({
@@ -264,9 +354,9 @@ function SpeakerThumb({
       onClick={onClick}
       aria-label={`Show ${alt}`}
       aria-current={active}
-      className="group flex shrink-0 w-[8.75rem] sm:w-[8rem] md:w-[8.25rem] lg:w-[8.75rem] flex-col items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-transform hover:scale-105"
+      className="group flex w-[calc(20%-0.4rem)] min-w-0 flex-col items-center gap-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-transform hover:scale-[1.03] sm:w-[calc(20%-0.5rem)] md:w-auto md:flex-1 md:max-w-[6.5rem] lg:max-w-[7rem] xl:max-w-[7.5rem]"
     >
-      <span className="relative block w-[7.5rem] h-[7.5rem] sm:w-[6.75rem] sm:h-[6.75rem] md:w-[7rem] md:h-[7rem] lg:w-[7.5rem] lg:h-[7.5rem]">
+      <span className="relative mx-auto aspect-square w-[3.5rem] sm:w-[4rem] md:w-[4.5rem] lg:w-[5.25rem] xl:w-[5.75rem]">
         <svg
           viewBox={`0 0 ${size} ${size}`}
           className="absolute inset-0 h-full w-full -rotate-90"
@@ -302,7 +392,7 @@ function SpeakerThumb({
             src={src}
             alt=""
             fill
-            sizes="(max-width: 640px) 120px, (max-width: 1024px) 112px, 120px"
+            sizes="(max-width: 640px) 56px, (max-width: 1024px) 72px, 92px"
             loading="eager"
             unoptimized
             className={imageClassName || "object-cover object-[center_12%]"}
@@ -310,7 +400,7 @@ function SpeakerThumb({
         </span>
       </span>
       <span
-        className={`w-full text-center text-[9px] sm:text-[10px] md:text-[11px] font-semibold leading-none tracking-wide uppercase whitespace-nowrap ${
+        className={`w-full text-center text-[8px] sm:text-[9px] md:text-[10px] lg:text-[11px] font-semibold leading-tight tracking-wide uppercase ${
           active ? "text-white" : "text-white/55 group-hover:text-white/80"
         }`}
       >
@@ -395,7 +485,7 @@ export default function NewSpeaker() {
         {SPEAKERS.length > 1 && (
           <div
             ref={thumbsRef}
-            className="no-scrollbar mb-4 md:mb-6 flex items-center justify-start md:justify-center-safe gap-2.5 sm:gap-4 md:gap-5 max-w-full overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth py-2 px-1"
+            className="mb-4 md:mb-6 flex w-full flex-wrap items-start justify-center gap-x-1.5 gap-y-3 sm:gap-x-2 md:flex-nowrap md:gap-x-2 lg:gap-x-2.5 xl:gap-x-3 py-1"
           >
             {SPEAKERS.map((s, i) => (
               <SpeakerThumb
@@ -507,6 +597,7 @@ export default function NewSpeaker() {
                 {speaker.name}
               </h2>
 
+              {(!!speaker.description || (!!speaker.highlight && !speaker.highlightSeparate)) && (
               <p className="mt-2 md:mt-3 text-[11px] sm:text-xs lg:text-sm xl:text-base font-semibold tracking-wide sm:tracking-[0.18em] text-neutral-100 uppercase drop-shadow-sm leading-snug">
                 {speaker.description}
                 {!speaker.highlightSeparate && !!speaker.highlight && (
@@ -523,6 +614,7 @@ export default function NewSpeaker() {
                   </>
                 )}
               </p>
+              )}
               {speaker.highlightSeparate && !!speaker.highlight && (
                 <p
                   className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs lg:text-sm xl:text-base font-bold tracking-wide sm:tracking-[0.12em] leading-snug text-transparent bg-clip-text"

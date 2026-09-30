@@ -199,6 +199,85 @@ export const SPEAKERS_DATA: SpeakerItem[] = [
       "As GSF President (2026–2027), for Neerja, success isn't applause, it's what gets built when people stop worrying about who gets credit.",
     ],
   },
+  {
+    id: "dr-huzaifa-khorakiwala",
+    name: "Dr. Huzaifa Khorakiwala",
+    subtitle:
+      "Executive Director, Wockhardt Ltd. | Founder, I Am Peacekeeper Movement",
+    roleLine: "Championing Peace, Healthcare & Humanitarian Values",
+    description: "Executive Director, Wockhardt Ltd.",
+    highlight: "Founder, I Am Peacekeeper Movement",
+    highlightSeparate: true,
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    imageSrc: "/images/dr-huzaifa-khorakiwala.webp",
+    modalImageSrc: "/images/dr-huzaifa-khorakiwala.webp",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_14%] scale-[1.05] origin-center transition-transform duration-500 group-hover:scale-110",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/huzaifakhorakiwala/",
+    websiteUrl: "https://www.dr-huzaifa-khorakiwala.care",
+    imageClassName:
+      "object-cover object-top origin-top scale-[1.12] -translate-y-[55px] transition-transform duration-500 group-hover:scale-[1.16]",
+    imageWrapClassName: "absolute inset-0",
+    paragraphs: [
+      "Dr. Huzaifa Khorakiwala is a prominent global humanitarian and peace advocate. He is the Founder of the impactful I Am Peacekeeper Movement, which unites over 1.8 million peacekeepers worldwide around seven core human values: Gratitude, Forgiveness, Love, Humility, Giving, Patience, and Truth.",
+      "He serves as Executive Director of Wockhardt Limited, a global pharmaceutical and biotechnology company with interests in healthcare delivery. He is also CEO of the Wockhardt Foundation, a leading not-for-profit organization. Under his leadership, the Foundation’s flagship initiative, Mobile 1000, has delivered free primary healthcare to over 40 million underprivileged people in rural India over the last 12 years.",
+      "Dr. Khorakiwala also chairs the Global Justice, Love & Peace Summit, which recently hosted 10 Nobel Peace Laureates in Dubai (April 2025) and unveiled the Peace Charter—a symbolic “Love Letter to Humanity.” He further leads Billionaires for Nobel Peace, an initiative promoting Nobel-inspired peace efforts globally.",
+      "He is also Health Advisor to ex-Prime Minister of Guinea Bissau, His Excellency Rui Duarte Barros.",
+      "A Yale MBA graduate and the eldest son of Indian billionaire Dr. Habil Khorakiwala, he has dedicated his life to uplifting the poor and advancing world peace. In recognition of his work, he has received more than 110 prestigious awards, including a Knighthood, 15 Honorary Doctorates, 3 D.Litt. degrees, and was named \"Man of the Year 2025\" by Prince Mario-Max Schaumburg-Lippe.",
+    ],
+  },
+  {
+    id: "taryn-lee-kearney",
+    name: "Taryn-Lee Kearney, CSP",
+    subtitle:
+      "Psychology-Informed Leadership Expert | Global Speaker | Two-Time TEDx Speaker",
+    description:
+      "Psychology-Informed Leadership Expert | Global Speaker | Two-Time TEDx Speaker",
+    highlight: "",
+    country: "South Africa",
+    flagSrc: "/images/flags/flag-of-south-africa.png",
+    imageSrc: "/images/taryn-lee.webp",
+    modalImageSrc: "/images/taryn-lee.webp",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_14%] scale-[1.05] origin-center transition-transform duration-500 group-hover:scale-110",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/tarynleekearney/",
+    websiteUrl: "https://boardroomcouch.com/",
+    imageClassName:
+      "object-cover object-top origin-top scale-[1.14] -translate-y-[100px] transition-transform duration-500 group-hover:scale-[1.18]",
+    imageWrapClassName: "absolute inset-0",
+    paragraphs: [
+      "Taryn-Lee Kearney, CSP, is a global speaker, facilitator and psychology-informed leadership expert who has engaged audiences across 20+ countries and more than 100 cities, helping leaders, teams and organisations strengthen human connection, emotional intelligence and workplace performance.",
+      "As the youngest African to earn the Certified Speaking Professional (CSP) designation, Taryn-Lee brings a distinctive combination of behavioural psychology, emotional intelligence, storytelling, practical frameworks and high-energy audience interaction to the stage.",
+    ],
+  },
+  {
+    id: "anuj-sawhney",
+    name: "Anuj Sawhney",
+    subtitle: "Managing Director – Swiss Military Worldwide",
+    description: "Managing Director – Swiss Military Worldwide",
+    highlight: "",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    imageSrc: "/images/anuj-sawhney.webp",
+    modalImageSrc: "/images/anuj-sawhney.webp",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_15%] scale-[1.02] origin-center transition-transform duration-500 group-hover:scale-110",
+    bgColor: "#000000",
+    imageClassName:
+      "object-cover object-[center_20%] origin-center scale-[1.05] translate-y-5 transition-transform duration-500 group-hover:scale-[1.1]",
+    imageWrapClassName: "absolute inset-0",
+    paragraphs: [
+      "Anuj Sawhney is Managing Director of Swiss Military Worldwide, a role he has held since 2006. With senior-level local and international experience across sectors, he brings strong strategic vision and a proven record of building and delivering sophisticated plans that support real business needs.",
+      "Highly focused on full-lifecycle delivery to tight timescales and within budget, he leads across project management, risk, sales and marketing, supply chain, procurement and crisis situations — collaborating closely with teams to drive performance, change and growth.",
+      "He holds a B.Com (Hons) in Management Studies from Delhi University and an MBA in Operations, Logistics and International Marketing from Vanderbilt University, USA.",
+    ],
+  },
 ];
 
 export default function SpeakersList() {

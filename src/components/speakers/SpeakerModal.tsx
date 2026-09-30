@@ -86,6 +86,32 @@ const BOLD_PHRASES = [
   "IIM Trichy executive alumna",
   "University Gold Medal in Philosophy",
   "GSF President (2026–2027)",
+  // Dr. Huzaifa Khorakiwala
+  "I Am Peacekeeper Movement",
+  "over 1.8 million peacekeepers",
+  "seven core human values",
+  "Executive Director of Wockhardt Limited",
+  "CEO of the Wockhardt Foundation",
+  "Mobile 1000",
+  "over 40 million underprivileged people",
+  "Global Justice, Love & Peace Summit",
+  "10 Nobel Peace Laureates",
+  "Peace Charter",
+  "Billionaires for Nobel Peace",
+  "Yale MBA graduate",
+  "more than 110 prestigious awards",
+  "Knighthood",
+  "15 Honorary Doctorates",
+  "Man of the Year 2025",
+  // Taryn-Lee Kearney
+  "20+ countries and more than 100 cities",
+  "youngest African to earn the Certified Speaking Professional (CSP) designation",
+  // Anuj Sawhney
+  "Managing Director of Swiss Military Worldwide",
+  "since 2006",
+  "full-lifecycle delivery",
+  "B.Com (Hons) in Management Studies from Delhi University",
+  "MBA in Operations, Logistics and International Marketing from Vanderbilt University, USA",
 ] as const;
 
 function LinkedInIcon() {
