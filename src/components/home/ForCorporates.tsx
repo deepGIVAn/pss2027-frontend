@@ -43,7 +43,7 @@ export default function ForCorporates() {
       aria-labelledby="for-corporates-heading"
     >
       <Image
-        src="/images/corporates-bg.webp"
+        src="/images/corporates-bg.avif"
         alt=""
         fill
         sizes="100vw"
