@@ -1,0 +1,48 @@
+# =====================================================================
+# .cursorindexingignore
+# NOT indexed (saves credits on search), but the AI CAN still open
+# these if you tag them with @file. Use for "sometimes useful" files.
+# =====================================================================
+
+# Documentation & changelogs
+docs/
+CHANGELOG*
+LICENSE*
+
+# Tests & fixtures
+**/__tests__/fixtures/
+**/fixtures/
+**/__snapshots__/
+**/*.snap
+e2e/
+cypress/videos/
+cypress/screenshots/
+playwright-report/
+test-results/
+
+# Database migrations & seeds (read on request only)
+migrations/
+database/migrations/
+prisma/migrations/
+seeds/
+database/seeders/
+
+# Generated code
+**/generated/
+**/*.generated.*
+**/*.d.ts
+
+# Static public assets
+public/
+static/
+assets/vendor/
+
+# Translations (large and repetitive)
+locales/
+lang/
+i18n/
+languages/
+
+# WordPress core (never edit core)
+wp-admin/
+wp-includes/

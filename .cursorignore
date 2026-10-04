@@ -1,0 +1,141 @@
+# =====================================================================
+# .cursorignore
+# Files here are BLOCKED from AI reading and indexing.
+# Purpose: protect secrets + stop wasting credits on useless context.
+# =====================================================================
+
+# ---------- 1. SECRETS & CREDENTIALS (security) ----------
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+*secret*
+*secrets*
+.secrets/
+secrets/
+.aws/
+.ssh/
+.npmrc
+.pypirc
+.netrc
+auth.json
+*.kdbx
+
+# WordPress / WooCommerce
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/backups*/
+wp-content/upgrade/
+wp-content/ai1wm-backups/
+wp-content/updraft/
+
+# Shopify
+config/settings_data.json
+
+# Laravel / PHP
+storage/
+bootstrap/cache/
+
+# ---------- 2. DATA, DUMPS & BACKUPS (security + credits) ----------
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.backup
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+backups/
+dumps/
+*.csv
+*.xlsx
+
+# ---------- 3. DEPENDENCIES (credits) ----------
+node_modules/
+vendor/
+bower_components/
+.pnpm-store/
+.yarn/
+jspm_packages/
+__pycache__/
+.venv/
+venv/
+
+# ---------- 4. BUILD OUTPUT & CACHES (credits) ----------
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.vercel/
+.netlify/
+.turbo/
+.cache/
+.parcel-cache/
+.vite/
+coverage/
+.nyc_output/
+*.min.js
+*.min.css
+*.map
+*.tsbuildinfo
+
+# ---------- 5. LOCK FILES (huge, never worth reading) ----------
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+composer.lock
+bun.lockb
+Gemfile.lock
+poetry.lock
+
+# ---------- 6. LOGS & OS JUNK ----------
+*.log
+logs/
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---------- 7. MEDIA & BINARIES (credits) ----------
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.avif
+*.ico
+*.svg
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.pdf
+*.psd
+*.ai
+*.fig
+*.woff
+*.woff2
+*.ttf
+*.otf
+*.eot
