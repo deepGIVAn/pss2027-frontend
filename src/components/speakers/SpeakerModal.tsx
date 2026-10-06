@@ -112,6 +112,20 @@ const BOLD_PHRASES = [
   "full-lifecycle delivery",
   "B.Com (Hons) in Management Studies from Delhi University",
   "MBA in Operations, Logistics and International Marketing from Vanderbilt University, USA",
+  // Himanshi Singh
+  "distinguished military leader",
+  "national security and geopolitical analysis",
+  "leadership, strategy, and crisis management",
+  "military discipline and civilian discourse",
+  "high-stakes military environments",
+  "discipline of 'duty'",
+  "influence of 'speech,'",
+  // Chantelle Botha
+  "international speaker, author, and founder of Phoenix",
+  "unshakeable confidence through relational integrity",
+  "Author of Phoenix Rising",
+  "Vice President of Virtual Speakers Association International",
+  "conscious choice and embodied authority",
 ] as const;
 
 function LinkedInIcon() {

@@ -319,6 +319,66 @@ const SPEAKERS: SpeakerSlide[] = [
     thumbClassName:
       "object-cover object-[center_12%] scale-[1.05] origin-center",
   },
+  {
+    id: "himanshi-singh",
+    name: "Lt Col Himanshi Singh (Retd)",
+    thumbName: "Himanshi Singh",
+    imageSrc: "/images/himanshi-singh.avif",
+    thumbSrc: "/images/himanshi-singh.avif",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description:
+      "Army Veteran | National TV Personality | Leadership Keynote Speaker",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#1E4FD8",
+    accentSoft: "rgba(30, 79, 216, 0.4)",
+    glowColor: "rgba(30, 79, 216, 0.85)",
+    progressColor: "#1E4FD8",
+    highlightFrom: "#5B82F0",
+    highlightVia: "#8AA8F7",
+    highlightTo: "#1E4FD8",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(30, 79, 216, 0.85) 0%, rgba(30, 79, 216, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.08] origin-center",
+  },
+  {
+    id: "chantelle-botha",
+    name: "Chantelle Botha",
+    imageSrc: "/images/chantelle-botha.avif",
+    thumbSrc: "/images/chantelle-botha.avif",
+    country: "South Africa",
+    flagSrc: "/images/flags/flag-of-south-africa.png",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "The Choice Catalyst",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#B87333",
+    accentSoft: "rgba(184, 115, 51, 0.4)",
+    glowColor: "rgba(184, 115, 51, 0.85)",
+    progressColor: "#B87333",
+    highlightFrom: "#E0A86E",
+    highlightVia: "#F0C89A",
+    highlightTo: "#B87333",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(184, 115, 51, 0.85) 0%, rgba(184, 115, 51, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.08] origin-center",
+  },
 ];
 
 function SpeakerThumb({

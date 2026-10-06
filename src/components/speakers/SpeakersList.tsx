@@ -278,6 +278,58 @@ export const SPEAKERS_DATA: SpeakerItem[] = [
       "He holds a B.Com (Hons) in Management Studies from Delhi University and an MBA in Operations, Logistics and International Marketing from Vanderbilt University, USA.",
     ],
   },
+  {
+    id: "himanshi-singh",
+    name: "Lt Col Himanshi Singh (Retd)",
+    subtitle:
+      "Army Veteran | National TV Personality | Leadership Keynote Speaker",
+    description:
+      "Army Veteran | National TV Personality | Leadership Keynote Speaker",
+    highlight: "",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    imageSrc: "/images/himanshi-singh.avif",
+    modalImageSrc: "/images/himanshi-singh.avif",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_14%] scale-[1.05] origin-center transition-transform duration-500 group-hover:scale-110",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/himanshi-singh-93526721b",
+    imageClassName:
+      "object-cover object-top origin-top scale-[1.05] transition-transform duration-500 group-hover:scale-[1.1]",
+    imageWrapClassName: "absolute inset-0",
+    paragraphs: [
+      "Lt Col Himanshi Singh (Retd) is a distinguished military leader and a prominent voice in national security and geopolitical analysis. With extensive experience in leadership, strategy, and crisis management, she now bridges the gap between military discipline and civilian discourse, sharing insights on leadership and resilience that resonate with diverse audiences.",
+    ],
+    talkTitle:
+      "Beyond the Uniform: Leadership Lessons That Every Speaker Should Know",
+    talkParagraphs: [
+      "This keynote explores the fundamental intersection of leadership, service, and responsibility. Drawing from experience in high-stakes military environments, Lt Col Himanshi Singh (Retd) examines how the discipline of 'duty' translates into the influence of 'speech,' emphasizing the profound responsibility speakers carry when they are given the platform to lead opinion and inspire change.",
+    ],
+  },
+  {
+    id: "chantelle-botha",
+    name: "Chantelle Botha",
+    subtitle: "The Choice Catalyst",
+    description: "The Choice Catalyst",
+    highlight: "",
+    country: "South Africa",
+    flagSrc: "/images/flags/flag-of-south-africa.png",
+    imageSrc: "/images/chantelle-botha.avif",
+    modalImageSrc: "/images/chantelle-botha.avif",
+    modalImageBg: "#000000",
+    modalImageClassName:
+      "object-cover object-[center_14%] scale-[1.05] origin-center transition-transform duration-500 group-hover:scale-110",
+    bgColor: "#000000",
+    linkedinUrl: "https://www.linkedin.com/in/chantellebotha-confidence/",
+    websiteUrl: "https://phoenixconfidence.com/",
+    imageClassName:
+      "object-cover object-top origin-top scale-[1.05] transition-transform duration-500 group-hover:scale-[1.1]",
+    imageWrapClassName: "absolute inset-0",
+    paragraphs: [
+      "Chantelle Botha is an international speaker, author, and founder of Phoenix. She helps executives and high-performers look under the hood to navigate human complexity and build unshakeable confidence through relational integrity. Author of Phoenix Rising and Vice President of Virtual Speakers Association International, Chantelle empowers audiences to lead through conscious choice and embodied authority.",
+    ],
+  },
 ];
 
 export default function SpeakersList() {
