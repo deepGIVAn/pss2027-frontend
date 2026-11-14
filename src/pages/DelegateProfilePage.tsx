@@ -107,7 +107,7 @@ export default function DelegateProfilePage({ delegate }: DelegateProfilePagePro
                     fill
                     priority
                     sizes="(max-width: 1024px) 320px, 280px"
-                    className="object-cover"
+                    className="object-cover object-[center_20%]"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-300">

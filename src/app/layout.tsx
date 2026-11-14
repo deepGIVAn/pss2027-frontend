@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Unbounded } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import PWARegister from "../components/common/PWARegister";
 import DeferredClientWidgets from "../components/common/DeferredClientWidgets";
@@ -48,15 +47,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-dvh">
-        <Script id="ios-detect" strategy="beforeInteractive">
-          {`(function() {
-            var ua = window.navigator.userAgent;
-            var isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && window.navigator.maxTouchPoints > 1);
-            if (isIOS) {
-              document.documentElement.classList.add('is-ios');
-            }
-          })();`}
-        </Script>
         {children}
         <PWARegister />
         <DeferredClientWidgets />

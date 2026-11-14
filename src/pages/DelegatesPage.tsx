@@ -40,11 +40,19 @@ interface DelegatesPageProps {
 
 const PAGE_SIZE = 9;
 
+function hasRealImage(imagePath: string | undefined) {
+  const path = imagePath?.trim() || "";
+  if (!path) return false;
+  // Placeholder / empty avatar is the default "details awaited" state, not a profile.
+  if (path.includes("placeholder")) return false;
+  return true;
+}
+
 function hasDelegateProfile(delegate: Delegate) {
   return Boolean(
     delegate.moniker?.trim() ||
     delegate.introduction?.trim() ||
-    delegate.image_path?.trim() ||
+    hasRealImage(delegate.image_path) ||
     delegate.linkedin?.trim() ||
     delegate.problem_solved?.trim() ||
     delegate.categories?.trim()
@@ -241,13 +249,13 @@ export default function DelegatesPage({ initialDelegates = [] }: DelegatesPagePr
                         {/* Top section: Row of Image and Name/Moniker */}
                         <div className="flex gap-5 items-start relative z-10">
                           {/* Left: Image Box */}
-                          <div className="w-28 h-28 sm:w-32 sm:h-32 relative rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 shrink-0 shadow-inner">
+                          <div className="w-28 h-28 sm:w-32 sm:h-32 relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shrink-0 shadow-inner">
                             <Image
                               src={delegate.image_path || "/images/delegates/placeholder.png"}
                               alt={delegate.fullname}
                               fill
                               sizes="(max-width: 640px) 112px, 128px"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                              className="object-cover object-[center_20%] transition-transform duration-500"
                             />
                           </div>
 
