@@ -21,8 +21,12 @@ export interface Person {
   name: string;
   /** Short descriptor shown under the name */
   role?: string;
-  /** Path under /public. Omit to render an initials avatar. */
+  /** Path under /public. Omit to show the blank placeholder. */
   photo?: string;
+  /** Finalised talk title, from the "Topic & Expertise" sheet */
+  topic?: string;
+  /** Second line of the talk title, if the sheet has one */
+  topicSub?: string;
   country?: string;
 }
 
@@ -33,7 +37,7 @@ export interface Session {
   minutes: number;
   type: SessionType;
   title: string;
-  /** Short context line, e.g. "Country Chapter · UAE" */
+  /** Short context line, e.g. "U 25" or "Book Launch" */
   tag?: string;
   speakerIds?: string[];
   /** Name shown when the speaker is not a person (e.g. "PSAI for PSAI") */
@@ -58,37 +62,42 @@ export const FLAGS: Record<string, string> = {
   Germany: "/images/flags/flag-of-germany.png",
   Malaysia: "/images/flags/flag-of-malaysia.png",
   "South Africa": "/images/flags/flag-of-south-africa.png",
+  "United Arab Emirates": "/images/flags/flag-of-uae.svg",
+  Nepal: "/images/flags/flag-of-nepal.svg",
+  Nigeria: "/images/flags/flag-of-nigeria.svg",
+  USA: "/images/flags/flag-of-usa.svg",
+  "Sri Lanka": "/images/flags/flag-of-sri-lanka.svg",
 };
 
 export const VENUE = "PSS 2027, New Delhi";
 export const TIMEZONE = "Asia/Kolkata";
 
 export const PEOPLE: Record<string, Person> = {
-  sandeep: { id: "sandeep", name: "Sandeep Amar Gupta", role: "PSS 2027 Chair", photo: "/images/delegates/sandeep-amar-gupta.webp", country: "India" },
-  esther: { id: "esther", name: "Esther Indurkar", role: "PSAI President", photo: "/images/delegates/esther-indurkar.jpg", country: "India" },
-  neerja: { id: "neerja", name: "Neerja Singh", role: "GSF President", photo: "/images/neerja-singh.webp", country: "India" },
-  maria: { id: "maria", name: "Maria Franzoni", role: "Author, The Bookability Formula™", photo: "/images/maria_franzoni.avif", country: "United Kingdom" },
-  nick: { id: "nick", name: "Nick Jonsson", role: "Keynote Speaker", photo: "/images/nick3.webp", country: "Singapore" },
-  eytan: { id: "eytan", name: "Eytan Segev, CSP", role: "The Face Reader", photo: "/images/eytan.webp", country: "Israel" },
-  joyce: { id: "joyce", name: "Joyce", role: "Keynote Speaker" },
-  shiv: { id: "shiv", name: "Shiv Khera", role: "Author, Educator, Business Consultant", photo: "/images/shiv-khera.webp", country: "India" },
-  preeti: { id: "preeti", name: "Dr Priti Batra", role: "Identity Expansion Strategist", photo: "/images/delegates/dr-priti-batra.avif", country: "India" },
-  chantelle: { id: "chantelle", name: "Chantelle Botha", role: "Keynote Speaker", photo: "/images/chantelle-botha.avif", country: "South Africa" },
-  ilja: { id: "ilja", name: "Ilja Grzeskowitz, CSP", role: "Keynote Speaker", photo: "/images/ilja-grzeskowitz.webp", country: "Germany" },
-  taryn: { id: "taryn", name: "Taryn-Lee Kearney, CSP", role: "Keynote Speaker", photo: "/images/taryn-lee.webp", country: "South Africa" },
-  himanshi: { id: "himanshi", name: "Lt Col Himanshi Singh (Retd)", role: "Keynote Speaker", photo: "/images/himanshi-singh.avif", country: "India" },
-  jonathan: { id: "jonathan", name: "Jonathan Low, CSP", role: "Keynote Speaker", photo: "/images/jonathan-low.webp", country: "Malaysia" },
-  andrew: { id: "andrew", name: "Andrew Chow, CSP", role: "AI Transformation Speaker & Strategist", photo: "/images/delegates/andrew-chow-csp.avif" },
-  navin: { id: "navin", name: "Navin Nair", role: "Keynote Speaker" },
-  hariett: { id: "hariett", name: "Hariett", role: "Keynote Speaker" },
-  shridhar: { id: "shridhar", name: "Shridhar Sampat", role: "PSAI UAE" },
-  rajesh: { id: "rajesh", name: "Rajesh Pathak", role: "PSAI Nepal" },
-  ridha: { id: "ridha", name: "Ridha", role: "PSAI Sri Lanka" },
+  sandeep: { id: "sandeep", name: "Sandeep Amar Guppta", photo: "/images/delegates/sandeep-amar-gupta.webp", country: "India" },
+  esther: { id: "esther", name: "Esther Indurkar", photo: "/images/delegates/esther-indurkar.jpg", country: "India" },
+  neerja: { id: "neerja", name: "Neerja Singh", photo: "/images/neerja-singh.webp", country: "India", topic: "Amplify What Matters", topicSub: "Closing the Integrity Gap Before it Closes Us." },
+  maria: { id: "maria", name: "Maria Franzoni", photo: "/images/maria_franzoni.avif", country: "United Kingdom", topic: "How to Stay Bookable Whatever Comes Next.", topicSub: "Amplify what makes you distinctive. Flourish in a changing market." },
+  nick: { id: "nick", name: "Nick Jonsson", photo: "/images/nick3.webp", country: "Singapore", topic: "From Isolation to Connection", topicSub: "Why Vulnerability Is the Courage We Need to Flourish" },
+  eytan: { id: "eytan", name: "Eytan", photo: "/images/eytan.webp", country: "Israel", topic: "Read the face. Read the person. Read the room", topicSub: "The Human Intelligence Advantage in an AI World" },
+  joyce: { id: "joyce", name: "Joyce", country: "Nigeria", topic: "Electrifying the Room: The Art of Captivating and Influencing Any Audience" },
+  shiv: { id: "shiv", name: "Shiv Khera", photo: "/images/shiv-khera.webp", country: "India", topic: "Turn Setbacks into Comebacks", topicSub: "Cope with the Current Crisis • Prepare for Success and Win • Motivate Yourself and Others • Gain a Winner’s edge" },
+  preeti: { id: "preeti", name: "Preeti Batra", photo: "/images/delegates/dr-priti-batra.avif", country: "India" },
+  chantelle: { id: "chantelle", name: "Chantelle", photo: "/images/chantelle-botha.avif", country: "South Africa", topic: "Conscious Choice: The Art of Co-Creating Impact" },
+  ilja: { id: "ilja", name: "Ilja", photo: "/images/ilja-grzeskowitz.webp", country: "Germany", topic: "The Art of Reinvention: How to Smell Change Before It Smells You" },
+  taryn: { id: "taryn", name: "Taryn-Lee", photo: "/images/taryn-lee.webp", country: "South Africa", topic: "The Human Algorithm", topicSub: "Curiosity. Connection. Change" },
+  himanshi: { id: "himanshi", name: "Lt Col Himanshi Singh", photo: "/images/himanshi-singh.avif", country: "India", topic: "Beyond the Uniform: Leadership Lessons That Every Speaker Should Know" },
+  jonathan: { id: "jonathan", name: "Jonathan Low", photo: "/images/jonathan-low.webp", country: "Malaysia", topic: "Speak to Achieve", topicSub: "Amplify Your Influence, Value & Impact" },
+  andrew: { id: "andrew", name: "Andrew Chow", photo: "/images/delegates/andrew-chow-csp.avif", country: "Singapore", topic: "Hands on masterclass in AI" },
+  navin: { id: "navin", name: "Navin Nair", country: "Malaysia", topic: "Building Your Vocal Image: From Speaking to Influence & Leading" },
+  hariett: { id: "hariett", name: "Harriet", country: "USA", topic: "TBD – She speaks on Intercultural Issues" },
+  shridhar: { id: "shridhar", name: "Sridhar Sampath", role: "Leadership & Finance", country: "United Arab Emirates" },
+  rajesh: { id: "rajesh", name: "Rajesh Patkar", role: "Corporate Training", country: "Nepal" },
+  ridha: { id: "ridha", name: "Riddha", role: "Aviation Expert", country: "Sri Lanka" },
   // Panelists
   deepak: { id: "deepak", name: "Deepak Bansal", role: "CHRO" },
   ankit: { id: "ankit", name: "Ankit Gupta", role: "International Trade" },
-  abhitabh: { id: "abhitabh", name: "Dr Abhitabh", role: "CBO, Ace Insurance" },
-  shreya: { id: "shreya", name: "Shreya Bharadwaj Pilani", role: "Speakers' Agent & Corporate Connector" },
+  abhitabh: { id: "abhitabh", name: "Dr Abhitabh", role: "CBO (Ace Insurance)" },
+  shreya: { id: "shreya", name: "Shreya Bharadwaj Pilani", role: "Speakers Agent & Corporate Connector" },
 };
 
 export const DAYS: Day[] = [
@@ -99,26 +108,26 @@ export const DAYS: Day[] = [
     date: "2027-01-09",
     sessions: [
       { id: "d1-reg", start: "08:30", minutes: 60, type: "registration", title: "Registration" },
-      { id: "d1-chair", start: "09:30", minutes: 10, type: "welcome", title: "PSS 2027 Chair", tag: "Opening address", speakerIds: ["sandeep"] },
-      { id: "d1-psai", start: "09:40", minutes: 10, type: "welcome", title: "PSAI President", tag: "Address", speakerIds: ["esther"] },
-      { id: "d1-gsf", start: "09:50", minutes: 20, type: "welcome", title: "GSF President", tag: "Address", speakerIds: ["neerja"] },
+      { id: "d1-chair", start: "09:30", minutes: 10, type: "welcome", title: "PSS 2027 Chair", speakerIds: ["sandeep"] },
+      { id: "d1-psai", start: "09:40", minutes: 10, type: "welcome", title: "PSAI President", speakerIds: ["esther"] },
+      { id: "d1-gsf", start: "09:50", minutes: 20, type: "welcome", title: "GSF President", speakerIds: ["neerja"] },
       { id: "d1-k1", start: "10:10", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["maria"] },
       { id: "d1-k2", start: "10:35", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["nick"] },
       { id: "d1-tea1", start: "11:00", minutes: 20, type: "break", title: "Tea / Coffee Break" },
       { id: "d1-k3", start: "11:20", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["eytan"] },
       { id: "d1-k4", start: "11:45", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["joyce"] },
-      { id: "d1-k5", start: "12:10", minutes: 25, type: "keynote", title: "Keynote", tag: "PSAI Global", speakerLabel: "PSAI Global" },
+      { id: "d1-k5", start: "12:10", minutes: 25, type: "keynote", title: "Keynote", speakerLabel: "PSAI Global" },
       { id: "d1-k6", start: "12:35", minutes: 45, type: "keynote", title: "Keynote", speakerIds: ["shiv"] },
       { id: "d1-lunch", start: "13:20", minutes: 40, type: "break", title: "Lunch Break" },
-      { id: "d1-panel", start: "14:00", minutes: 40, type: "panel", title: "Panel Discussion", panelistIds: ["deepak", "ankit", "abhitabh", "shreya"] },
-      { id: "d1-gsf-u25", start: "14:40", minutes: 10, type: "special", title: "GSF", tag: "Under 25", speakerLabel: "U 25" },
-      { id: "d1-sponsor", start: "14:50", minutes: 10, type: "special", title: "Sponsor Spotlight", tag: "Sponsor", speakerIds: ["preeti"] },
-      { id: "d1-book", start: "15:00", minutes: 60, type: "special", title: "PSAI Book Launch", tag: "PSAI" },
+      { id: "d1-panel", start: "14:00", minutes: 40, type: "panel", title: "Panel", panelistIds: ["deepak", "ankit", "abhitabh", "shreya"] },
+      { id: "d1-gsf-u25", start: "14:40", minutes: 10, type: "special", title: "GSF", tag: "U 25" },
+      { id: "d1-sponsor", start: "14:50", minutes: 10, type: "special", title: "Sponsor", speakerIds: ["preeti"] },
+      { id: "d1-book", start: "15:00", minutes: 60, type: "special", title: "PSAI", tag: "Book Launch" },
       { id: "d1-tea2", start: "16:00", minutes: 20, type: "break", title: "Tea / Coffee Break" },
-      { id: "d1-k18", start: "16:20", minutes: 15, type: "keynote", title: "Keynote", tag: "Member Keynote", speakerLabel: "PSAI for PSAI" },
-      { id: "d1-k19", start: "16:35", minutes: 15, type: "keynote", title: "Keynote", tag: "Member Keynote", speakerLabel: "PSAI for PSAI" },
+      { id: "d1-k18", start: "16:20", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
+      { id: "d1-k19", start: "16:35", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
       { id: "d1-k7", start: "16:50", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["chantelle"] },
-      { id: "d1-end", start: "17:15", minutes: 0, type: "close", title: "Day 1 Ends" },
+      { id: "d1-end", start: "17:15", minutes: 0, type: "close", title: "Day 1 - Ends" },
     ],
   },
   {
@@ -131,26 +140,26 @@ export const DAYS: Day[] = [
       { id: "d2-k1", start: "09:30", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["ilja"] },
       { id: "d2-k2", start: "09:55", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["taryn"] },
       { id: "d2-k3", start: "10:20", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["himanshi"] },
-      { id: "d2-k4", start: "10:45", minutes: 15, type: "keynote", title: "Keynote", tag: "Member Keynote", speakerLabel: "PSAI for PSAI" },
-      { id: "d2-k5", start: "11:00", minutes: 15, type: "keynote", title: "Keynote", tag: "Member Keynote", speakerLabel: "PSAI for PSAI" },
+      { id: "d2-k4", start: "10:45", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
+      { id: "d2-k5", start: "11:00", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
       { id: "d2-tea1", start: "11:15", minutes: 20, type: "break", title: "Tea / Coffee Break" },
-      { id: "d2-cond", start: "11:35", minutes: 5, type: "special", title: "PSAI Condolences", tag: "PSAI" },
-      { id: "d2-uae", start: "11:40", minutes: 15, type: "keynote", title: "Keynote", tag: "Country Chapter · UAE", speakerIds: ["shridhar"] },
-      { id: "d2-nepal", start: "11:55", minutes: 15, type: "keynote", title: "Keynote", tag: "Country Chapter · Nepal", speakerIds: ["rajesh"] },
-      { id: "d2-sl", start: "12:10", minutes: 15, type: "keynote", title: "Keynote", tag: "Country Chapter · Sri Lanka", speakerIds: ["ridha"] },
+      { id: "d2-cond", start: "11:35", minutes: 5, type: "special", title: "PSAI", tag: "Condolences" },
+      { id: "d2-uae", start: "11:40", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["shridhar"] },
+      { id: "d2-nepal", start: "11:55", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["rajesh"] },
+      { id: "d2-sl", start: "12:10", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["ridha"] },
       { id: "d2-2028", start: "12:25", minutes: 10, type: "special", title: "PSS 2028 Announcement" },
       { id: "d2-photo", start: "12:35", minutes: 15, type: "special", title: "Group Photo" },
       { id: "d2-lunch", start: "12:50", minutes: 40, type: "break", title: "Lunch Break" },
-      { id: "d2-interactive", start: "13:30", minutes: 45, type: "special", title: "Interactive Session", tag: "Interactive", speakerIds: ["andrew"] },
+      { id: "d2-interactive", start: "13:30", minutes: 45, type: "special", title: "Interactive", speakerIds: ["andrew"] },
       { id: "d2-k6", start: "14:15", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["navin"] },
       { id: "d2-k7", start: "14:40", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["hariett"] },
       { id: "d2-k8", start: "15:05", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["jonathan"] },
       { id: "d2-tea2", start: "15:30", minutes: 20, type: "break", title: "Tea / Coffee Break" },
       { id: "d2-fac", start: "15:50", minutes: 20, type: "special", title: "Speakers Facilitation" },
-      { id: "d2-mgmt", start: "16:10", minutes: 15, type: "special", title: "New Management Team Introduction" },
+      { id: "d2-mgmt", start: "16:10", minutes: 15, type: "special", title: "New Management Team Intro" },
       { id: "d2-vol", start: "16:25", minutes: 20, type: "special", title: "Volunteers Acknowledgement" },
       { id: "d2-close", start: "16:45", minutes: 10, type: "close", title: "PSS 2027 Chair", tag: "Closing", speakerIds: ["sandeep"] },
-      { id: "d2-end", start: "16:55", minutes: 0, type: "close", title: "Summit Ends" },
+      { id: "d2-end", start: "16:55", minutes: 0, type: "close", title: "Day 2 - Summit Ends" },
     ],
   },
 ];
@@ -243,7 +252,7 @@ export function buildIcs(day: Day) {
       `DTSTART;TZID=${TIMEZONE}:${stamp(sessionStart(s))}`,
       `DTEND;TZID=${TIMEZONE}:${stamp(end)}`,
       `SUMMARY:${esc(who ? `${s.title} — ${who}` : s.title)}`,
-      `DESCRIPTION:${esc(["Professional Speakers Summit 2027", ...(s.speakerIds ?? []).map((id) => [PEOPLE[id]?.name, PEOPLE[id]?.role].filter(Boolean).join(", "))].join("\n"))}`,
+      `DESCRIPTION:${esc(["Professional Speakers Summit 2027", ...(s.speakerIds ?? []).flatMap((id) => [[PEOPLE[id]?.name, PEOPLE[id]?.role].filter(Boolean).join(", "), PEOPLE[id]?.topic ? `Topic: ${PEOPLE[id]?.topic}` : ""]).filter(Boolean)].join("\n"))}`,
       `LOCATION:${esc(VENUE)}`,
       "END:VEVENT",
     );

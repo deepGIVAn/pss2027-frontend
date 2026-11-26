@@ -31,7 +31,6 @@ import {
   DAYS,
   FLAGS,
   PEOPLE,
-  TYPE_LABEL,
   buildIcs,
   buildSessionIcs,
   fmtClock,
@@ -248,18 +247,25 @@ function Shell({
   );
 }
 
-function SpeakerBlock({ p, big }: { p: Person; big: boolean }) {
+/** Order inside a speaker block: topic (or expertise when no topic yet) on top, then photo, name and country flag. */
+function SpeakerBlock({ p }: { p: Person; big?: boolean }) {
+  const heading = p.topic ?? p.role;
   return (
-    <div className="flex items-center gap-4">
-      <Avatar person={p} />
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <p className={cn("font-semibold leading-tight tracking-tight", big ? "text-xl" : "text-lg")} style={{ color: INK }}>
-            {p.name}
-          </p>
+    <div>
+      {heading && (
+        <div className="mb-4">
+          <p className="text-xl font-semibold leading-snug" style={{ color: INK }}>{heading}</p>
+          {p.topic && p.topicSub && (
+            <p className="mt-1 text-base leading-snug" style={{ color: TEXT2 }}>{p.topicSub}</p>
+          )}
+        </div>
+      )}
+      <div className="flex items-center gap-4">
+        <Avatar person={p} />
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="text-lg font-semibold leading-tight tracking-tight" style={{ color: INK }}>{p.name}</p>
           <Flag country={p.country} />
         </div>
-        {p.role && <p className="mt-1 text-[15px] leading-snug" style={{ color: TEXT2 }}>{p.role}</p>}
       </div>
     </div>
   );
@@ -383,8 +389,7 @@ function matchesQuery(s: Session, q: string) {
     s.title,
     s.tag,
     s.speakerLabel,
-    TYPE_LABEL[s.type],
-    ...people.flatMap((p) => [p.name, p.role, p.country]),
+    ...people.flatMap((p) => [p.name, p.role, p.country, p.topic, p.topicSub]),
   ]
     .filter(Boolean)
     .join(" ")
@@ -434,12 +439,14 @@ function SessionRow({ day, s }: { day: Day; s: Session }) {
   } else {
     const stub = (
       <>
-        <span
-          className="inline-flex w-fit items-center rounded-full px-3 py-1.5 text-xs font-bold uppercase leading-none"
-          style={{ background: kind.chipBg, color: kind.chipFg, letterSpacing: "0.1em" }}
-        >
-          {TYPE_LABEL[s.type]}
-        </span>
+        {isKeynote && (
+          <span
+            className="inline-flex w-fit items-center rounded-full px-3 py-1.5 text-xs font-bold uppercase leading-none"
+            style={{ background: kind.chipBg, color: kind.chipFg, letterSpacing: "0.1em" }}
+          >
+            Keynote
+          </span>
+        )}
         {s.tag && s.tag !== s.speakerLabel && (
           <span className="text-sm font-bold uppercase" style={{ letterSpacing: "0.08em" }}>{s.tag}</span>
         )}
@@ -479,7 +486,7 @@ function SessionRow({ day, s }: { day: Day; s: Session }) {
         )}
 
         {panelists.length > 0 && (
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
             {panelists.map((p) => (
               <div key={p.id} className="flex items-center gap-5 rounded-2xl px-5 py-4" style={{ background: "#F5F6F8", boxShadow: "inset 0 0 0 1px rgba(10,11,17,0.06)" }}>
                 <Avatar person={p} />
