@@ -78,25 +78,30 @@ export const PEOPLE: Record<string, Person> = {
   neerja: { id: "neerja", name: "Neerja Singh", photo: "/images/neerja-singh.webp", country: "India", topic: "Amplify What Matters", topicSub: "Closing the Integrity Gap Before it Closes Us." },
   maria: { id: "maria", name: "Maria Franzoni", photo: "/images/maria_franzoni.avif", country: "United Kingdom", topic: "How to Stay Bookable Whatever Comes Next.", topicSub: "Amplify what makes you distinctive. Flourish in a changing market." },
   nick: { id: "nick", name: "Nick Jonsson", photo: "/images/nick3.webp", country: "Singapore", topic: "From Isolation to Connection", topicSub: "Why Vulnerability Is the Courage We Need to Flourish" },
-  eytan: { id: "eytan", name: "Eytan", photo: "/images/eytan.webp", country: "Israel", topic: "Read the face. Read the person. Read the room", topicSub: "The Human Intelligence Advantage in an AI World" },
-  joyce: { id: "joyce", name: "Joyce", country: "Nigeria", topic: "Electrifying the Room: The Art of Captivating and Influencing Any Audience" },
+  eytan: { id: "eytan", name: "Eytan Segev", photo: "/images/eytan.webp", country: "Israel", topic: "Read the face. Read the person. Read the room", topicSub: "The Human Intelligence Advantage in an AI World" },
+  joyce: { id: "joyce", name: "Joyce Daniels", country: "Nigeria", topic: "Electrifying the Room: The Art of Captivating and Influencing Any Audience" },
   shiv: { id: "shiv", name: "Shiv Khera", photo: "/images/shiv-khera.webp", country: "India", topic: "Turn Setbacks into Comebacks", topicSub: "Cope with the Current Crisis • Prepare for Success and Win • Motivate Yourself and Others • Gain a Winner’s edge" },
-  preeti: { id: "preeti", name: "Preeti Batra", photo: "/images/delegates/dr-priti-batra.avif", country: "India" },
-  chantelle: { id: "chantelle", name: "Chantelle", photo: "/images/chantelle-botha.avif", country: "South Africa", topic: "Conscious Choice: The Art of Co-Creating Impact" },
-  ilja: { id: "ilja", name: "Ilja", photo: "/images/ilja-grzeskowitz.webp", country: "Germany", topic: "The Art of Reinvention: How to Smell Change Before It Smells You" },
-  taryn: { id: "taryn", name: "Taryn-Lee", photo: "/images/taryn-lee.webp", country: "South Africa", topic: "The Human Algorithm", topicSub: "Curiosity. Connection. Change" },
-  himanshi: { id: "himanshi", name: "Lt Col Himanshi Singh", photo: "/images/himanshi-singh.avif", country: "India", topic: "Beyond the Uniform: Leadership Lessons That Every Speaker Should Know" },
+  preeti: { id: "preeti", name: "Dr. Priti Batra", photo: "/images/delegates/dr-priti-batra.avif", country: "India", topic: "Don’t Create a Vision, Create a Reality" },
+  chantelle: { id: "chantelle", name: "Chantelle Botha", photo: "/images/chantelle-botha.avif", country: "South Africa", topic: "Conscious Choice: The Art of Co-Creating Impact" },
+  ilja: { id: "ilja", name: "Ilja Grzeskowitz", photo: "/images/ilja-grzeskowitz.webp", country: "Germany", topic: "The Art of Reinvention: How to Smell Change Before It Smells You" },
+  taryn: { id: "taryn", name: "Taryn-Lee Kearney", photo: "/images/taryn-lee.webp", country: "South Africa", topic: "The Human Algorithm", topicSub: "Curiosity. Connection. Change" },
+  himanshi: { id: "himanshi", name: "Lt Col Himanshi Singh (Retd)", photo: "/images/himanshi-singh.avif", country: "India", topic: "“Beyond the Uniform: Leadership Lessons That Every Speaker Should Know”" },
   jonathan: { id: "jonathan", name: "Jonathan Low", photo: "/images/jonathan-low.webp", country: "Malaysia", topic: "Speak to Achieve", topicSub: "Amplify Your Influence, Value & Impact" },
-  andrew: { id: "andrew", name: "Andrew Chow", photo: "/images/delegates/andrew-chow-csp.avif", country: "Singapore", topic: "Hands on masterclass in AI" },
+  andrew: { id: "andrew", name: "Andrew Chow", photo: "/images/delegates/andrew-chow-csp.avif", country: "Singapore", topic: "The AI Mirror: Your Expertise, Amplified" },
   navin: { id: "navin", name: "Navin Nair", country: "Malaysia", topic: "Building Your Vocal Image: From Speaking to Influence & Leading" },
-  hariett: { id: "hariett", name: "Harriet", country: "USA", topic: "TBD – She speaks on Intercultural Issues" },
-  shridhar: { id: "shridhar", name: "Sridhar Sampath", role: "Leadership & Finance", country: "United Arab Emirates" },
-  rajesh: { id: "rajesh", name: "Rajesh Patkar", role: "Corporate Training", country: "Nepal" },
-  ridha: { id: "ridha", name: "Riddha", role: "Aviation Expert", country: "Sri Lanka" },
+  hariett: { id: "hariett", name: "Harriet L Russell", country: "USA" },
+  shridhar: { id: "shridhar", name: "Shridhar Sampath", country: "United Arab Emirates", topic: "Table of Eight — The Positive Power of Collaboration" },
+  rajesh: { id: "rajesh", name: "Rajesh Pathak", country: "Nepal" },
+  ridha: { id: "ridha", name: "Ridha Alayad", country: "Sri Lanka" },
+  john: { id: "john", name: "John V Jayakumar", photo: "/images/delegates/john-v-jayakumar.jpg", country: "India", topic: "It’s Time to Build" },
+  astha: { id: "astha", name: "Aastha Tatia", photo: "/images/delegates/aastha-tatia.jpg", country: "India", topic: "Amplify What's Authentic: From Being Heard to Being Felt" },
+  vijay: { id: "vijay", name: "Vijay Sheshadri", photo: "/images/delegates/vijay-sheshadiri.jpg", country: "India", topic: "The Art of Aura Farming", topicSub: "Creating Relevance, Connection and Impact on Stage with New-Generation Audiences" },
+  sonali: { id: "sonali", name: "Flt Lt Sonali Shirpurkar (Retd)", photo: "/images/delegates/sonali-shirpurkar.jpg", country: "India", topic: "The Emotions in Motion" },
+  tanya: { id: "tanya", name: "Tanya Mehra", photo: "/images/delegates/tanya-mehra.jpg", country: "India", topic: "Authenticity Does Not Make Sense - What Then Deserves to be Amplified" },
   // Panelists
   deepak: { id: "deepak", name: "Deepak Bansal", role: "CHRO" },
   ankit: { id: "ankit", name: "Ankit Gupta", role: "International Trade" },
-  abhitabh: { id: "abhitabh", name: "Dr Abhitabh", role: "CBO (Ace Insurance)" },
+  abhitabh: { id: "abhitabh", name: "Dr. Abhitabh", role: "CBO (Ace Insurance)" },
   shreya: { id: "shreya", name: "Shreya Bharadwaj Pilani", role: "Speakers Agent & Corporate Connector" },
 };
 
@@ -116,16 +121,16 @@ export const DAYS: Day[] = [
       { id: "d1-tea1", start: "11:00", minutes: 20, type: "break", title: "Tea / Coffee Break" },
       { id: "d1-k3", start: "11:20", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["eytan"] },
       { id: "d1-k4", start: "11:45", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["joyce"] },
-      { id: "d1-k5", start: "12:10", minutes: 25, type: "keynote", title: "Keynote", speakerLabel: "PSAI Global" },
+      { id: "d1-k5", start: "12:10", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["john"] },
       { id: "d1-k6", start: "12:35", minutes: 45, type: "keynote", title: "Keynote", speakerIds: ["shiv"] },
       { id: "d1-lunch", start: "13:20", minutes: 40, type: "break", title: "Lunch Break" },
       { id: "d1-panel", start: "14:00", minutes: 40, type: "panel", title: "Panel", panelistIds: ["deepak", "ankit", "abhitabh", "shreya"] },
-      { id: "d1-gsf-u25", start: "14:40", minutes: 10, type: "special", title: "GSF", tag: "U 25" },
+      { id: "d1-gsf-u25", start: "14:40", minutes: 10, type: "special", title: "GSF U25 Announcement" },
       { id: "d1-sponsor", start: "14:50", minutes: 10, type: "special", title: "Sponsor", speakerIds: ["preeti"] },
       { id: "d1-book", start: "15:00", minutes: 60, type: "special", title: "PSAI", tag: "Book Launch" },
       { id: "d1-tea2", start: "16:00", minutes: 20, type: "break", title: "Tea / Coffee Break" },
-      { id: "d1-k18", start: "16:20", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
-      { id: "d1-k19", start: "16:35", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
+      { id: "d1-k18", start: "16:20", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["astha"] },
+      { id: "d1-k19", start: "16:35", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["vijay"] },
       { id: "d1-k7", start: "16:50", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["chantelle"] },
       { id: "d1-end", start: "17:15", minutes: 0, type: "close", title: "Day 1 - Ends" },
     ],
@@ -140,8 +145,8 @@ export const DAYS: Day[] = [
       { id: "d2-k1", start: "09:30", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["ilja"] },
       { id: "d2-k2", start: "09:55", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["taryn"] },
       { id: "d2-k3", start: "10:20", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["himanshi"] },
-      { id: "d2-k4", start: "10:45", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
-      { id: "d2-k5", start: "11:00", minutes: 15, type: "keynote", title: "Keynote", speakerLabel: "PSAI for PSAI" },
+      { id: "d2-k4", start: "10:45", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["sonali"] },
+      { id: "d2-k5", start: "11:00", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["tanya"] },
       { id: "d2-tea1", start: "11:15", minutes: 20, type: "break", title: "Tea / Coffee Break" },
       { id: "d2-cond", start: "11:35", minutes: 5, type: "special", title: "PSAI", tag: "Condolences" },
       { id: "d2-uae", start: "11:40", minutes: 15, type: "keynote", title: "Keynote", speakerIds: ["shridhar"] },
@@ -155,8 +160,8 @@ export const DAYS: Day[] = [
       { id: "d2-k7", start: "14:40", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["hariett"] },
       { id: "d2-k8", start: "15:05", minutes: 25, type: "keynote", title: "Keynote", speakerIds: ["jonathan"] },
       { id: "d2-tea2", start: "15:30", minutes: 20, type: "break", title: "Tea / Coffee Break" },
-      { id: "d2-fac", start: "15:50", minutes: 20, type: "special", title: "Speakers Facilitation" },
-      { id: "d2-mgmt", start: "16:10", minutes: 15, type: "special", title: "New Management Team Intro" },
+      { id: "d2-fac", start: "15:50", minutes: 20, type: "special", title: "Speakers Felicitate" },
+      { id: "d2-mgmt", start: "16:10", minutes: 15, type: "special", title: "New PSAI Team Introduction" },
       { id: "d2-vol", start: "16:25", minutes: 20, type: "special", title: "Volunteers Acknowledgement" },
       { id: "d2-close", start: "16:45", minutes: 10, type: "close", title: "PSS 2027 Chair", tag: "Closing", speakerIds: ["sandeep"] },
       { id: "d2-end", start: "16:55", minutes: 0, type: "close", title: "Day 2 - Summit Ends" },
@@ -261,12 +266,88 @@ export function buildIcs(day: Day) {
   return lines.join("\r\n");
 }
 
-/** Speakers who have a profile on /speakers. */
-export const HAS_PROFILE = new Set([
-  "maria", "nick", "eytan", "shiv", "ilja", "jonathan", "neerja", "taryn", "himanshi", "chantelle",
-]);
+/** Agenda person id -> id of the same speaker in SPEAKERS_DATA (the pop-up on the /speakers page). */
+export const PROFILE_ID: Record<string, string> = {
+  maria: "maria-franzoni",
+  nick: "nick-jonsson",
+  eytan: "eytan-segev",
+  shiv: "shiv-khera",
+  ilja: "ilja-grzeskowitz",
+  jonathan: "jonathan-low",
+  neerja: "neerja-singh",
+  taryn: "taryn-lee-kearney",
+  himanshi: "himanshi-singh",
+  chantelle: "chantelle-botha",
+};
 
 /** .ics for a single session. */
 export function buildSessionIcs(day: Day, session: Session) {
   return buildIcs({ ...day, sessions: [session] });
+}
+
+/* ------------------------- calendar events ------------------------- */
+
+export interface CalendarEvent {
+  title: string;
+  /** UTC milliseconds */
+  start: number;
+  /** UTC milliseconds */
+  end: number;
+  details: string;
+  location: string;
+}
+
+/** Local India time (minutes after midnight on `date`) to UTC milliseconds. IST is UTC+05:30. */
+function istToUtcMs(date: string, minutes: number) {
+  const [y, m, d] = date.split("-").map(Number);
+  return Date.UTC(y, m - 1, d, 0, 0) + (minutes - 330) * 60000;
+}
+
+export function sessionEvent(day: Day, s: Session): CalendarEvent {
+  const who = [...(s.speakerIds ?? []).map((id) => PEOPLE[id]?.name), s.speakerLabel].filter(Boolean).join(", ");
+  const lines = ["Professional Speakers Summit 2027"];
+  for (const id of s.speakerIds ?? []) {
+    const p = PEOPLE[id];
+    if (p?.topic) lines.push(`${p.name}: ${p.topic}`);
+  }
+  const end = s.minutes > 0 ? sessionEnd(s) : sessionStart(s) + 5;
+  return {
+    title: who ? `${s.title} — ${who}` : s.title,
+    start: istToUtcMs(day.date, sessionStart(s)),
+    end: istToUtcMs(day.date, end),
+    details: lines.join("\n"),
+    location: VENUE,
+  };
+}
+
+export function dayEvent(day: Day): CalendarEvent {
+  const first = day.sessions[0];
+  const last = day.sessions[day.sessions.length - 1];
+  const end = last.minutes > 0 ? sessionEnd(last) : sessionStart(last);
+  return {
+    title: `PSS 2027 – ${day.label}`,
+    start: istToUtcMs(day.date, sessionStart(first)),
+    end: istToUtcMs(day.date, end),
+    details: `Professional Speakers Summit 2027 – ${day.label} (${day.dateLabel})`,
+    location: VENUE,
+  };
+}
+
+/** Deep links for the web calendars. iCal / Apple uses the .ics file. */
+export function calendarLinks(e: CalendarEvent) {
+  const z = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
+  const enc = encodeURIComponent;
+  return {
+    google:
+      `https://www.google.com/calendar/render?action=TEMPLATE&text=${enc(e.title)}` +
+      `&dates=${z(e.start)}/${z(e.end)}&details=${enc(e.details)}&location=${enc(e.location)}`,
+    zoho:
+      `https://calendar.zoho.in/zc/createevent/#start=${z(e.start)}&end=${z(e.end)}` +
+      `&title=${enc(e.title)}&location=${enc(e.location)}&desc=${enc(e.details)}`,
+    outlook:
+      `https://outlook.live.com/calendar/0/deeplink/compose?path=${enc("/calendar/action/compose")}&rru=addevent` +
+      `&subject=${enc(e.title)}&startdt=${enc(iso(e.start))}&enddt=${enc(iso(e.end))}` +
+      `&body=${enc(e.details)}&location=${enc(e.location)}`,
+  };
 }

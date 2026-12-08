@@ -1,15 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   IconAward,
   IconBook2,
   IconCamera,
-  IconCalendarPlus,
+  IconArrowUpRight,
   IconClock,
-  IconDownload,
   IconCoffee,
   IconFlag,
   IconHeart,
@@ -24,8 +23,6 @@ import {
   IconToolsKitchen2,
   IconUsersGroup,
   IconUsersPlus,
-  IconSearch,
-  IconX,
 } from "@tabler/icons-react";
 import {
   DAYS,
@@ -33,6 +30,9 @@ import {
   PEOPLE,
   buildIcs,
   buildSessionIcs,
+  PROFILE_ID,
+  dayEvent,
+  sessionEvent,
   fmtClock,
   fmtDuration,
   sessionEnd,
@@ -42,17 +42,11 @@ import {
   type Session,
   type SessionType,
 } from "@/src/data/agenda";
-import { cn } from "@/src/lib/utils";
+import CalendarMenu from "./CalendarMenu";
+import SpeakerModal from "../speakers/SpeakerModal";
+import { SPEAKERS_DATA } from "../speakers/SpeakersList";
 
-type Filter = "all" | "keynote" | "other" | "breaks";
 type Icon = typeof IconMicrophone;
-
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "keynote", label: "Keynotes" },
-  { id: "other", label: "Panel & special" },
-  { id: "breaks", label: "Lunch & tea" },
-];
 
 const INK = "#0A0B11";
 /** One avatar size for every person on the page. */
@@ -123,22 +117,6 @@ function iconKey(s: Session): keyof typeof ICONS {
   }
 }
 
-function download(name: string, ics: string) {
-  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function matchesFilter(s: Session, f: Filter) {
-  if (f === "all") return true;
-  if (f === "keynote") return s.type === "keynote";
-  if (f === "breaks") return s.type === "break";
-  return s.type === "panel" || s.type === "special";
-}
-
 /* ------------------------------ pieces ------------------------------ */
 
 /** Rectangular (3:2) flag, shown whole, never cropped into a circle. */
@@ -180,9 +158,6 @@ function Avatar({ person, dark }: { person: Person; dark?: boolean }) {
   );
 }
 
-/** Plain right-hand column on each session card: white, one thin divider, nothing else. */
-const STUB = { bg: "#FFFFFF", fg: "#0A0B11", chipBg: "#0A0B11", chipFg: "#FFFFFF" } as const;
-
 function dateParts(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   const weekday = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
@@ -194,17 +169,15 @@ function Shell({
   s,
   children,
   dark,
-  stub,
 }: {
   s: Session;
   children: React.ReactNode;
   dark?: boolean;
-  stub?: React.ReactNode;
 }) {
   const t = fmtClock(sessionStart(s));
   return (
     <div
-      className="relative flex flex-col overflow-hidden rounded-2xl md:flex-row"
+      className="relative flex flex-col rounded-2xl md:flex-row"
       style={{
         background: dark ? INK : "#FFFFFF",
         border: `1px solid ${dark ? INK : LINE}`,
@@ -235,21 +208,32 @@ function Shell({
         {children}
       </div>
 
-      {stub && (
-        <div
-          className="flex shrink-0 flex-row flex-wrap items-center gap-2.5 p-5 md:w-[250px] md:flex-col md:items-stretch md:justify-center md:gap-3 md:border-l md:px-6"
-          style={{ borderColor: LINE, color: INK }}
-        >
-          {stub}
-        </div>
-      )}
     </div>
   );
 }
 
 /** Order inside a speaker block: topic (or expertise when no topic yet) on top, then photo, name and country flag. */
-function SpeakerBlock({ p }: { p: Person; big?: boolean }) {
-  const heading = p.topic ?? p.role;
+function SpeakerBlock({ p, onOpen }: { p: Person; big?: boolean; onOpen?: () => void }) {
+  // Only the talk topic shows here. Expertise belongs in the profile pop-up.
+  const heading = p.topic;
+  const who = (
+    <>
+      <Avatar person={p} />
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="text-lg font-semibold leading-tight tracking-tight group-hover:underline" style={{ color: INK }}>{p.name}</p>
+          <Flag country={p.country} />
+        </div>
+        {onOpen && (
+          <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "#005B87" }}>
+            View profile
+            <IconArrowUpRight size={15} stroke={2.2} />
+          </span>
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div>
       {heading && (
@@ -260,13 +244,18 @@ function SpeakerBlock({ p }: { p: Person; big?: boolean }) {
           )}
         </div>
       )}
-      <div className="flex items-center gap-4">
-        <Avatar person={p} />
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-          <p className="text-lg font-semibold leading-tight tracking-tight" style={{ color: INK }}>{p.name}</p>
-          <Flag country={p.country} />
-        </div>
-      </div>
+      {onOpen ? (
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`View ${p.name} profile`}
+          className="group flex items-center gap-4 rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-[#007CBA]"
+        >
+          {who}
+        </button>
+      ) : (
+        <div className="flex items-center gap-4">{who}</div>
+      )}
     </div>
   );
 }
@@ -360,54 +349,12 @@ function QuietRow({ s }: { s: Session }) {
   );
 }
 
-function CalendarButton({ onClick }: { onClick: () => void }) {
-  const [hover, setHover] = useState(false);
-  return (
-    <button
-      onClick={onClick}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setHover(true)}
-      onBlur={() => setHover(false)}
-      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold transition-colors duration-200"
-      style={
-        hover
-          ? { background: "#0A2947", color: "#FFFFFF", boxShadow: "inset 0 0 0 1.5px #0A2947" }
-          : { background: "#FFFFFF", color: "#0A2947", boxShadow: "inset 0 0 0 1.5px #0A2947" }
-      }
-    >
-      <IconCalendarPlus size={16} stroke={2} />
-      Add to calendar
-    </button>
-  );
-}
-
-function matchesQuery(s: Session, q: string) {
-  if (!q) return true;
-  const people = [...(s.speakerIds ?? []), ...(s.panelistIds ?? [])].map((id) => PEOPLE[id]).filter(Boolean);
-  const hay = [
-    s.title,
-    s.tag,
-    s.speakerLabel,
-    ...people.flatMap((p) => [p.name, p.role, p.country, p.topic, p.topicSub]),
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-  return q
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((w) => hay.includes(w));
-}
-
-function SessionRow({ day, s }: { day: Day; s: Session }) {
+function SessionRow({ day, s, onOpenProfile }: { day: Day; s: Session; onOpenProfile: (personId: string) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const Ico = ICONS[iconKey(s)];
   const people = (s.speakerIds ?? []).map((id) => PEOPLE[id]).filter(Boolean);
   const panelists = (s.panelistIds ?? []).map((id) => PEOPLE[id]).filter(Boolean);
   const isKeynote = s.type === "keynote";
-  const end = fmtClock(sessionEnd(s));
-  const kind = STUB;
 
   let body: React.ReactNode;
 
@@ -437,35 +384,20 @@ function SessionRow({ day, s }: { day: Day; s: Session }) {
       </Shell>
     );
   } else {
-    const stub = (
-      <>
+    body = (
+      <Shell s={s}>
         {isKeynote && (
           <span
-            className="inline-flex w-fit items-center rounded-full px-3 py-1.5 text-xs font-bold uppercase leading-none"
-            style={{ background: kind.chipBg, color: kind.chipFg, letterSpacing: "0.1em" }}
+            className="mb-4 inline-flex w-fit items-center rounded-full px-3 py-1.5 text-xs font-bold uppercase leading-none"
+            style={{ background: "#0A0B11", color: "#FFFFFF", letterSpacing: "0.1em" }}
           >
             Keynote
           </span>
         )}
-        {s.tag && s.tag !== s.speakerLabel && (
-          <span className="text-sm font-bold uppercase" style={{ letterSpacing: "0.08em" }}>{s.tag}</span>
-        )}
-        <span
-          className="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold"
-          style={{ background: "#EEF0F3", color: kind.fg }}
-        >
-          <IconClock size={15} stroke={2} />
-          Ends {end.time} {end.meridiem}
-        </span>
-        <CalendarButton onClick={() => download(`pss-2027-${s.id}.ics`, buildSessionIcs(day, s))} />
-      </>
-    );
 
-    body = (
-      <Shell s={s} stub={stub}>
         {isKeynote && people.length ? (
           <div className="flex flex-col gap-4">
-            {people.map((p) => <SpeakerBlock key={p.id} p={p} big />)}
+            {people.map((p) => <SpeakerBlock key={p.id} p={p} big onOpen={PROFILE_ID[p.id] ? () => onOpenProfile(p.id) : undefined} />)}
           </div>
         ) : (
           <>
@@ -473,13 +405,18 @@ function SessionRow({ day, s }: { day: Day; s: Session }) {
               <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: CHIP[s.type].bg, color: CHIP[s.type].fg }}>
                 <Ico size={24} stroke={1.8} />
               </span>
-              <h3 className="text-xl font-semibold leading-snug tracking-tight" style={{ color: INK }}>
-                {isKeynote && s.speakerLabel ? s.speakerLabel : s.title}
-              </h3>
+              <div className="min-w-0">
+                <h3 className="text-xl font-semibold leading-snug tracking-tight" style={{ color: INK }}>
+                  {isKeynote && s.speakerLabel ? s.speakerLabel : s.title}
+                </h3>
+                {s.tag && s.tag !== s.speakerLabel && (
+                  <p className="mt-0.5 text-base font-semibold" style={{ color: TEXT2 }}>{s.tag}</p>
+                )}
+              </div>
             </div>
             {people.length > 0 && (
               <div className="mt-4 flex flex-col gap-4">
-                {people.map((p) => <SpeakerBlock key={p.id} p={p} big={false} />)}
+                {people.map((p) => <SpeakerBlock key={p.id} p={p} big={false} onOpen={PROFILE_ID[p.id] ? () => onOpenProfile(p.id) : undefined} />)}
               </div>
             )}
           </>
@@ -488,16 +425,23 @@ function SessionRow({ day, s }: { day: Day; s: Session }) {
         {panelists.length > 0 && (
           <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
             {panelists.map((p) => (
-              <div key={p.id} className="flex items-center gap-5 rounded-2xl px-5 py-4" style={{ background: "#F5F6F8", boxShadow: "inset 0 0 0 1px rgba(10,11,17,0.06)" }}>
-                <Avatar person={p} />
-                <div className="min-w-0">
-                  <p className="text-lg font-semibold leading-snug" style={{ color: INK }}>{p.name}</p>
-                  {p.role && <p className="mt-1 text-[15px] leading-snug" style={{ color: TEXT2 }}>{p.role}</p>}
-                </div>
+              <div key={p.id} className="rounded-2xl px-5 py-4" style={{ background: "#F5F6F8", boxShadow: "inset 0 0 0 1px rgba(10,11,17,0.06)" }}>
+                <p className="text-lg font-semibold leading-snug" style={{ color: INK }}>{p.name}</p>
+                {p.role && <p className="mt-1 text-[15px] leading-snug" style={{ color: TEXT2 }}>{p.role}</p>}
               </div>
             ))}
           </div>
         )}
+
+        <div className="mt-5">
+          <CalendarMenu
+            variant="icon"
+            event={sessionEvent(day, s)}
+            icsName={`pss-2027-${s.id}.ics`}
+            icsContent={buildSessionIcs(day, s)}
+            onOpenChange={setMenuOpen}
+          />
+        </div>
       </Shell>
     );
   }
@@ -510,6 +454,8 @@ function SessionRow({ day, s }: { day: Day; s: Session }) {
       exit={{ opacity: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
+      className="relative"
+      style={{ zIndex: menuOpen ? 30 : undefined }}
     >
       {body}
     </motion.li>
@@ -520,44 +466,19 @@ function SessionRow({ day, s }: { day: Day; s: Session }) {
 
 export default function AgendaTimeline() {
   const [dayId, setDayId] = useState<Day["id"]>("day1");
-  const [filter, setFilter] = useState<Filter>("all");
-  const [query, setQuery] = useState("");
-
-  const q = query.trim();
-  const searching = q.length > 0;
+  const [profileId, setProfileId] = useState<string | null>(null);
   const day = DAYS.find((d) => d.id === dayId)!;
-
-  const groups = useMemo(() => {
-    const days = searching ? DAYS : [day];
-    return days
-      .map((d) => ({
-        day: d,
-        list: d.sessions.filter((s) => matchesFilter(s, filter) && matchesQuery(s, q)),
-      }))
-      .filter((g) => g.list.length > 0);
-  }, [day, filter, q, searching]);
-
-  const total = groups.reduce((n, g) => n + g.list.length, 0);
-
-  const counts = useMemo(
-    () => ({
-      all: day.sessions.length,
-      keynote: day.sessions.filter((s) => matchesFilter(s, "keynote")).length,
-      other: day.sessions.filter((s) => matchesFilter(s, "other")).length,
-      breaks: day.sessions.filter((s) => matchesFilter(s, "breaks")).length,
-    }),
-    [day],
-  );
+  const profile = SPEAKERS_DATA.find((sp) => sp.id === (profileId ? PROFILE_ID[profileId] : ""));
 
   return (
     <section className="w-full bg-white">
-      {/* controls: day tabs | search | filters */}
-      <div className="agenda-sticky w-full bg-white/95 backdrop-blur-xl" style={{ borderBottom: `1px solid ${LINE}` }}>
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-4 py-3 md:px-6 xl:flex-row xl:items-center xl:gap-5">
+      {/* day tabs, centred */}
+      <div className="agenda-sticky w-full bg-white/95 backdrop-blur-xl">
+        <div className="mx-auto flex w-full max-w-[1200px] justify-center px-4 py-3 md:px-6">
           <div
             role="tablist"
             aria-label="Summit day"
-            className={cn("grid shrink-0 grid-cols-2 gap-1 rounded-full p-1 xl:w-[360px]", searching && "opacity-50")}
+            className="grid w-full max-w-[420px] grid-cols-2 gap-1 rounded-full p-1"
             style={{ background: "#E4EEF4" }}
           >
             {DAYS.map((d) => {
@@ -567,13 +488,10 @@ export default function AgendaTimeline() {
                   key={d.id}
                   role="tab"
                   aria-selected={active}
-                  onClick={() => {
-                    setDayId(d.id);
-                    setQuery("");
-                  }}
+                  onClick={() => setDayId(d.id)}
                   className="relative rounded-full px-4 py-2 text-center outline-none focus-visible:ring-2 focus-visible:ring-[#007CBA]"
                 >
-                  {active && !searching && (
+                  {active && (
                     <motion.span
                       layoutId="day-pill"
                       className="absolute inset-0 rounded-full"
@@ -581,62 +499,12 @@ export default function AgendaTimeline() {
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
-                  <span className="relative block text-base font-semibold leading-tight" style={{ color: active && !searching ? "#FFFFFF" : INK }}>
+                  <span className="relative block text-base font-semibold leading-tight" style={{ color: active ? "#FFFFFF" : INK }}>
                     {d.label}
                   </span>
-                  <span className="relative block text-sm font-semibold leading-tight" style={{ color: active && !searching ? "#F5E2A3" : TEXT2 }}>
+                  <span className="relative block text-sm font-semibold leading-tight" style={{ color: active ? "#F5E2A3" : TEXT2 }}>
                     {d.dateLabel}
                   </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <label className="relative block min-w-0 flex-1">
-            <span className="sr-only">Search the agenda</span>
-            <IconSearch size={20} stroke={1.9} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" style={{ color: MUTED }} />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search speakers, sessions or countries"
-              className="h-12 w-full rounded-full border bg-white pl-12 pr-12 text-base outline-none transition-shadow placeholder:text-[#7A8089] focus:border-[#007CBA] focus:shadow-[0_0_0_3px_rgba(0,124,186,0.18)]"
-              style={{ borderColor: LINE, color: INK }}
-            />
-            {searching && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-3 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full hover:bg-black/5"
-                style={{ color: TEXT2 }}
-              >
-                <IconX size={18} />
-              </button>
-            )}
-          </label>
-
-          <div className="no-scrollbar -mx-3 -my-4 flex max-w-full shrink-0 items-center gap-2 overflow-x-auto px-3 py-4">
-            {FILTERS.map((f) => {
-              const on = filter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  onClick={() => setFilter(f.id)}
-                  aria-pressed={on}
-                  className="flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-all hover:-translate-y-0.5"
-                  style={
-                    on
-                      ? { background: "#CEAC44", color: INK, boxShadow: "0 6px 16px rgba(206,172,68,0.45)" }
-                      : { background: "#fff", color: INK, boxShadow: "inset 0 0 0 1.5px #0A2947" }
-                  }
-                >
-                  {f.label}
-                  {!searching && (
-                    <span className="rounded-full px-2 py-0.5 text-xs" style={{ background: on ? "rgba(10,11,17,0.15)" : "#E4EEF4", color: INK }}>
-                      {counts[f.id]}
-                    </span>
-                  )}
                 </button>
               );
             })}
@@ -645,76 +513,44 @@ export default function AgendaTimeline() {
       </div>
 
       {/* timeline */}
-      <div className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-8 md:px-6 md:pt-10">
+      <div className="mx-auto w-full max-w-[1200px] px-4 pb-20 pt-8 md:px-6 md:pt-10">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl" style={{ color: INK }}>
-                {searching ? `Results for “${q}”` : day.label}
-              </h2>
-              <p className="mt-1 text-base" style={{ color: TEXT2 }}>
-                {searching
-                  ? `${total} ${total === 1 ? "session" : "sessions"} across both days`
-                  : `${dateParts(day.date).weekday}, ${day.dateLabel} · New Delhi · times in IST`}
-              </p>
-            </div>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl" style={{ color: INK }}>
+              {day.label}
+            </h2>
+            <p className="mt-1 text-base" style={{ color: TEXT2 }}>
+              {`${dateParts(day.date).weekday}, ${day.dateLabel} · New Delhi · times in IST`}
+            </p>
           </div>
-          {!searching && (
-            <button
-              onClick={() => download(`pss-2027-${day.id}.ics`, buildIcs(day))}
-              className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-xl px-5 text-sm font-bold transition hover:brightness-110 sm:self-auto"
-              style={{ background: "#0A2947", color: "#fff" }}
-            >
-              <IconDownload size={18} stroke={2} />
-              Add {day.label} to calendar
-            </button>
-          )}
+          <CalendarMenu
+            variant="button"
+            align="right"
+            label={`Add ${day.label} to calendar`}
+            event={dayEvent(day)}
+            icsName={`pss-2027-${day.id}.ics`}
+            icsContent={buildIcs(day)}
+          />
         </div>
 
-        {total === 0 ? (
-          <div className="rounded-2xl border px-6 py-16 text-center" style={{ borderColor: LINE }}>
-            <p className="text-xl font-semibold" style={{ color: INK }}>No sessions found</p>
-            <p className="mt-2 text-base" style={{ color: TEXT2 }}>Try a speaker name, a country, or a word like “keynote” or “panel”.</p>
-            <button
-              onClick={() => {
-                setQuery("");
-                setFilter("all");
-              }}
-              className="mt-5 inline-flex h-11 items-center rounded-xl px-5 text-sm font-semibold"
-              style={{ background: INK, color: "#fff" }}
-            >
-              Clear search
-            </button>
-          </div>
-        ) : (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${dayId}-${filter}-${searching ? q : "browse"}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className="flex flex-col gap-8"
-            >
-              {groups.map((g) => (
-                <div key={g.day.id}>
-                  {searching && (
-                    <h3 className="mb-3 text-sm font-semibold uppercase" style={{ color: MUTED, letterSpacing: "0.12em" }}>
-                      {g.day.label} · {g.day.dateLabel}
-                    </h3>
-                  )}
-                  <ol className="flex list-none flex-col gap-3">
-                    {g.list.map((s) => (
-                      <SessionRow key={s.id} day={g.day} s={s} />
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        )}
+        <AnimatePresence mode="wait">
+          <motion.ol
+            key={dayId}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="flex list-none flex-col gap-3"
+          >
+            {day.sessions.map((s) => (
+              <SessionRow key={s.id} day={day} s={s} onOpenProfile={setProfileId} />
+            ))}
+          </motion.ol>
+        </AnimatePresence>
         <p className="mt-8 text-center text-sm" style={{ color: MUTED }}>The programme is subject to change.</p>
       </div>
+
+      <SpeakerModal isOpen={!!profile} onClose={() => setProfileId(null)} speaker={profile ?? null} />
     </section>
   );
 }
