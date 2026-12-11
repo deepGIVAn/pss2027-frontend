@@ -14,7 +14,7 @@ export async function generateStaticParams() {
   }));
 }
 
-type Params = Promise<{ slug: string }> | { slug: string };
+type Params = Promise<{ slug: string }>;
 
 export default async function Page(props: { params: Params }) {
   const params = await props.params;
