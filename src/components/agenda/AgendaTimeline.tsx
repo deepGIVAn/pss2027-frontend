@@ -13,6 +13,10 @@ import {
   IconFlag,
   IconHeart,
   IconHeartHandshake,
+  IconFlame,
+  IconMusic,
+  IconPresentation,
+  IconUsers,
   IconClipboardCheck,
   IconHandClick,
   IconMicrophone2,
@@ -66,6 +70,7 @@ const CHIP: Record<SessionType, { bg: string; fg: string }> = {
   break: { bg: "#6B717A", fg: "#FFFFFF" },
   special: { bg: "#CEAC44", fg: "#0A0B11" },
   close: { bg: "#0A0B11", fg: "#FFFFFF" },
+  section: { bg: "#0A0B11", fg: "#FFFFFF" },
 };
 
 const ICONS = {
@@ -86,11 +91,22 @@ const ICONS = {
   keynote: IconMicrophone2,
   panel: IconUsersGroup,
   flag: IconFlag,
+  lamp: IconFlame,
+  music: IconMusic,
+  talk: IconPresentation,
+  meet: IconUsers,
 } satisfies Record<string, Icon>;
 
 function iconKey(s: Session): keyof typeof ICONS {
   const id = s.id;
   if (id.includes("lunch")) return "lunch";
+  if (id.includes("g-intro")) return "lamp";
+  if (id.includes("raksha")) return "music";
+  if (id.includes("g-talk")) return "talk";
+  if (id.includes("g-awards")) return "award";
+  if (id.includes("g-meet") || id.includes("activity")) return "meet";
+  if (id.includes("g-dinner")) return "lunch";
+  if (id.includes("leadership")) return "team";
   if (id.includes("tea")) return "tea";
   if (id.endsWith("reg")) return "reg";
   if (id.includes("book")) return "book";
@@ -356,6 +372,18 @@ function SessionRow({ day, s, onOpenProfile }: { day: Day; s: Session; onOpenPro
   const panelists = (s.panelistIds ?? []).map((id) => PEOPLE[id]).filter(Boolean);
   const isKeynote = s.type === "keynote";
 
+  if (s.type === "section") {
+    return (
+      <li className="flex flex-col items-center pb-3 pt-12 text-center md:pt-16">
+        <h3 className="text-2xl font-semibold tracking-tight md:text-3xl" style={{ color: INK }}>{s.title}</h3>
+        <div className="mt-4 flex items-center gap-2" aria-hidden="true">
+          <span className="h-[3px] w-12 rounded-full" style={{ background: "#CEAC44" }} />
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#00A6E8" }} />
+        </div>
+      </li>
+    );
+  }
+
   let body: React.ReactNode;
 
   if (s.type === "break" || s.type === "registration") {
@@ -368,7 +396,7 @@ function SessionRow({ day, s, onOpenProfile }: { day: Day; s: Session; onOpenPro
             <Ico size={22} stroke={1.8} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase" style={{ color: "#E3C770", letterSpacing: "0.14em" }}>{s.tag ?? "Wrap-up"}</p>
+            {s.tag && <p className="text-xs font-semibold uppercase" style={{ color: "#E3C770", letterSpacing: "0.14em" }}>{s.tag}</p>}
             <h3 className="mt-0.5 text-xl font-semibold tracking-tight">{s.title}</h3>
           </div>
           {people.map((p) => (
@@ -430,6 +458,13 @@ function SessionRow({ day, s, onOpenProfile }: { day: Day; s: Session; onOpenPro
                 {p.role && <p className="mt-1 text-[15px] leading-snug" style={{ color: TEXT2 }}>{p.role}</p>}
               </div>
             ))}
+          </div>
+        )}
+
+        {s.hostId && PEOPLE[s.hostId] && (
+          <div className="mt-6">
+            <p className="mb-3 text-sm font-bold uppercase" style={{ color: MUTED, letterSpacing: "0.12em" }}>Host</p>
+            <SpeakerBlock p={PEOPLE[s.hostId]} />
           </div>
         )}
 
@@ -547,7 +582,6 @@ export default function AgendaTimeline() {
             ))}
           </motion.ol>
         </AnimatePresence>
-        <p className="mt-8 text-center text-sm" style={{ color: MUTED }}>The programme is subject to change.</p>
       </div>
 
       <SpeakerModal isOpen={!!profile} onClose={() => setProfileId(null)} speaker={profile ?? null} />
