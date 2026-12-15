@@ -94,7 +94,7 @@ export const PEOPLE: Record<string, Person> = {
   navin: { id: "navin", name: "Navin Nair", country: "Malaysia", topic: "Building Your Vocal Image: From Speaking to Influence & Leading" },
   hariett: { id: "hariett", name: "Harriet L Russell", country: "USA", topic: "Flourish with Multicultural Intelligence: On & Off Stage" },
   shridhar: { id: "shridhar", name: "Shridhar Sampath", country: "United Arab Emirates", topic: "Table of Eight — The Positive Power of Collaboration" },
-  rajesh: { id: "rajesh", name: "Rajesh Pathak", country: "Nepal", topic: "TBD" },
+  rajesh: { id: "rajesh", name: "Rajesh Pathak", photo: "/images/delegates/rajesh-pathak.jpeg", country: "Nepal", topic: "TBD" },
   ridha: { id: "ridha", name: "Ridha Alayad", country: "Sri Lanka", topic: "Style vs Substance: Striking the Perfect Balance" },
   john: { id: "john", name: "John V Jayakumar", photo: "/images/delegates/john-v-jayakumar.jpg", country: "India", topic: "It’s Time to Build" },
   astha: { id: "astha", name: "Aastha Tatia", photo: "/images/delegates/aastha-tatia.jpg", country: "India", topic: "Amplify What's Authentic: From Being Heard to Being Felt" },

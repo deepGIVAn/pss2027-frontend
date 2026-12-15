@@ -211,7 +211,7 @@ export default function GetInTouch() {
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
-          <div className="max-w-xl text-center lg:text-left mx-auto lg:mx-0">
+          <div className="max-w-xl text-center mx-auto">
             <h2 className="mt-5 heading-1 uppercase text-[#0A0B11]">
               Let&apos;s talk.
             </h2>
@@ -221,7 +221,7 @@ export default function GetInTouch() {
               you. Drop us a line and we&apos;ll get back to you within 48 hours.
             </p>
 
-            <div className="mt-10 flex flex-col gap-6 text-left">
+            <div className="mt-10 flex flex-col gap-6 text-center">
               <div>
                 <span className="block text-[16px] tracking-[0.15em] text-black uppercase">
                   Sponsorships / Corporates

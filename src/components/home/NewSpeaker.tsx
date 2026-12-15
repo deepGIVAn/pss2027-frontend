@@ -1,8 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { IconCalendar, IconMapPin } from "@tabler/icons-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import {
+  IconCalendar,
+  IconChevronLeft,
+  IconChevronRight,
+  IconMapPin,
+} from "@tabler/icons-react";
 
 type SpeakerSlide = {
   id: string;
@@ -88,29 +99,6 @@ const SPEAKERS: SpeakerSlide[] = [
     highlightTo: "#E3C770",
     imageClassName:
       "object-contain object-bottom lg:object-[10%_bottom] xl:object-[20%_bottom] scale-100 lg:scale-95 xl:scale-105 origin-bottom",
-  },
-  {
-    id: "eytan-segev",
-    name: "Eytan Segev, CSP",
-    thumbName: "Eytan Segev",
-    imageSrc: "/images/eytan.webp",
-    thumbSrc: "/images/eytan.webp",
-    country: "Israel",
-    flagSrc: "/images/flags/flag-of-israel.png",
-    date: "9-10th JAN 2027",
-    location: "New Delhi",
-    description: "READ THE FACE. READ THE PERSON. READ THE ROOM.",
-    highlight: "The Human Intelligence Advantage in an AI World",
-    highlightSeparate: true,
-    bgColor: "#000000",
-    accent: "#4BA3F7",
-    accentSoft: "rgba(75, 163, 247, 0.4)",
-    glowColor: "rgba(75, 163, 247, 0.85)",
-    highlightFrom: "#7EC8FF",
-    highlightVia: "#B8E0FF",
-    highlightTo: "#4BA3F7",
-    imageClassName:
-      "object-contain object-bottom origin-bottom scale-[1.3] sm:scale-100 translate-y-1 sm:translate-y-0 translate-x-2.5 sm:translate-x-0 lg:object-[10%_bottom] xl:object-[15%_bottom] lg:scale-95 xl:scale-100 lg:-translate-x-16 xl:-translate-x-20",
   },
   {
     id: "nick-jonsson",
@@ -373,11 +361,216 @@ const SPEAKERS: SpeakerSlide[] = [
     overlayBackground:
       "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(184, 115, 51, 0.85) 0%, rgba(184, 115, 51, 0.4) 45%, transparent 100%)",
     imageClassName:
-      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+      "object-contain object-bottom origin-bottom scale-[1.1] sm:scale-[1.12] lg:scale-[1.14] translate-y-1 sm:translate-y-2",
     imageWrapClassName:
       "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
     thumbClassName:
       "object-cover object-[center_12%] scale-[1.08] origin-center",
+  },
+  {
+    id: "aastha-tatia",
+    name: "Aastha Tatia",
+    imageSrc: "/images/aastha-tatia.webp",
+    thumbSrc: "/images/aastha-tatia.webp",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Founder, Authentic Leadership Circle | Leadership Happiness Coach",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#C4785A",
+    accentSoft: "rgba(196, 120, 90, 0.4)",
+    glowColor: "rgba(196, 120, 90, 0.85)",
+    progressColor: "#C4785A",
+    highlightFrom: "#E8B39A",
+    highlightVia: "#F2D0BE",
+    highlightTo: "#C4785A",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(196, 120, 90, 0.85) 0%, rgba(196, 120, 90, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
+  },
+  {
+    id: "vijay-sheshadri",
+    name: "Vijay Sheshadri",
+    imageSrc: "/images/vijay-sheshadri.webp",
+    thumbSrc: "/images/vijay-sheshadri.webp",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Leadership Evangelist | Professional Speaker | Author",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#2F5A8A",
+    accentSoft: "rgba(47, 90, 138, 0.4)",
+    glowColor: "rgba(47, 90, 138, 0.85)",
+    progressColor: "#2F5A8A",
+    highlightFrom: "#6F93C0",
+    highlightVia: "#9BB4D4",
+    highlightTo: "#2F5A8A",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(27, 58, 95, 0.9) 0%, rgba(47, 90, 138, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
+  },
+  {
+    id: "andrew-chow",
+    name: "Andrew Chow CSP, MBA",
+    thumbName: "Andrew Chow",
+    imageSrc: "/images/andrew-chow.webp",
+    thumbSrc: "/images/andrew-chow.webp",
+    country: "Singapore",
+    flagSrc: "/images/flags/flag-of-singapore.png",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Founder and CEO, AP Academy Pte Ltd",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#8B6B4A",
+    accentSoft: "rgba(139, 107, 74, 0.4)",
+    glowColor: "rgba(139, 107, 74, 0.85)",
+    progressColor: "#8B6B4A",
+    highlightFrom: "#C4A882",
+    highlightVia: "#E0CDB0",
+    highlightTo: "#8B6B4A",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(139, 107, 74, 0.85) 0%, rgba(139, 107, 74, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
+  },
+  {
+    id: "harriet-russell",
+    name: "Harriet L. Russell, M.S.",
+    thumbName: "Harriet Russell",
+    imageSrc: "/images/harriet-russel.webp",
+    thumbSrc: "/images/harriet-russel.webp",
+    country: "United States",
+    flagSrc: "/images/flags/flag-of-usa.svg",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Cross Cultural Strategist",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#5B7C9A",
+    accentSoft: "rgba(91, 124, 154, 0.4)",
+    glowColor: "rgba(91, 124, 154, 0.85)",
+    progressColor: "#5B7C9A",
+    highlightFrom: "#8FA9C2",
+    highlightVia: "#B8C9D9",
+    highlightTo: "#5B7C9A",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(91, 124, 154, 0.85) 0%, rgba(91, 124, 154, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
+  },
+  {
+    id: "john-v-jayakumar",
+    name: "John V Jayakumar",
+    imageSrc: "/images/john-v-jayakumar.webp",
+    thumbSrc: "/images/john-v-jayakumar.webp",
+    country: "India",
+    flagSrc: "/images/flags/flag-of-india.webp",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "AI Strategist | Keynote Speaker | Author of Four Books on AI",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#3B6FA0",
+    accentSoft: "rgba(59, 111, 160, 0.4)",
+    glowColor: "rgba(59, 111, 160, 0.85)",
+    progressColor: "#3B6FA0",
+    highlightFrom: "#6F9AC4",
+    highlightVia: "#A0BFD9",
+    highlightTo: "#3B6FA0",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(59, 111, 160, 0.85) 0%, rgba(59, 111, 160, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
+  },
+  {
+    id: "ridha-al-ayad",
+    name: "Ridha Al Ayad",
+    imageSrc: "/images/ridha.webp",
+    thumbSrc: "/images/ridha.webp",
+    country: "Sri Lanka",
+    flagSrc: "/images/flags/flag-of-sri-lanka.svg",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "Leadership & Legacy Speaker | The VOICE of Purpose & Legacy",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#C9A227",
+    accentSoft: "rgba(201, 162, 39, 0.4)",
+    glowColor: "rgba(201, 162, 39, 0.85)",
+    progressColor: "#C9A227",
+    highlightFrom: "#E0C56A",
+    highlightVia: "#F0DC9A",
+    highlightTo: "#C9A227",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(201, 162, 39, 0.85) 0%, rgba(201, 162, 39, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-contain object-bottom origin-bottom scale-[1.08] sm:scale-[1.12] lg:scale-[1.14] translate-y-1 sm:translate-y-2",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
+  },
+  {
+    id: "shridhar-sampath",
+    name: "Shridhar Sampath",
+    imageSrc: "/images/shridhar.webp",
+    thumbSrc: "/images/shridhar.webp",
+    country: "United Arab Emirates",
+    flagSrc: "/images/flags/flag-of-uae.svg",
+    date: "9-10th JAN 2027",
+    location: "New Delhi",
+    description: "The Motivaluator",
+    highlight: "",
+    bgColor: "#000000",
+    accent: "#8B3A4A",
+    accentSoft: "rgba(139, 58, 74, 0.4)",
+    glowColor: "rgba(139, 58, 74, 0.85)",
+    progressColor: "#8B3A4A",
+    highlightFrom: "#C47A88",
+    highlightVia: "#D9A8B2",
+    highlightTo: "#8B3A4A",
+    overlayClassName: "h-[140px] sm:h-[200px]",
+    overlayBackground:
+      "radial-gradient(ellipse 80% 100% at 50% 100%, rgba(139, 58, 74, 0.85) 0%, rgba(139, 58, 74, 0.4) 45%, transparent 100%)",
+    imageClassName:
+      "object-cover object-[center_18%] sm:object-contain sm:object-bottom sm:object-center",
+    imageWrapClassName:
+      "absolute inset-0 sm:inset-y-0 sm:left-4 sm:right-4 lg:left-8 xl:left-10 lg:right-auto lg:w-[48%] xl:w-[44%]",
+    thumbClassName:
+      "object-cover object-[center_12%] scale-[1.05] origin-center",
   },
 ];
 
@@ -414,7 +607,7 @@ function SpeakerThumb({
       onClick={onClick}
       aria-label={`Show ${alt}`}
       aria-current={active}
-      className="group flex w-[calc(20%-0.4rem)] min-w-0 flex-col items-center gap-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-transform hover:scale-[1.03] sm:w-[calc(20%-0.5rem)] md:w-auto md:flex-1 md:max-w-[6.5rem] lg:max-w-[7rem] xl:max-w-[7.5rem]"
+      className="group flex w-[4.75rem] shrink-0 flex-col items-center gap-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-transform hover:scale-[1.03] sm:w-[5.25rem] md:w-[5.75rem] lg:w-[6.25rem] xl:w-[6.75rem]"
     >
       <span className="relative mx-auto aspect-square w-[3.5rem] sm:w-[4rem] md:w-[4.5rem] lg:w-[5.25rem] xl:w-[5.75rem]">
         <svg
@@ -477,11 +670,22 @@ export default function NewSpeaker() {
   const progressRef = useRef(0);
   const thumbsRef = useRef<HTMLDivElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const thumbDrag = useRef<{
+    pointerId: number;
+    startX: number;
+    startScroll: number;
+    moved: boolean;
+  } | null>(null);
+  const skipThumbClick = useRef(false);
 
   const speaker = SPEAKERS[index];
   const carouselPaused = paused;
 
   const goTo = useCallback((i: number) => {
+    if (skipThumbClick.current) {
+      skipThumbClick.current = false;
+      return;
+    }
     setIndex(i);
     progressRef.current = 0;
     setProgress(0);
@@ -497,6 +701,46 @@ export default function NewSpeaker() {
     setIndex((i) => (i - 1 + SPEAKERS.length) % SPEAKERS.length);
     progressRef.current = 0;
     setProgress(0);
+  }, []);
+
+  const onThumbsPointerDown = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const el = thumbsRef.current;
+    if (!el) return;
+
+    const drag = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startScroll: el.scrollLeft,
+      moved: false,
+    };
+    thumbDrag.current = drag;
+
+    const onMove = (ev: PointerEvent) => {
+      if (ev.pointerId !== drag.pointerId) return;
+      const dx = ev.clientX - drag.startX;
+      if (Math.abs(dx) > 8) drag.moved = true;
+      if (!drag.moved) return;
+      el.scrollLeft = drag.startScroll - dx;
+    };
+
+    const onUp = (ev: PointerEvent) => {
+      if (ev.pointerId !== drag.pointerId) return;
+      if (drag.moved) {
+        skipThumbClick.current = true;
+        window.setTimeout(() => {
+          skipThumbClick.current = false;
+        }, 350);
+      }
+      thumbDrag.current = null;
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
   }, []);
 
   useEffect(() => {
@@ -543,23 +787,42 @@ export default function NewSpeaker() {
         </div>
 
         {SPEAKERS.length > 1 && (
-          <div
-            ref={thumbsRef}
-            className="mb-4 md:mb-6 flex w-full flex-wrap items-start justify-center gap-x-1.5 gap-y-3 sm:gap-x-2 md:flex-nowrap md:gap-x-2 lg:gap-x-2.5 xl:gap-x-3 py-1"
-          >
-            {SPEAKERS.map((s, i) => (
-              <SpeakerThumb
-                key={s.id}
-                src={s.thumbSrc}
-                alt={s.name}
-                label={s.thumbName ?? s.name}
-                accent={SPEAKERS[index].progressColor ?? SPEAKERS[index].accent}
-                active={i === index}
-                progress={progress}
-                onClick={() => goTo(i)}
-                imageClassName={s.thumbClassName}
-              />
-            ))}
+          <div className="group/thumbs mb-4 md:mb-6 flex w-full items-center gap-2 lg:gap-3">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous speaker"
+              className="hidden md:flex shrink-0 h-9 w-9 lg:h-10 lg:w-10 rounded-full border border-white bg-white text-black items-center justify-center transition-all duration-300 hover:bg-white hover:brightness-95 active:scale-95 opacity-0 pointer-events-none group-hover/thumbs:opacity-100 group-hover/thumbs:pointer-events-auto group-focus-within/thumbs:opacity-100 group-focus-within/thumbs:pointer-events-auto"
+            >
+              <IconChevronLeft className="h-5 w-5 lg:h-6 lg:w-6" />
+            </button>
+            <div
+              ref={thumbsRef}
+              onPointerDown={onThumbsPointerDown}
+              className="no-scrollbar flex min-w-0 flex-1 cursor-grab items-start justify-start gap-x-1.5 sm:gap-x-2 md:gap-x-2 lg:gap-x-2.5 xl:gap-x-3 overflow-x-auto py-1 active:cursor-grabbing touch-pan-x select-none"
+            >
+              {SPEAKERS.map((s, i) => (
+                <SpeakerThumb
+                  key={s.id}
+                  src={s.thumbSrc}
+                  alt={s.name}
+                  label={s.thumbName ?? s.name}
+                  accent={SPEAKERS[index].progressColor ?? SPEAKERS[index].accent}
+                  active={i === index}
+                  progress={progress}
+                  onClick={() => goTo(i)}
+                  imageClassName={s.thumbClassName}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next speaker"
+              className="hidden md:flex shrink-0 h-9 w-9 lg:h-10 lg:w-10 rounded-full border border-white bg-white text-black items-center justify-center transition-all duration-300 hover:bg-white hover:brightness-95 active:scale-95 opacity-0 pointer-events-none group-hover/thumbs:opacity-100 group-hover/thumbs:pointer-events-auto group-focus-within/thumbs:opacity-100 group-focus-within/thumbs:pointer-events-auto"
+            >
+              <IconChevronRight className="h-5 w-5 lg:h-6 lg:w-6" />
+            </button>
           </div>
         )}
 

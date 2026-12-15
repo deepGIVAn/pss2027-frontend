@@ -13,7 +13,6 @@ interface FloatingActionBarProps {
 const SPEAKER_AUTOPLAY_THUMBS = [
   { src: "/images/shiv-khera-float-v2.webp", alt: "Shiv Khera", className: "object-cover object-center" },
   { src: "/images/maria_franzoni.avif", alt: "Maria Franzoni", className: "object-cover object-top" },
-  { src: "/images/eytan.webp", alt: "Eytan Segev", className: "object-cover object-top" },
   { src: "/images/nick3.webp", alt: "Nick Jonsson", className: "object-cover object-[53%_top]" },
   { src: "/images/ilja-grzeskowitz.png", alt: "Ilja Grzeskowitz", className: "object-cover object-[center_22%]" },
   { src: "/images/jonathan-low.webp", alt: "Jonathan Low", className: "object-cover object-[center_16%]" },
@@ -21,6 +20,13 @@ const SPEAKER_AUTOPLAY_THUMBS = [
   { src: "/images/dr-huzaifa-khorakiwala.webp", alt: "Dr. Huzaifa Khorakiwala", className: "object-cover object-[center_12%] scale-[1.08] origin-center" },
   { src: "/images/taryn-lee.webp", alt: "Taryn-Lee Kearney", className: "object-cover object-[center_12%] scale-[1.08] origin-center" },
   { src: "/images/anuj-sawhney.webp", alt: "Anuj Sawhney", className: "object-cover object-[center_12%]" },
+  { src: "/images/aastha-tatia.webp", alt: "Aastha Tatia", className: "object-cover object-[center_12%]" },
+  { src: "/images/vijay-sheshadri.webp", alt: "Vijay Sheshadri", className: "object-cover object-[center_12%]" },
+  { src: "/images/andrew-chow.webp", alt: "Andrew Chow CSP, MBA", className: "object-cover object-[center_12%]" },
+  { src: "/images/harriet-russel.webp", alt: "Harriet L. Russell, M.S.", className: "object-cover object-[center_12%]" },
+  { src: "/images/john-v-jayakumar.webp", alt: "John V Jayakumar", className: "object-cover object-[center_12%]" },
+  { src: "/images/ridha.webp", alt: "Ridha Al Ayad", className: "object-cover object-[center_12%]" },
+  { src: "/images/shridhar.webp", alt: "Shridhar Sampath", className: "object-cover object-[center_12%]" },
 ];
 
 export default function FloatingActionBar({

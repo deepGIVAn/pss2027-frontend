@@ -52,7 +52,7 @@ export default function ForCorporates() {
         priority={false}
       />
 
-      <div className="relative z-10 w-full cut-corners [filter:drop-shadow(0_20px_40px_rgba(0,0,0,0.22))] bg-white px-5 py-10 sm:px-8 sm:py-12 md:px-12 md:py-14 lg:px-14 lg:py-16">
+      <div className="relative z-10 w-full cut-corners bg-white px-5 py-10 sm:px-8 sm:py-12 md:px-12 md:py-14 lg:px-14 lg:py-16">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

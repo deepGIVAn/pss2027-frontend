@@ -10,7 +10,7 @@ function AboutPsai() {
       aria-label="About PSAI"
     >
       {/* Cinematic Golden Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.06)_0%,rgba(0,0,0,0)_70%)] blur-[100px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.06)_0%,rgba(0,0,0,0)_70%)] pointer-events-none z-0" />
 
       <div className="container max-w-5xl relative z-10 mx-auto px-6 md:px-12 lg:px-16 flex flex-col items-center">
         {/* Title Section */}

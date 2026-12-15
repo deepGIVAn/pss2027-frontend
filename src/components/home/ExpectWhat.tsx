@@ -86,6 +86,7 @@ const ExpectCardTile = memo(({ card, onClick, index }: ExpectCardTileProps) => {
         alt={card.title}
         fill
         sizes="(max-width: 640px) 70vw, (max-width: 1024px) 40vw, 20vw"
+        loading="eager"
         className="object-cover"
       />
     </div>

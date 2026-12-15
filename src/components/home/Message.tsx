@@ -45,7 +45,7 @@ function Message() {
         </svg>
       </div>
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[85%] bg-[radial-gradient(circle,rgba(227,199,112,0.06)_0%,rgba(0,0,0,0)_70%)] blur-[120px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[85%] bg-[radial-gradient(circle,rgba(227,199,112,0.06)_0%,rgba(0,0,0,0)_70%)] pointer-events-none z-0" />
 
       <div className="container relative z-10 mx-auto px-6 max-w-5xl">
         <div className="flex flex-col items-center gap-12 md:gap-16">
@@ -62,7 +62,7 @@ function Message() {
               </h2>
             </div>
 
-            <div className="absolute -inset-1 bg-gradient-to-r from-transparent via-[#E3C770]/15 to-transparent rounded-3xl blur-2xl opacity-40 pointer-events-none" />
+            <div className="absolute -inset-1 bg-gradient-to-r from-transparent via-[#E3C770]/15 to-transparent rounded-3xl opacity-40 pointer-events-none" />
 
             <div className="relative w-full bg-[#12131A] p-2 md:p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] select-none group/player overflow-hidden border border-white/5">
               <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0 isolate">

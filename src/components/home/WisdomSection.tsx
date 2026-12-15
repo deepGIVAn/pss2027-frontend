@@ -45,7 +45,7 @@ function WisdomSection() {
         </svg>
       </div>
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.1)_0%,rgba(0,0,0,0)_70%)] blur-[100px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.1)_0%,rgba(0,0,0,0)_70%)] pointer-events-none z-0" />
 
       <div className="container relative z-10 mx-auto flex flex-col items-center px-4">
         <motion.div
@@ -71,7 +71,7 @@ function WisdomSection() {
           viewport={{ once: true }}
           className="w-full max-w-5xl mx-auto relative transform-gpu"
         >
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-transparent via-[#E3C770]/20 to-transparent rounded-3xl blur-xl opacity-30 transition-opacity duration-500 pointer-events-none" />
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-transparent via-[#E3C770]/20 to-transparent rounded-3xl opacity-30 transition-opacity duration-500 pointer-events-none" />
 
           <div className="relative w-full bg-[#1A1A1C] p-3 md:p-5 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none group/player overflow-hidden">
             <div ref={borderRef} className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden z-0 isolate">

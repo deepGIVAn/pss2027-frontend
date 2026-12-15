@@ -88,9 +88,7 @@ export default function ImageWithLoader({
         alt={alt || "Image"}
         decoding="async"
         className={cn(
-          "transition-opacity duration-500 ease-out",
           !props.fill && "relative",
-          isLoaded ? "opacity-100" : "opacity-0",
           className
         )}
         onLoad={handleLoad}

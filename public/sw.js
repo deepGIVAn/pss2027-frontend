@@ -20,7 +20,7 @@ self.addEventListener("activate", (event) => {
       )
     )
   );
-  self.clientsClaim();
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {

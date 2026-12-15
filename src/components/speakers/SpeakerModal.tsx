@@ -55,11 +55,35 @@ const BOLD_PHRASES = [
   "#1 bestseller The Bookability Formula™",
   "founding member and former co-chair of the European Association of Speaker Bureaus",
   "Founder and Chief Mentor at Speaking Business Academy",
-  // Eytan Segev
-  "“The Face Reader,”",
-  "20 years decoding people",
-  "more than 150,000 face readings and 690+ keynotes and workshops",
-  "VSAI Board Member and Co-Founder of PSA Israel",
+  // Aastha Tatia
+  "Founder of Authentic Leadership Circle",
+  "more than 5,000 leaders",
+  "including the U.S. Navy",
+  "TEDx speaker",
+  // Vijay Sheshadri
+  "over two decades of global leadership experience",
+  "former Director at Verizon",
+  "three-time TEDx speaker",
+  "bestselling author of The Gen Z Disconnect",
+  // Andrew Chow
+  "Founder and CEO of AP Academy Pte Ltd",
+  "more than 100,000 professionals in over 20 countries",
+  "more than 1,000 AI apps, agents and workflows",
+  // Harriet L. Russell
+  "For 45 years",
+  "Business Ease Overseas",
+  "U.S. Library of Congress",
+  // John V Jayakumar
+  "CEO of Superposition",
+  "over three decades in technology",
+  "12 years at Verizon",
+  "four books on AI",
+  // Ridha Al Ayad
+  "three decades of experience in aviation",
+  "VOICE Framework",
+  // Shridhar Sampath
+  "The Motivaluator",
+  "Table of Eight",
   // Nick Jonsson
   "bestselling book, Executive Loneliness",
   "#28 Global Gurus Top 30 Coaching Professionals for 2026",
@@ -323,9 +347,11 @@ export default function SpeakerModal({ isOpen, onClose, speaker }: SpeakerModalP
                       {speaker.name}
                     </h2>
 
-                    <p className="mt-2 text-sm sm:text-base font-semibold text-[#007CBA] leading-snug uppercase tracking-wide">
-                      {speaker.subtitle}
-                    </p>
+                    {speaker.subtitle && (
+                      <p className="mt-2 text-sm sm:text-base font-semibold text-[#007CBA] leading-snug uppercase tracking-wide">
+                        {speaker.subtitle}
+                      </p>
+                    )}
 
                     {speaker.roleLine && (
                       <p className="mt-1.5 text-xs sm:text-sm text-white/70 leading-snug">

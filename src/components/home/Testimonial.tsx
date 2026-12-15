@@ -52,7 +52,7 @@ export default function Testimonial() {
       className="relative w-full pb-28 bg-black-primary overflow-hidden -mt-px"
     >
       {/* Cinematic Golden Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.04)_0%,rgba(0,0,0,0)_70%)] blur-[100px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[radial-gradient(circle,rgba(227,199,112,0.04)_0%,rgba(0,0,0,0)_70%)] pointer-events-none z-0" />
 
       <div className="mx-auto w-full max-w-[1440px] px-6 relative z-10">
         {/* Subtitle & Title */}
