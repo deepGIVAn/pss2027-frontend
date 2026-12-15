@@ -42,7 +42,8 @@ function ImageCard({ src, alt, className = "", unoptimized = false }: { src: str
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 768px) 50vw, 20vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 35vw"
+          quality={90}
           className="object-cover"
           unoptimized={unoptimized}
         />
