@@ -92,7 +92,7 @@ export const PEOPLE: Record<string, Person> = {
   jonathan: { id: "jonathan", name: "Jonathan Low", photo: "/images/jonathan-low.webp", country: "Malaysia", topic: "Speak to Achieve", topicSub: "Amplify Your Influence, Value & Impact" },
   andrew: { id: "andrew", name: "Andrew Chow", photo: "/images/delegates/andrew-chow-csp.avif", country: "Singapore", topic: "The AI Mirror: Your Expertise, Amplified" },
   navin: { id: "navin", name: "Navin Nair", country: "Malaysia", topic: "Building Your Vocal Image: From Speaking to Influence & Leading" },
-  hariett: { id: "hariett", name: "Harriet L Russell", country: "USA", topic: "Flourish with Multicultural Intelligence: On & Off Stage" },
+  hariett: { id: "hariett", name: "Harriet L Russell", country: "USA", topic: "Business Ease Overseas with Multicultural Intelligence" },
   shridhar: { id: "shridhar", name: "Shridhar Sampath", country: "United Arab Emirates", topic: "Table of Eight — The Positive Power of Collaboration" },
   rajesh: { id: "rajesh", name: "Rajesh Pathak", photo: "/images/delegates/rajesh-pathak.jpeg", country: "Nepal", topic: "TBD" },
   ridha: { id: "ridha", name: "Ridha Alayad", country: "Sri Lanka", topic: "Style vs Substance: Striking the Perfect Balance" },
